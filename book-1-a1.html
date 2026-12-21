@@ -893,7 +893,7 @@ function renderUnit(i){
    items=u.v.map(w=>sentenceFor(i,w));
    total=items.length;idx=Math.min(idx,total-1);const x=items[idx],w=u.v[idx];
    const highlightedSentence=x.dari.replace(w[0],'<strong class="sentence-highlight">'+w[0]+'</strong>');
-   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>Study the word, sentence, pronunciation and meaning.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="sentence-learning-card"><div class="sentence-topline"><div class="sentence-count">WORD '+(idx+1)+' OF '+total+'</div><div class="sentence-visual" aria-hidden="true">'+(imageFor[w[0]]||'💬')+'</div><div class="sentence-target"><span class="sentence-target-label">TARGET WORD</span><strong>'+w[0]+'</strong><span>'+w[2]+'</span></div></div><div class="sentence-field"><span class="word-field-label">DARI SENTENCE · جمله دری</span><div class="sentence-dari fa" lang="fa">'+highlightedSentence+'</div></div><div class="sentence-info-grid"><div class="sentence-pronunciation"><span class="word-field-label">PRONUNCIATION</span><div class="sentence-roman roman">'+x.roman+'</div></div><div class="sentence-translation"><span class="word-field-label">ENGLISH</span><div class="sentence-english">'+x.en+'</div></div></div><div class="sentence-controls"><button class="secondary sentence-audio" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button><div class="sentence-navigation"><button class="secondary sentence-prev" type="button" '+(idx===0?'disabled':'')+'>← Previous</button><button class="sentence-next" type="button">'+(idx<total-1?'Next →':'Finish & continue →')+'</button></div></div></article>';
+   body='<div class="words-heading"><div><h3>Words in Sentences · واژه‌ها در جمله</h3><p>See how each Dari word is used in a sentence.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label></div><span class="pill">Sentence '+(idx+1)+' of '+total+'</span></div><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="single-word-card word-learning-card sentence-learning-card"><div class="single-word-art">'+(imageFor[w[0]]||'💬')+'</div><div class="word-field-label">Target word · واژه هدف</div><div class="single-word-dari sentence-target-word fa" lang="fa">'+w[0]+'</div><div class="word-field-label">Dari sentence · جمله دری</div><div class="sentence-dari fa" lang="fa">'+highlightedSentence+'</div><div class="word-detail-grid sentence-info-grid"><div class="word-detail sentence-pronunciation"><span class="word-field-label">Pronunciation · تلفظ</span><div class="single-word-roman sentence-roman roman">'+x.roman+'</div></div><div class="word-detail sentence-translation"><span class="word-field-label">English · ترجمه</span><div class="single-word-meaning sentence-english">'+x.en+'</div></div></div><button class="secondary sentence-audio word-audio" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button><div class="sentence-navigation word-navigation"><button class="secondary sentence-prev" type="button" '+(idx===0?'disabled':'')+'>← Previous</button><button class="sentence-next" type="button">'+(idx<total-1?'Next →':'Finish & continue →')+'</button></div></article><p class="word-reminder">📌 <b>Remember:</b> Read the Dari sentence, practise its pronunciation and understand the English meaning.</p>';
   }
   if(s===2){
    const full=i===0?unitOneReading.dari:u.read,fullEn=i===0?unitOneReading.en:u.readEn;
@@ -1107,4 +1107,108 @@ document.getElementById('examRestart').onclick=()=>{qi=0;score=0;document.getEle
     width:min(100%,560px)!important;
     padding:3px!important;
   }
+}
+
+
+/* Words in Sentences now follows the same clean card structure as Words */
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card){
+  overflow-y:auto!important;overflow-x:hidden!important;
+  justify-content:flex-start!important;align-items:stretch!important;
+  gap:5px!important;padding:clamp(5px,1vw,12px)!important;
+}
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card) .words-heading{
+  width:min(100%,760px)!important;margin:0 auto 2px!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;
+}
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card) .words-heading h3{
+  font-size:clamp(14px,1.8vw,19px)!important;margin:0!important;
+}
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card) .words-heading p{
+  font-size:10px!important;margin:2px 0!important;line-height:1.2!important;
+}
+#unitList .guided-unit .sentence-learning-card{
+  width:min(100%,760px)!important;max-width:760px!important;
+  min-height:0!important;height:auto!important;max-height:none!important;
+  flex:0 0 auto!important;overflow:visible!important;
+  margin:2px auto!important;padding:clamp(13px,2vw,22px)!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:9px!important;text-align:center!important;
+  border:1px solid #efc9da!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#fff,#fff1f7)!important;
+  box-shadow:0 8px 22px #a52e6809!important;
+}
+#unitList .guided-unit .sentence-learning-card .single-word-art{
+  width:42px!important;height:42px!important;font-size:25px!important;
+  margin:0 auto!important;border-radius:12px!important;
+}
+#unitList .guided-unit .sentence-learning-card .word-field-label{
+  display:block!important;width:100%!important;text-align:center!important;
+  font-size:10px!important;line-height:1.25!important;margin:0!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-target-word{
+  display:block!important;font-size:clamp(32px,5vw,46px)!important;
+  line-height:1.3!important;margin:0 auto!important;color:#a52e68!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-dari{
+  width:100%!important;text-align:center!important;
+  font-size:clamp(23px,3.8vw,34px)!important;
+  line-height:1.55!important;margin:0 auto!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-info-grid{
+  width:min(100%,620px)!important;margin:3px auto!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;align-items:stretch!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-pronunciation,
+#unitList .guided-unit .sentence-learning-card .sentence-translation{
+  min-width:0!important;min-height:75px!important;width:100%!important;
+  height:auto!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:center!important;text-align:center!important;
+  padding:10px!important;border:1px solid #f0cada!important;
+  border-radius:12px!important;background:#fff8fb!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-roman,
+#unitList .guided-unit .sentence-learning-card .sentence-english{
+  display:block!important;width:100%!important;text-align:center!important;
+  font-size:clamp(14px,1.8vw,18px)!important;line-height:1.4!important;
+  padding:5px!important;overflow-wrap:anywhere!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-pronunciation .sentence-roman{
+  color:#76500b!important;background:#fff5df!important;border:1px solid #e8d5a5!important;
+  border-radius:9px!important;font-weight:750!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-translation .sentence-english{
+  color:#214b38!important;background:#e8f3ec!important;
+  border-radius:9px!important;font-weight:750!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-audio{
+  min-height:38px!important;padding:7px 15px!important;font-size:12px!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-navigation{
+  width:min(100%,620px)!important;margin:2px auto 0!important;
+  display:flex!important;justify-content:space-between!important;gap:10px!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-navigation button{
+  min-height:38px!important;min-width:130px!important;padding:7px 13px!important;
+  font-size:12px!important;
+}
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card) .word-reminder{
+  width:min(100%,760px)!important;box-sizing:border-box!important;
+  margin:4px auto 0!important;text-align:left!important;
+}
+@media(max-width:600px){
+ #unitList .guided-unit .sentence-learning-card{padding:12px!important;gap:7px!important}
+ #unitList .guided-unit .sentence-learning-card .single-word-art{width:36px!important;height:36px!important;font-size:22px!important}
+ #unitList .guided-unit .sentence-learning-card .sentence-target-word{font-size:34px!important}
+ #unitList .guided-unit .sentence-learning-card .sentence-dari{font-size:23px!important;line-height:1.5!important}
+ #unitList .guided-unit .sentence-learning-card .sentence-info-grid{grid-template-columns:1fr 1fr!important;gap:6px!important}
+ #unitList .guided-unit .sentence-learning-card .sentence-pronunciation,
+ #unitList .guided-unit .sentence-learning-card .sentence-translation{min-height:68px!important;padding:7px 5px!important}
+ #unitList .guided-unit .sentence-learning-card .sentence-roman,
+ #unitList .guided-unit .sentence-learning-card .sentence-english{font-size:12px!important}
+ #unitList .guided-unit .sentence-learning-card .sentence-navigation{gap:7px!important}
+ #unitList .guided-unit .sentence-learning-card .sentence-navigation button{min-width:0!important;flex:1 1 0!important}
 }
