@@ -110,7 +110,7 @@ const DARI={
 "YOUR NEXT STEPS":"گام‌های بعدی شما","Tasks":"وظایف","Complete Unit 1 Reading Text":"متن خواندنی یونیت ۱ را تکمیل کنید","Review 20 Unit 1 words":"۲۰ واژهٔ یونیت ۱ را مرور کنید","Take Lesson Exam":"در امتحان درس اشتراک کنید",
 "YOUR LEARNING PATH":"مسیر یادگیری شما","My Courses":"کتاب‌ها / درس‌های من","Keep track of your books and learning progress.":"کتاب‌ها و پیشرفت آموزشی خود را دنبال کنید.","View Book 0":"دیدن کتاب صفر","All":"همه","Current":"جاری","Completed":"تکمیل‌شده","2 courses":"۲ کتاب",
 "Course / Book name":"نام کورس / کتاب","Progress":"پیشرفت","Level":"سطح","Status":"وضعیت","Book 1: Dari A1":"کتاب اول: دری A1","Unit 1: Greetings and polite expressions":"یونیت ۱: سلام و عبارت‌های مؤدبانه","Beginner · A1":"مبتدی · A1","In progress":"در حال یادگیری","Start learning":"شروع یادگیری","Grade 1 · 58 curriculum lessons · 3 sample lessons":"صنف اول · ۵۸ درس در نصاب · ۳ درس نمونه",
-"Dari Book 1 (A1) & Book 0 (Pre-A1)":"کتاب اول دری (A1) و کتاب صفر (پیش از A1)","Pre-A1":"پیش از A1","Book 1 lesson":"درس کتاب اول","This website was designed, built and completed by Mustafa Mehri.":"این وب‌سایت توسط مصطفی مهری طراحی، ساخته و تکمیل شده است.",
+"Dari Book 1 (A1) & Book 0 (Pre-A1)":"کتاب اول دری (A1) و کتاب صفر (پیش از A1)","· Dari Book 1 (A1) & Book 0 (Pre-A1)":"· کتاب اول دری (A1) و کتاب صفر (پیش از A1)","Pre-A1":"پیش از A1","Book 1 lesson":"درس کتاب اول","This website was designed, built and completed by Mustafa Mehri.":"این وب‌سایت توسط مصطفی مهری طراحی، ساخته و تکمیل شده است.",
 "Select language":"زبان را انتخاب کنید","Your profile name":"نام نمایشی شما","Open menu":"باز کردن فهرست","Weekly activity chart":"نمودار فعالیت هفتگی","Filter courses":"فلتر کردن کتاب‌ها",
 "Mo":"د","Tu":"س","We":"چ","Th":"پ","Fr":"ج","Sa":"ش","Su":"ی"
 };
@@ -142,7 +142,8 @@ function applyLanguage(language,save=true){
  languageSelect:["Select language","زبان را انتخاب کنید"],
  learnerName:["Your profile name","نام نمایشی شما"],
  mobileMenu:["Open menu","باز کردن فهرست"],
- activityChart:["Weekly activity chart","نمودار فعالیت هفتگی"]
+ activityChart:["Weekly activity chart","نمودار فعالیت هفتگی"],
+ closeStarred:["Close starred words","بستن واژه‌های نشان‌دار"]
  };
  Object.keys(aria).forEach(id=>{const el=document.getElementById(id);if(el)el.setAttribute("aria-label",aria[id][dari?1:0])});
  const now=new Date();
@@ -153,6 +154,10 @@ function applyLanguage(language,save=true){
  if(todayLabel)todayLabel.lastChild.textContent=dari?" امروز":" Today";
  const chartLabels=dari?["د","س","چ","پ","ج","ش","ی"]:["M","T","W","T","F","S","S"];
  document.querySelectorAll(".day-bars small").forEach((el,i)=>el.textContent=chartLabels[i]);
+ const sideNav=document.querySelector(".side-nav");if(sideNav)sideNav.setAttribute("aria-label",dari?"فهرست داشبورد":"Dashboard navigation");
+ const overview=document.querySelector(".dashboard-grid");if(overview)overview.setAttribute("aria-label",dari?"نمای کلی یادگیری":"Learning overview");
+ const filterGroup=document.querySelector(".filter-tabs");if(filterGroup)filterGroup.setAttribute("aria-label",dari?"فلتر کردن کتاب‌ها":"Filter courses");
+ if(selector)selector.title=dari?"زبان را انتخاب کنید":"Select language";
  const chart=$("#activityChart");
  if(chart)chart.setAttribute("aria-label",dari?"نمودار فعالیت هفتگی":"Weekly activity chart");
  const progressLabel=document.querySelector(".progress-ring small");
