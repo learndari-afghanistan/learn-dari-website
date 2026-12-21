@@ -93,12 +93,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <p>This beginner book introduces useful Afghan Dari through ten carefully sequenced units. Every lesson follows nine guided stages: Words, Words in Sentences, Reading Text, Reading Practice, Writing, Listening, Speaking, Practice and a separate Lesson Exam. Only the current stage opens; later stages unlock as you progress.</p>
 <div class="toolbar"><span class="pill">10 units</span><span class="pill">5 skills per unit</span><span class="pill">English explanations</span><span class="pill">Afghan Dari</span></div>
 </section>
-<section class="grid">
-<article class="card"><h2>How to study</h2><ol><li>Learn the words and say them aloud.</li><li>Read the passage twice.</li><li>Write your own answers.</li><li>Practise the dialogue with a partner.</li><li>Review the grammar and do the task.</li></ol></article>
-<article class="card"><h2>Pronunciation note</h2><p>Romanized pronunciation is an approximate guide, not a replacement for listening. The letter <b>kh</b> represents خ, <b>gh</b> represents غ, and <b>sh</b> represents ش. Dari pronunciation varies by speaker and region.</p><p class="small">Audio playback uses your device's available speech voice. A recorded Afghan Dari voice will be added as a separate production stage.</p></article>
+<section id="book-guide" class="grid">
+<article class="card"><h2>How to Study · راهنمای مطالعه</h2>
+<p>Study each unit in order. Finish one section before opening the next. You must pass the lesson exam to unlock the following unit.</p>
+<ol><li>Learn every word and its meaning.</li><li>Study how each word is used in a sentence.</li><li>Read the complete text and practise reading it in parts.</li><li>Complete the writing task.</li><li>Use the listening slots when your recordings are ready.</li><li>Practise speaking, then complete the practice activities.</li><li>Pass the lesson exam to unlock the next unit.</li></ol></article>
+<article class="card"><h2>Pronunciation Notes · یادداشت تلفظ</h2>
+<p>Romanized pronunciation is an approximate guide, not a replacement for listening. <b>kh</b> represents خ, <b>gh</b> represents غ, and <b>sh</b> represents ش. Dari pronunciation can vary by speaker and region.</p>
+<p>Audio recordings are not included yet. The listening section has dedicated spaces for the Afghan Dari recordings that will be added later.</p>
+<p class="small">Tip: read the Dari script aloud slowly, then repeat it at a natural speed.</p></article>
 </section>
-<section id="units"><div class="eyebrow">Course contents</div><h2>Ten units · ده درس</h2><p>Use the play buttons to hear available device speech. Read the English meaning and pronunciation beside each Dari word.</p>
-<div class="pron-control"><label><input id="showRoman" type="checkbox" checked> Show pronunciation in English letters</label><span class="small muted">Turn this off to hide Romanized pronunciation.</span></div><div id="unitList"></div>
+<div class="card" style="margin-top:16px;text-align:center"><h2>Your learning path is ready</h2><p>Complete this book guide first. Then open the unit list and begin with Unit 1.</p><button id="beginUnits" type="button">I have finished the book guide · Open units →</button></div>
+<section id="units" hidden><div class="eyebrow">Course contents</div><h2>Ten units · ده درس</h2><p>Use the play buttons to hear available device speech. Read the English meaning and pronunciation beside each Dari word.</p>
+<div class="pron-control"><label><input id="showRoman" type="checkbox" checked> Show pronunciation in English letters</label><span class="small muted">Turn this off to hide Romanized pronunciation.</span></div><div id="unitUnlockList" class="grid"></div><div id="unitList"></div>
 </section>
 <section class="panel quiz" id="exam">
 <div class="eyebrow">Book 1 assessment</div><h2>Final review test</h2><p>Twenty questions covering vocabulary, reading and grammar. Choose one answer for each question.</p>
@@ -205,7 +211,7 @@ function renderUnit(i){
   }
   if(s===8){
    total=examItems.length;idx=Math.min(idx,total-1);
-   if(st.examPassed)body='<h3>Lesson Exam · امتحان درس</h3><div class="single-word-card"><div class="single-word-art">🏆</div><span class="pill">Lesson passed</span><h3>Well done!</h3><p>Your score: '+(st.examScore||0)+' / '+total+'</p><p>You have completed all nine stages of this lesson.</p></div>';
+   if(st.examPassed)body='<h3>Lesson Exam · امتحان درس</h3><div class="single-word-card"><div class="single-word-art">🏆</div><span class="pill">Lesson passed</span><h3>Well done!</h3><p>Your score: '+(st.examScore||0)+' / '+total+'</p><p>You have completed all nine stages of this lesson.</p><button type="button" class="next-unit-unlock">'+(i<units.length-1?'Unlock Unit '+(i+2)+' →':'Book 1 completed · Congratulations!')+'</button></div>';
    else{const q=examItems[idx];body='<h3>Lesson Exam · امتحان درس</h3><p>Answer each question individually. You need at least 4 out of 5 correct to pass.</p><div class="single-word-card"><span class="pill">Question '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'exam'+idx+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'<p class="answer lesson-exam-feedback" aria-live="polite"></p></div>'}
   }
   const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
@@ -215,6 +221,7 @@ function renderUnit(i){
   panel.querySelectorAll('[data-word]').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word)));
   panel.querySelector('.word-prev')?.addEventListener('click',()=>{st.wordIndex=Math.max(0,st.wordIndex-1);saveStages();drawStage()});
   panel.querySelector('.word-next')?.addEventListener('click',()=>{if(st.wordIndex<u.v.length-1){st.wordIndex++;saveStages();drawStage()}else{if(!st.done.includes(0))st.done.push(0);st.current=1;st.wordIndex=0;st.itemIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+  panel.querySelector('.next-unit-unlock')?.addEventListener('click',()=>{renderUnitMenu();const next=document.getElementById('unit-'+(i+2));if(next){next.hidden=false;el.hidden=true;unitUnlockList.querySelector('[data-open-unit="'+(i+1)+'"]')?.click();}else{renderUnitMenu();unitsSection.scrollIntoView({behavior:'smooth',block:'start'});}});
   panel.querySelector('.stage-prev')?.addEventListener('click',()=>{st.current=Math.max(0,st.current-1);st.itemIndex=0;saveStages();drawStage()});
   panel.querySelector('.item-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage()});
   panel.querySelector('.item-next')?.addEventListener('click',()=>{
@@ -229,7 +236,21 @@ function renderUnit(i){
  el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{if(Number(btn.dataset.stage)===st.current)drawStage()}));
  drawStage();
 }
-units.forEach((u,i)=>renderUnit(i));
+const guideKey='learndari_book1_guide_done_v1';
+const unitUnlockList=document.getElementById('unitUnlockList');
+const unitsSection=document.getElementById('units');
+function highestUnlockedUnit(){let n=0;for(let i=0;i<units.length-1;i++){if(stateFor(i).examPassed)n=i+1;else break;}return n;}
+function renderUnitMenu(){
+ const unlocked=highestUnlockedUnit();
+ unitUnlockList.innerHTML=units.map((u,i)=>'<button type="button" class="card" style="text-align:left;background:'+(i<=unlocked?'#fff':'#f1f4f2')+';color:'+(i<=unlocked?'#172b36':'#82918a')+';border:1px solid #e3ebe7;padding:16px;cursor:'+(i<=unlocked?'pointer':'not-allowed')+'" '+(i<=unlocked?'data-open-unit="'+i+'"':'disabled')+'><span class="pill">'+(i<=unlocked?(stateFor(i).examPassed?'✓ Completed':(i===unlocked?'Available':'Unlocked')):'🔒 Locked')+'</span><h3 style="margin:8px 0 3px">Unit '+(i+1)+' · '+u.title+'</h3><span class="small">'+(i<=unlocked?'Open this unit':'Complete the previous unit exam first')+'</span></button>').join('');
+ unitUnlockList.querySelectorAll('[data-open-unit]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.openUnit);document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);const el=document.getElementById('unit-'+(i+1));if(el){el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'});}}));
+}
+units.forEach((u,i)=>{if(i===0||stateFor(i-1).examPassed){renderUnit(i);const el=document.getElementById('unit-'+(i+1));if(el&&i!==0)el.hidden=true;}});
+renderUnitMenu();
+const beginUnits=document.getElementById('beginUnits');
+beginUnits.addEventListener('click',()=>{try{localStorage.setItem(guideKey,'yes')}catch(e){}document.getElementById('book-guide').hidden=true;beginUnits.closest('.card').hidden=true;unitsSection.hidden=false;renderUnitMenu();unitsSection.scrollIntoView({behavior:'smooth',block:'start'});});
+try{if(localStorage.getItem(guideKey)==='yes'){document.getElementById('book-guide').hidden=true;beginUnits.closest('.card').hidden=true;unitsSection.hidden=false;}}catch(e){}
+
 function say(t){if(!('speechSynthesis'in window)){alert('Speech playback is not supported by this browser.');return}speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(t);s.lang='fa-AF';s.rate=.82;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase()==='fa-af')||voices.find(x=>x.lang.toLowerCase().startsWith('fa'));if(v)s.voice=v;speechSynthesis.speak(s)}
 document.querySelectorAll('[data-word]').forEach(b=>b.addEventListener('click',()=>say(b.dataset.word)));
 const showRoman=document.getElementById('showRoman');
