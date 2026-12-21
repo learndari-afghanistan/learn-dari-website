@@ -1,4 +1,4 @@
-/* Learn Dari Website — Designed, developed, and completed by Mustafa Mehri (مصطفی مهری) */
+/* Learn Dari — Designed, developed, and completed by Mustafa Mehri (مصطفی مهری) */
 const COURSE_DATA = {
  meta:{owner:"Mustafa Mehri (مصطفی مهری)",role:"Owner, Creator, Designer, Developer, Curriculum Compiler",copyright:"© 2026 Mustafa Mehri"},
  books:[
