@@ -57,6 +57,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .word-reminder{max-width:620px;margin:13px auto 0;padding:11px 14px;border:1px solid #e8dfc7;background:#fbf8ef;border-radius:10px;font-size:12px;color:#78663e}
 @media(max-width:700px){.single-word-card{min-height:290px;padding:18px}.word-navigation button{min-width:0;flex:1}.words-heading{align-items:flex-start}}
 
+
+/* Clear, focused lesson flow: one open section at a time */
+.guided-unit{overflow:hidden;border:1px solid #dfeae4;background:#fff}
+.guided-unit .unit-head{padding-bottom:13px;border-bottom:1px solid #edf2ef}
+.guided-unit .stage-tabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;overflow:visible;padding:17px 0}
+.guided-unit .stage-tab{min-width:0;white-space:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:65px;text-align:center;line-height:1.25;border-radius:12px;background:#f5f8f6;border:1px solid #e6eeea;color:#60736b}
+.guided-unit .stage-tab.active{background:#087f75;color:#fff;border-color:#087f75;box-shadow:0 6px 15px #087f7525}
+.guided-unit .stage-tab.finished{background:#edf6f1;color:#087f75;border-color:#cfe4d9;opacity:1}
+.guided-unit .stage-tab:disabled{cursor:default;opacity:.58}
+.guided-unit .stage-tab.active:disabled{opacity:1}
+.guided-unit .stage-panel{position:relative;min-height:390px;padding:clamp(18px,3vw,34px);background:linear-gradient(180deg,#fff 0%,#fbfdfb 100%);border:1px solid #e4eee8;border-radius:18px;box-shadow:0 10px 28px #173a3508}
+.guided-unit .stage-panel>h3{font-size:clamp(21px,2.4vw,27px);margin:0 0 7px;color:#087f75}
+.guided-unit .stage-panel>p{max-width:720px;margin:0 auto 18px;text-align:center}
+.guided-unit .stage-panel .single-word-card{width:100%;max-width:680px;min-height:300px;margin:20px auto;background:#fff;border:1px solid #e1ebe5;box-shadow:0 12px 30px #173a350a}
+.guided-unit .stage-actions{max-width:680px;margin:22px auto 0;padding-top:17px;display:flex;justify-content:center;gap:10px}
+.guided-unit .stage-actions button{min-width:165px}
+.guided-unit .stage-actions .stage-prev{margin-right:auto}
+.guided-unit .sentence-focus{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;background:#eaf5ef;color:#087f75;font-weight:800;margin:3px 0 13px}
+.guided-unit .sentence-dari{font-size:clamp(25px,4vw,36px);line-height:1.9;direction:rtl;text-align:center;color:#193a37;margin:9px 0 14px}
+.guided-unit .sentence-translation{width:100%;max-width:520px;padding:13px 16px;background:#f5f8f6;border-radius:12px;color:#53675e;font-size:15px;margin:8px auto 16px}
+.guided-unit .sentence-count{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7a8d83;font-weight:800}
+.guided-unit .stage-panel .word-progress{max-width:680px;margin:15px auto 20px}
+@media(max-width:850px){.guided-unit .stage-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:520px){.guided-unit .stage-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.guided-unit .stage-tab{min-height:58px;font-size:10px;padding:7px 4px}.guided-unit .stage-actions{display:grid;grid-template-columns:1fr 1fr}.guided-unit .stage-actions button{width:100%;min-width:0}.guided-unit .stage-actions .stage-prev{grid-column:1/-1;margin:0}.guided-unit .stage-panel{min-height:350px;padding:15px}.guided-unit .stage-panel .single-word-card{min-height:285px;padding:18px}}
 </style>
 </head>
 <body>
@@ -132,7 +156,7 @@ function renderUnit(i){
  const parts=readingParts(u).map((p,j)=>'<article class="reading-part"><span class="pill">Part '+(j+1)+'</span><p class="fa" lang="fa">'+p+'</p><p class="small muted">Read this part slowly, then read it again without looking at the English translation.</p></article>').join('');
  const dialogue=u.speak.map((d,j)=>'<div class="dialogue '+(j%2?'right':'')+'"><b>'+d[0]+':</b> <span class="fa" lang="fa">'+d[1]+'</span><br><span class="pron roman">'+d[2]+'</span><br>'+d[3]+' <button class="secondary" type="button" data-word="'+d[1]+'">Listen</button></div>').join('');
  const examItems=u.v.slice(0,5).map((w,j)=>({q:'What does “'+w[0]+'” mean?',options:[w[2],u.v[(j+1)%u.v.length][2],u.v[(j+2)%u.v.length][2]],answer:w[2]}));
- el.innerHTML='<div class="unit-head"><div><span class="pill">Unit '+(i+1)+' · A1</span><h2>'+u.title+'</h2><p>'+u.goal+'</p></div><div class="stage-status">'+st.done.length+'/9 sections completed</div></div><div class="progress unit-progress"><span style="width:'+(st.done.length/9*100)+'%"></span></div><div class="stage-tabs">'+stageNames.map((n,j)=>'<button type="button" class="stage-tab '+(j===current?'active':'')+' '+(st.done.includes(j)?'finished':'')+'" data-stage="'+j+'" '+(j>current&&!st.done.includes(j)?'disabled':'')+'><span>'+stageIcons[j]+'</span> '+(j+1)+'. '+n+(st.done.includes(j)?' ✓':'')+'</button>').join('')+'</div><div class="stage-panel" id="stage-panel-'+i+'"></div>';
+ el.innerHTML='<div class="unit-head"><div><span class="pill">Unit '+(i+1)+' · A1</span><h2>'+u.title+'</h2><p>'+u.goal+'</p></div><div class="stage-status">'+st.done.length+'/9 sections completed</div></div><div class="progress unit-progress"><span style="width:'+(st.done.length/9*100)+'%"></span></div><div class="stage-tabs" aria-label="Lesson stages">'+stageNames.map((n,j)=>'<button type="button" class="stage-tab '+(j===current?'active':'')+' '+(st.done.includes(j)?'finished':'')+'" data-stage="'+j+'" '+(j!==current?'disabled':'')+' aria-current="'+(j===current?'step':'false')+'"><span>'+stageIcons[j]+'</span><span>'+(j+1)+'. '+n+'</span>'+(st.done.includes(j)?'<b>✓ Done</b>':'')+'</button>').join('')+'</div><div class="stage-panel" id="stage-panel-'+i+'" aria-live="polite"></div>';
  unitList.appendChild(el);
  function drawStage(){
   const panel=el.querySelector('.stage-panel'),s=st.current;
@@ -148,7 +172,7 @@ function renderUnit(i){
   if(s===1){
    items=u.v.map(w=>sentenceFor(i,w));
    total=items.length;idx=Math.min(idx,total-1);const x=items[idx],w=u.v[idx];
-   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>Study one example at a time. Notice how the new word is used in a natural sentence.</p><div class="single-word-card"><div class="single-word-art">'+(imageFor[w[0]]||'💬')+'</div><div class="single-word-meaning">'+w[2]+'</div><div class="single-word-dari fa" lang="fa">'+x.dari+'</div>'+(x.roman?'<div class="single-word-roman roman">'+x.roman+'</div>':'')+(x.en?'<p>'+x.en+'</p>':'<p class="small muted">Read the Dari sentence aloud and identify the highlighted lesson word.</p>')+'<button class="secondary" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button></div>';
+   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>One word, one example sentence. Read the sentence, understand its meaning, and say it aloud before continuing.</p><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><div class="single-word-card"><span class="sentence-count">Example '+(idx+1)+' of '+total+'</span><div class="sentence-focus">'+(imageFor[w[0]]||'💬')+' <span>'+w[0]+'</span> <span>·</span> <span>'+w[2]+'</span></div><div class="sentence-dari fa" lang="fa">'+x.dari+'</div>'+(x.roman?'<div class="single-word-roman roman">'+x.roman+'</div>':'')+(x.en?'<div class="sentence-translation"><b>English meaning</b><br>'+x.en+'</div>':'<div class="sentence-translation">Read the sentence carefully. Focus on how <b>'+w[0]+'</b> is used in context.</div>')+'<button class="secondary" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button></div>';
   }
   if(s===2){
    const full=i===0?unitOneReading.dari:u.read,fullEn=i===0?unitOneReading.en:u.readEn;
@@ -202,7 +226,7 @@ function renderUnit(i){
   panel.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===u.correct?'Correct.':'Try again after reviewing the lesson.'}));
   panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.practice-feedback').textContent=btn.dataset.choice===u.v[0][2]?'Correct!':'Not quite. Review the Words section and try again.'}));
  }
- el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{const j=Number(btn.dataset.stage);if(j<=st.current||st.done.includes(j)){st.current=j;saveStages();drawStage()}}));
+ el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{if(Number(btn.dataset.stage)===st.current)drawStage()}));
  drawStage();
 }
 units.forEach((u,i)=>renderUnit(i));
