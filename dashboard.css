@@ -23,3 +23,27 @@
 .hero-secondary{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--rose-dark);font-size:12px;font-weight:850;transition:transform .16s,background .16s}
 .hero-secondary:hover{background:#fff5f9;transform:translateY(-1px)}
 @media(max-width:760px){.dashboard-hero{margin-top:0;padding:22px}.dashboard-hero h1{font-size:28px}.dashboard-hero-actions>*{width:100%;justify-content:center}}
+
+/* Afghan Dari interface direction: preserve the existing rose palette and card system. */
+body.dari-ui{direction:rtl;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body.dari-ui .app-shell{direction:rtl}
+body.dari-ui .sidebar,body.dari-ui .main-area{direction:rtl}
+body.dari-ui .side-brand,body.dari-ui .side-nav a,body.dari-ui .promo-button{direction:rtl}
+body.dari-ui .topbar,body.dari-ui .top-actions,body.dari-ui .profile,body.dari-ui .language-switch{direction:rtl}
+body.dari-ui .creator-credit{text-align:left}
+body.dari-ui .welcome-title,body.dari-ui .welcome p,body.dari-ui .panel,body.dari-ui .courses-section,body.dari-ui .dashboard-hero{text-align:right}
+body.dari-ui .welcome-title .wave{margin-right:0;margin-left:6px}
+body.dari-ui .panel-heading,body.dari-ui .courses-heading,body.dari-ui .course-toolbar{direction:rtl}
+body.dari-ui .action-row{text-align:right;direction:rtl}
+body.dari-ui .action-row>span:nth-child(2){text-align:right}
+body.dari-ui .task-item,body.dari-ui .starred-word{direction:rtl}
+body.dari-ui .course-table{direction:rtl}
+body.dari-ui .course-table th,body.dari-ui .course-table td{text-align:right}
+body.dari-ui .course-name{direction:rtl}
+body.dari-ui .course-name>span:last-child{text-align:right}
+body.dari-ui .profile-copy input{text-align:right;direction:rtl}
+body.dari-ui .calendar-weekdays,body.dari-ui .calendar-days,body.dari-ui .calendar-footer{text-align:center}
+body.dari-ui .chart-legend,body.dari-ui .filter-tabs,body.dari-ui .footer-links{direction:rtl}
+body.dari-ui .dashboard-hero-actions{direction:rtl}
+body.dari-ui .primary-button{direction:rtl}
+body.dari-ui .language-switch select{direction:rtl}
