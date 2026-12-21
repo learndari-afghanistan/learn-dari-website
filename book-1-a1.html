@@ -1270,3 +1270,62 @@ document.getElementById('examRestart').onclick=()=>{qi=0;score=0;document.getEle
   min-height:76px!important;height:76px!important;padding:7px 5px!important;
  }
 }
+
+
+/* Final compact sizing: smaller illustration and overall sentence card */
+#unitList .guided-unit .sentence-learning-card{
+  width:min(100%,680px)!important;
+  max-width:680px!important;
+  padding:10px 12px!important;
+  gap:6px!important;
+  border-radius:14px!important;
+  box-shadow:0 5px 14px #a52e6808!important;
+}
+#unitList .guided-unit .sentence-learning-card .single-word-art{
+  width:28px!important;height:28px!important;font-size:17px!important;
+  border-radius:8px!important;margin:0 auto!important;
+}
+#unitList .guided-unit .sentence-learning-card .word-field-label{
+  font-size:9px!important;line-height:1.15!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-target-word{
+  font-size:clamp(30px,4.5vw,40px)!important;line-height:1.2!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-dari{
+  font-size:clamp(21px,3.3vw,30px)!important;line-height:1.4!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-info-grid{
+  width:min(100%,560px)!important;gap:7px!important;margin:1px auto!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-pronunciation,
+#unitList .guided-unit .sentence-learning-card .sentence-translation{
+  min-height:64px!important;height:64px!important;padding:6px 8px!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-roman,
+#unitList .guided-unit .sentence-learning-card .sentence-english{
+  font-size:13px!important;line-height:1.25!important;padding:3px!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-audio{
+  min-height:32px!important;padding:5px 12px!important;font-size:11px!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-navigation{
+  width:min(100%,560px)!important;gap:7px!important;margin:0 auto!important;
+}
+#unitList .guided-unit .sentence-learning-card .sentence-navigation button{
+  min-height:32px!important;min-width:110px!important;padding:5px 10px!important;font-size:11px!important;
+}
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card) .word-reminder{
+  width:min(100%,680px)!important;font-size:10px!important;line-height:1.3!important;margin:2px auto 0!important;
+}
+@media(max-width:600px){
+  #unitList .guided-unit .sentence-learning-card{padding:8px 9px!important;gap:5px!important}
+  #unitList .guided-unit .sentence-learning-card .single-word-art{width:24px!important;height:24px!important;font-size:15px!important}
+  #unitList .guided-unit .sentence-learning-card .sentence-target-word{font-size:31px!important}
+  #unitList .guided-unit .sentence-learning-card .sentence-dari{font-size:21px!important;line-height:1.35!important}
+  #unitList .guided-unit .sentence-learning-card .sentence-info-grid{gap:5px!important}
+  #unitList .guided-unit .sentence-learning-card .sentence-pronunciation,
+  #unitList .guided-unit .sentence-learning-card .sentence-translation{min-height:58px!important;height:58px!important;padding:5px 4px!important}
+  #unitList .guided-unit .sentence-learning-card .sentence-roman,
+  #unitList .guided-unit .sentence-learning-card .sentence-english{font-size:11px!important}
+  #unitList .guided-unit .sentence-learning-card .sentence-navigation button{min-height:30px!important;padding:4px 7px!important;font-size:10px!important}
+}
