@@ -1333,5 +1333,24 @@ const qs=units.flatMap((u,i)=>[0,1].map(j=>{const w=u.v[(i*3+j*7)%u.v.length];re
 function showQ(){const q=qs[qi];document.getElementById('examCount').textContent='Question '+(qi+1)+' of '+qs.length;document.getElementById('examQuestion').textContent=q[0];document.getElementById('examFeedback').textContent='';document.getElementById('examProgress').style.width=(qi/qs.length*100)+'%';document.getElementById('examOptions').innerHTML=q[1].map(o=>'<button type="button">'+o+'</button>').join('');answered=false;document.querySelectorAll('#examOptions button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;if(b.textContent===q[2])score++;document.getElementById('examFeedback').textContent=b.textContent===q[2]?'Correct!':'Correct answer: '+q[2];document.querySelectorAll('#examOptions button').forEach(x=>x.disabled=true);document.getElementById('examScore').textContent='Current score: '+score+' / '+(qi+1)})}
 document.getElementById('examNext').onclick=()=>{if(!answered){document.getElementById('examFeedback').textContent='Please choose an answer first.';return}if(qi<qs.length-1){qi++;showQ()}else{document.getElementById('examQuestion').textContent='Book 1 test completed';document.getElementById('examOptions').innerHTML='';document.getElementById('examFeedback').textContent='Final score: '+score+' / '+qs.length+' ('+Math.round(score/qs.length*100)+'%)';document.getElementById('examProgress').style.width='100%';document.getElementById('examNext').disabled=true}};
 document.getElementById('examRestart').onclick=()=>{qi=0;score=0;document.getElementById('examNext').disabled=false;document.getElementById('examScore').textContent='';showQ()};showQ();
+
+/* Dashboard deep-link: open the existing Unit 1 lesson at the saved or requested stage. */
+try{
+ const dashboardQuery=new URLSearchParams(window.location.search);
+ if(dashboardQuery.get("unit")==="1"){
+  if(dashboardQuery.get("restart")==="1"){
+   const restartState=stateFor(0);restartState.current=0;restartState.wordIndex=0;restartState.itemIndex=0;saveStages();
+  }else if(dashboardQuery.has("stage")){
+   const requestedStage=Number(dashboardQuery.get("stage"));
+   if(Number.isInteger(requestedStage)&&requestedStage>=0&&requestedStage<=8){const targetState=stateFor(0);targetState.current=requestedStage;saveStages();}
+  }
+  startUnits();
+  openUnit(0);
+  const targetStage=stateFor(0).current;
+  const targetTab=document.querySelector('#unit-1 .stage-tab[data-stage="'+targetStage+'"]');
+  if(targetTab)targetTab.click();
+ }
+}catch(error){console.error("Could not open the requested dashboard lesson:",error);}
+
 </script>
 </body></html>
