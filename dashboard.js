@@ -80,14 +80,14 @@ function filters(){
    const completed=row.dataset.course==="book1"?!!unit.examPassed:false;
    row.hidden=f==="completed"?!completed:f==="current"?completed:false;
   });
-  setText("#courseTotal",rows.filter(r=>!r.hidden).length+" courses");
+  setText("#courseTotal",activeLanguage==="fa"?rows.filter(r=>!r.hidden).length.toLocaleString("fa-AF")+" کتاب":rows.filter(r=>!r.hidden).length+" courses");
  }));
 }
 function profile(){
  const input=$("#learnerName"),saved=localStorage.getItem(NAME_KEY)||"Mustafa Mehri";
  input.value=saved;setText("#welcomeName",saved==="Mustafa Mehri"?"!":", "+saved+"!");
  setText("#profileRole",saved==="Mustafa Mehri"?"Owner · Free Plan":"Learner · Free Plan");
- input.addEventListener("change",()=>{const name=input.value.trim()||"Learner";input.value=name;try{localStorage.setItem(NAME_KEY,name)}catch{}setText("#welcomeName",", "+name+"!");setText("#profileRole",name==="Mustafa Mehri"?"Owner · Free Plan":"Learner · Free Plan")});
+ input.addEventListener("change",()=>{const name=input.value.trim()||"Learner";input.value=name;try{localStorage.setItem(NAME_KEY,name)}catch{}setText("#welcomeName",", "+name+"!");setText("#profileRole",activeLanguage==="fa"?(name==="Mustafa Mehri"?"مالک · طرح رایگان":"زبان‌آموز · طرح رایگان"):(name==="Mustafa Mehri"?"Owner · Free Plan":"Learner · Free Plan"))});
 }
 function mobileMenu(){
  const sidebar=$("#sidebar"),scrim=$("#mobileScrim"),button=$("#mobileMenu");
@@ -114,6 +114,7 @@ const DARI={
 "Select language":"زبان را انتخاب کنید","Your profile name":"نام نمایشی شما","Open menu":"باز کردن فهرست","Weekly activity chart":"نمودار فعالیت هفتگی","Filter courses":"فلتر کردن کتاب‌ها",
 "Mo":"د","Tu":"س","We":"چ","Th":"پ","Fr":"ج","Sa":"ش","Su":"ی"
 };
+const ENGLISH=Object.fromEntries(Object.entries(DARI).map(([english,dari])=>[dari,english]));
 function applyLanguage(language,save=true){
  activeLanguage=language==="fa"?"fa":"en";
  const dari=activeLanguage==="fa";
@@ -129,7 +130,7 @@ function applyLanguage(language,save=true){
  while((node=walker.nextNode())){
   const original=node.nodeValue,trimmed=original.trim();
   if(!trimmed)continue;
-  const translated=DARI[trimmed];
+  const translated=dari?DARI[trimmed]:ENGLISH[trimmed];
   if(translated){
    const leading=(original.match(/^\s*/)||[""])[0];
    const trailing=(original.match(/\s*$/)||[""])[0];
