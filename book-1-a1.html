@@ -1183,6 +1183,158 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
  }
 }
 
+
+/* Reading Practice action controls use an isolated grid, avoiding inherited flex/grid shrink rules. */
+#unitList .guided-unit .reading-practice-actions{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(180px,max-content))!important;
+ justify-content:center!important;
+ align-items:center!important;
+ justify-items:stretch!important;
+ gap:12px!important;
+ width:100%!important;
+ max-width:780px!important;
+ min-width:0!important;
+ min-height:64px!important;
+ height:auto!important;
+ flex:none!important;
+ overflow:visible!important;
+ margin:18px auto 32px!important;
+ padding:16px 10px 12px!important;
+ border-top:1px solid #eadde5!important;
+}
+#unitList .guided-unit .reading-practice-actions > button,
+#unitList .guided-unit .reading-practice-actions > button.item-next,
+#unitList .guided-unit .reading-practice-actions > button.item-prev,
+#unitList .guided-unit .reading-practice-actions > button.stage-next{
+ display:inline-flex!important;
+ position:relative!important;
+ float:none!important;
+ flex:none!important;
+ grid-column:auto!important;
+ width:auto!important;
+ min-width:180px!important;
+ max-width:none!important;
+ min-height:48px!important;
+ height:auto!important;
+ padding:12px 22px!important;
+ margin:0!important;
+ align-items:center!important;
+ justify-content:center!important;
+ justify-self:center!important;
+ text-align:center!important;
+ text-indent:0!important;
+ line-height:1.35!important;
+ white-space:nowrap!important;
+ overflow:visible!important;
+ visibility:visible!important;
+ opacity:1!important;
+ writing-mode:horizontal-tb!important;
+ text-orientation:mixed!important;
+ transform:none!important;
+ cursor:pointer!important;
+ border:1px solid #b84d83!important;
+ border-radius:11px!important;
+ background:#b84d83!important;
+ color:#fff!important;
+ font:inherit!important;
+ font-weight:750!important;
+}
+#unitList .guided-unit .reading-practice-actions > button:hover{
+ background:#a33d73!important;
+ border-color:#a33d73!important;
+}
+#unitList .guided-unit .reading-practice-actions > button:disabled{
+ opacity:.5!important;
+ cursor:not-allowed!important;
+}
+#unitList .guided-unit .reading-practice-card{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ width:100%!important;
+ max-width:780px!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+ flex:none!important;
+}
+#unitList .guided-unit .reading-practice-card .reading-practice-options{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ justify-content:center!important;
+ width:100%!important;
+ max-width:680px!important;
+ margin:16px auto!important;
+ gap:12px!important;
+}
+#unitList .guided-unit .reading-practice-card .reading-practice-options > button{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ min-height:52px!important;
+ height:auto!important;
+ padding:12px 18px!important;
+ margin:0!important;
+ flex:none!important;
+ text-align:center!important;
+ white-space:normal!important;
+ writing-mode:horizontal-tb!important;
+ cursor:pointer!important;
+}
+#unitList .guided-unit.reading-practice-active{
+ height:auto!important;
+ min-height:calc(100svh - 120px)!important;
+ max-height:none!important;
+ overflow:visible!important;
+}
+#unitList .guided-unit.reading-practice-active .stage-sections,
+#unitList .guided-unit.reading-practice-active .stage-panel{
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+}
+#unitList .guided-unit.reading-practice-active .stage-panel{
+ display:flex!important;
+ flex:0 0 auto!important;
+ flex-direction:column!important;
+ justify-content:flex-start!important;
+}
+@media(max-width:700px){
+ #unitList .guided-unit .reading-practice-actions{
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  gap:10px!important;
+  margin:16px auto 36px!important;
+  padding:14px 0 16px!important;
+ }
+ #unitList .guided-unit .reading-practice-actions > button,
+ #unitList .guided-unit .reading-practice-actions > button.item-next,
+ #unitList .guided-unit .reading-practice-actions > button.item-prev,
+ #unitList .guided-unit .reading-practice-actions > button.stage-next{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  justify-self:stretch!important;
+  white-space:normal!important;
+ }
+ #unitList .guided-unit .reading-practice-card .reading-practice-options{
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  gap:9px!important;
+ }
+ #unitList .guided-unit .reading-practice-card .reading-practice-options > button{
+  width:100%!important;
+  min-height:48px!important;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -1439,7 +1591,7 @@ function renderUnit(i){
   const stepNext=s>0&&s!==1&&s!==2&&!(s===3&&idx===total-1&&st.done.includes(3))&&(s<8||(s===8&&!st.examPassed))?'<button type="button" class="item-next" '+((s===3&&st.readingPracticeAnswers[idx]!==true)||(s===4&&!String((st.writingAnswers||{})[String(s)+':'+String(idx)]||'').trim())||(s===5&&st.listeningAnswers[idx]!==true)||(s===7&&st.practiceAnswers[idx]!==true)?'disabled':'')+'>'+(s===3?(idx<total-1?'Next Exercise →':'Complete Reading Practice ✓'):s===8?(idx<total-1?'Next question →':'Submit exam →'):idx<total-1?'Next →':'Complete section & continue →')+'</button>':'';
   el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';el.querySelectorAll('.stage-tab').forEach((btn,j)=>{btn.classList.toggle('finished',st.done.includes(j));if(st.done.includes(j)&&!btn.querySelector('b'))btn.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');});
   const sectionNext=(s===2||s===3&&st.done.includes(3))?'<button type="button" class="stage-next">'+(s===3?'Finish Section 4 / Continue to Writing →':'Next section →')+'</button>':'';
-  panel.innerHTML=body+'<div class="stage-actions">'+previous+stepPrev+stepNext+sectionNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';panel.dataset.stageIndex=String(s);if(s===2&&!panel.querySelector('.unified-reading-card')){panel.innerHTML='<article class="single-word-card unified-reading-card"><h3>خوانش متن · Reading Text</h3><p>The reading passage could not be displayed. Please reload this lesson.</p></article>';console.error('Reading Text stage rendered without its unified card.');}
+  panel.innerHTML=body+'<div class="stage-actions'+(s===3?' reading-practice-actions':'')+'">'+previous+stepPrev+stepNext+sectionNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';panel.dataset.stageIndex=String(s);if(s===2&&!panel.querySelector('.unified-reading-card')){panel.innerHTML='<article class="single-word-card unified-reading-card"><h3>خوانش متن · Reading Text</h3><p>The reading passage could not be displayed. Please reload this lesson.</p></article>';console.error('Reading Text stage rendered without its unified card.');}
   const writingArea=panel.querySelector('textarea');
   if(writingArea){
    const writingKey=String(s)+':'+String(idx);
