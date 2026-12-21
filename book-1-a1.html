@@ -1438,6 +1438,54 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
  #unitList .guided-unit .writing-single-trace{font-size:28px!important}
 }
 
+
+/* Section 5 final compact layout: keep the complete writing task in one viewport. */
+#unitList .guided-unit:has(.writing-stage){min-height:0!important;height:auto!important;scroll-margin-top:112px!important;overflow:visible!important}
+#unitList .guided-unit .stage-panel:has(.writing-stage){padding:6px 12px 8px!important;margin:0!important;min-height:0!important;height:auto!important;overflow:visible!important;display:block!important}
+#unitList .guided-unit .writing-stage{max-width:680px!important;width:100%!important;margin:0 auto!important}
+#unitList .guided-unit .writing-stage>h3{font-size:1.08rem!important;line-height:1.2!important;margin:0 0 3px!important}
+#unitList .guided-unit .writing-intro{display:none!important;margin:0!important}
+#unitList .guided-unit .writing-single-card{box-sizing:border-box!important;width:100%!important;max-width:680px!important;margin:0 auto!important;padding:12px 16px!important;gap:4px!important;border-radius:15px!important}
+#unitList .guided-unit .writing-task-heading{gap:6px!important;margin:0!important;font-size:.82rem!important}
+#unitList .guided-unit .writing-task-heading .pill{padding:4px 8px!important}
+#unitList .guided-unit .writing-single-model{font-size:clamp(38px,5vw,50px)!important;line-height:1.02!important;margin:0!important}
+#unitList .guided-unit .writing-pron,#unitList .guided-unit .writing-meaning{font-size:.86rem!important;line-height:1.15!important;margin:0!important}
+#unitList .guided-unit .writing-single-trace{font-size:clamp(25px,3.4vw,32px)!important;line-height:1!important;margin:0!important;padding:0 0 3px!important}
+#unitList .guided-unit .writing-field-label{font-size:.82rem!important;line-height:1.15!important;margin:2px 0 0!important}
+#unitList .guided-unit .writing-single-input{box-sizing:border-box!important;height:44px!important;min-height:44px!important;margin:0!important;padding:6px 12px!important;font-size:19px!important;line-height:1.2!important}
+#unitList .guided-unit .writing-single-actions{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important;margin:2px 0 0!important}
+#unitList .guided-unit .writing-single-actions button,#unitList .guided-unit .writing-answer-actions button{min-height:37px!important;height:auto!important;padding:6px 11px!important;font-size:.84rem!important;line-height:1.15!important;border-radius:9px!important;white-space:normal!important}
+#unitList .guided-unit .writing-answer-actions{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important;margin:2px auto 0!important;width:100%!important}
+#unitList .guided-unit .writing-answer-actions .writing-check{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:145px!important;max-width:none!important;min-height:38px!important;margin:0!important;padding:7px 13px!important;font-size:.86rem!important}
+#unitList .guided-unit .writing-answer-actions .item-prev,#unitList .guided-unit .writing-answer-actions .item-next{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:120px!important;min-height:38px!important;margin:0!important;padding:7px 13px!important;font-size:.86rem!important;flex:0 1 auto!important}
+#unitList .guided-unit .writing-answer-actions .item-next{background:#b84d83!important;color:#fff!important}
+#unitList .guided-unit .writing-answer-actions .item-prev{background:#fbeaf2!important;color:#a33d73!important}
+#unitList .guided-unit .writing-answer-actions .item-next:disabled{opacity:.45!important}
+#unitList .guided-unit .writing-feedback{order:5;flex:0 0 100%!important;width:100%!important;min-height:16px!important;margin:0!important;padding:0!important;text-align:center!important;font-size:.82rem!important;line-height:1.2!important}
+#unitList .guided-unit .writing-feedback:empty{display:none!important}
+#unitList .guided-unit .dari-onscreen-keyboard{margin:4px 0!important;padding:6px!important;gap:3px!important;grid-template-columns:repeat(10,minmax(0,1fr))!important}
+#unitList .guided-unit .dari-onscreen-keyboard button{min-height:30px!important;padding:2px!important;font-size:15px!important}
+#unitList .guided-unit .stage-actions:has(.stage-prev),#unitList .guided-unit .stage-actions:has(.stage-next){display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important;width:100%!important;max-width:680px!important;min-height:0!important;height:auto!important;margin:6px auto 0!important;padding:0 4px 4px!important}
+#unitList .guided-unit .stage-actions .stage-prev,#unitList .guided-unit .stage-actions .stage-next{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:125px!important;width:auto!important;min-height:36px!important;height:auto!important;margin:0!important;padding:6px 11px!important;font-size:.82rem!important;line-height:1.15!important;white-space:normal!important}
+#unitList .guided-unit .stage-actions .stage-next{min-width:190px!important;background:#b84d83!important;color:#fff!important}
+@media(max-width:700px){
+ #unitList .guided-unit .stage-panel:has(.writing-stage){padding:6px 8px 8px!important}
+ #unitList .guided-unit .writing-single-card{padding:11px 10px!important}
+ #unitList .guided-unit .writing-single-actions button{flex:1 1 135px!important}
+ #unitList .guided-unit .writing-answer-actions{gap:6px!important}
+ #unitList .guided-unit .writing-answer-actions .writing-check,#unitList .guided-unit .writing-answer-actions .item-prev,#unitList .guided-unit .writing-answer-actions .item-next{flex:1 1 110px!important;min-width:0!important}
+ #unitList .guided-unit .dari-onscreen-keyboard{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+ #unitList .guided-unit .stage-actions button{flex:0 1 auto!important;min-width:0!important}
+}
+@media(min-width:701px) and (max-height:850px){
+ #unitList .guided-unit .stage-panel:has(.writing-stage){padding-top:3px!important;padding-bottom:5px!important}
+ #unitList .guided-unit .writing-single-card{padding:9px 14px!important;gap:3px!important}
+ #unitList .guided-unit .writing-single-model{font-size:40px!important}
+ #unitList .guided-unit .writing-single-trace{font-size:26px!important}
+ #unitList .guided-unit .writing-single-input{height:42px!important;min-height:42px!important}
+ #unitList .guided-unit .stage-actions{margin-top:4px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1659,7 +1707,7 @@ function renderUnit(i){
    total=writingWords.length;idx=Math.max(0,Math.min(Number(idx)||0,total-1));
    const word=writingWords[idx],saved=(st.writingAnswers||{})[String(idx)]||'',isChecked=Array.isArray(st.writingChecked)&&st.writingChecked[idx]===true;
    const allChecked=writingWords.every((_,j)=>Array.isArray(st.writingChecked)&&st.writingChecked[j]===true);
-   body='<section class="writing-stage"><h3>Writing · نوشتن</h3><p class="writing-intro">Write one word at a time. Study the model, then type or copy the word in Dari from right to left.</p><div class="writing-task-card writing-single-card"><div class="writing-task-heading"><span class="pill">Word '+(idx+1)+' of '+total+' · واژهٔ '+(idx+1)+' از '+total+'</span><span class="small muted">Unit 1 · A1</span></div><div class="writing-single-model" lang="fa" dir="rtl">'+word[0]+'</div><div class="writing-pron">'+word[1]+'</div><div class="writing-meaning">'+word[2]+'</div><div class="writing-trace writing-single-trace" lang="fa" dir="rtl" aria-hidden="true">'+word[0]+'</div><label class="writing-field-label" for="writing-word-'+i+'-'+idx+'">Write this word · این واژه را بنویسید</label><input id="writing-word-'+i+'-'+idx+'" class="dari-writing-area writing-field writing-single-input" type="text" data-answer="'+escapeHtml(word[0])+'" dir="rtl" lang="fa" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اینجا به زبان دری بنویسید... · Write in Dari here..." value="'+escapeHtml(saved)+'"><div class="writing-single-actions"><button type="button" class="secondary writing-listen" data-word="'+escapeHtml(word[0])+'">🔊 Listen to word</button><button type="button" class="secondary writing-keyboard-toggle" aria-expanded="false">Dari keyboard / کیبورد دری</button></div><div class="dari-onscreen-keyboard" hidden aria-label="Dari on-screen keyboard">'+['ا','آ','ب','پ','ت','ټ','ث','ج','چ','ح','خ','د','ډ','ذ','ر','ړ','ز','ژ','س','ش','ښ','ص','ض','ط','ظ','ع','غ','ف','ق','ک','ګ','ل','م','ن','ڼ','و','ه','ۀ','ی','ې','ۍ','ء','ٔ','،','؟','␣','⌫'].map(ch=>'<button type="button" class="secondary dari-key" data-key="'+escapeHtml(ch)+'">'+(ch==='␣'?'Space':ch==='⌫'?'⌫':ch)+'</button>').join('')+'</div><button type="button" class="writing-check">Check answer / بررسی</button><p class="answer writing-feedback" aria-live="polite">'+(isChecked?'✓ Correct! واژهٔ درست است.':'')+'</p></div></section>';
+   body='<section class="writing-stage"><h3>Writing · نوشتن</h3><p class="writing-intro">Write one word at a time. Study the model, then type or copy the word in Dari from right to left.</p><div class="writing-task-card writing-single-card"><div class="writing-task-heading"><span class="pill">Word '+(idx+1)+' of '+total+' · واژهٔ '+(idx+1)+' از '+total+'</span><span class="small muted">Unit 1 · A1</span></div><div class="writing-single-model" lang="fa" dir="rtl">'+word[0]+'</div><div class="writing-pron">'+word[1]+'</div><div class="writing-meaning">'+word[2]+'</div><div class="writing-trace writing-single-trace" lang="fa" dir="rtl" aria-hidden="true">'+word[0]+'</div><label class="writing-field-label" for="writing-word-'+i+'-'+idx+'">Write this word · این واژه را بنویسید</label><input id="writing-word-'+i+'-'+idx+'" class="dari-writing-area writing-field writing-single-input" type="text" data-answer="'+escapeHtml(word[0])+'" dir="rtl" lang="fa" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اینجا به زبان دری بنویسید... · Write in Dari here..." value="'+escapeHtml(saved)+'"><div class="writing-single-actions"><button type="button" class="secondary writing-listen" data-word="'+escapeHtml(word[0])+'">🔊 Listen to word</button><button type="button" class="secondary writing-keyboard-toggle" aria-expanded="false">Dari keyboard / کیبورد دری</button></div><div class="dari-onscreen-keyboard" hidden aria-label="Dari on-screen keyboard">'+['ا','آ','ب','پ','ت','ټ','ث','ج','چ','ح','خ','د','ډ','ذ','ر','ړ','ز','ژ','س','ش','ښ','ص','ض','ط','ظ','ع','غ','ف','ق','ک','ګ','ل','م','ن','ڼ','و','ه','ۀ','ی','ې','ۍ','ء','ٔ','،','؟','␣','⌫'].map(ch=>'<button type="button" class="secondary dari-key" data-key="'+escapeHtml(ch)+'">'+(ch==='␣'?'Space':ch==='⌫'?'⌫':ch)+'</button>').join('')+'</div><div class="writing-answer-actions"><button type="button" class="writing-check">Check answer / بررسی</button><p class="answer writing-feedback" aria-live="polite">'+(isChecked?'✓ Correct! واژهٔ درست است.':'')+'</p></div></section>';
   }  if(s===5){
    items=i===0?u.v.map((w,j)=>({name:w[0],meaning:w[2],file:'audio/book1/unit01/word-'+String(j+1).padStart(2,'0')+'.mp3',text:w[0]})).concat([{name:'Full Unit 1 reading passage',meaning:'Listen to all seven sentences.',file:'audio/book1/unit01/reading.mp3',text:unitOneReading.dari}]):u.v.map((w,j)=>({name:w[0],meaning:w[2],file:'',text:w[0]}));
    total=items.length;idx=Math.min(idx,total-1);const a=items[idx];
@@ -1693,7 +1741,7 @@ function renderUnit(i){
   el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';el.querySelectorAll('.stage-tab').forEach((btn,j)=>{btn.classList.toggle('finished',st.done.includes(j));if(st.done.includes(j)&&!btn.querySelector('b'))btn.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');});
   const writingAllChecked=s===4&&Array.from({length:8},(_,j)=>Array.isArray(st.writingChecked)&&st.writingChecked[j]===true).every(Boolean);
   const sectionNext=(s===2||s===3&&st.done.includes(3)||s===4&&writingAllChecked)?'<button type="button" class="stage-next">'+(s===3?'Finish Section 4 / Continue to Writing →':s===4?'Finish Section 5 / Continue to Listening →':'Next section →')+'</button>':'';
-  panel.innerHTML=body+'<div class="stage-actions'+(s===3?' reading-practice-actions':'')+'">'+previous+stepPrev+stepNext+sectionNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';panel.dataset.stageIndex=String(s);if(s===2&&!panel.querySelector('.unified-reading-card')){panel.innerHTML='<article class="single-word-card unified-reading-card"><h3>خوانش متن · Reading Text</h3><p>The reading passage could not be displayed. Please reload this lesson.</p></article>';console.error('Reading Text stage rendered without its unified card.');}
+  panel.innerHTML=body+'<div class="stage-actions'+(s===3?' reading-practice-actions':'')+'">'+previous+stepPrev+stepNext+sectionNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';if(s===4){const answerActions=panel.querySelector('.writing-answer-actions');const sectionActions=panel.querySelector('.stage-actions');[sectionActions?.querySelector('.item-prev'),sectionActions?.querySelector('.item-next')].forEach(button=>{if(button&&answerActions)answerActions.appendChild(button);});}panel.dataset.stageIndex=String(s);if(s===2&&!panel.querySelector('.unified-reading-card')){panel.innerHTML='<article class="single-word-card unified-reading-card"><h3>خوانش متن · Reading Text</h3><p>The reading passage could not be displayed. Please reload this lesson.</p></article>';console.error('Reading Text stage rendered without its unified card.');}
   const writingFields=panel.querySelectorAll('.writing-field');
   if(writingFields.length&&s===4){
    if(!Array.isArray(st.writingChecked))st.writingChecked=[];
