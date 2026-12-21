@@ -1124,7 +1124,7 @@ function renderUnit(i){
     {q:'Which word means “teacher”?',options:['استاد','شاگرد','دوست'],answer:'استاد'}
    ]:[{q:'What does '+u.v[0][0]+' mean?',options:[u.v[0][2],u.v[1][2],u.v[2][2]],answer:u.v[0][2]}];
    total=items.length;idx=Math.min(idx,total-1);const q=items[idx];
-   body='<h3>Practice · تمرین</h3><p>Mixed review: complete the sentence, recognize word order and match Dari words to their meanings.</p><div class="single-word-card"><span class="pill">Practice '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<button class="secondary practice-choice" type="button" data-choice="'+escapeHtml(o)+'">'+escapeHtml(o)+'</button>').join('')+'<p class="answer practice-feedback" aria-live="polite"></p></div>';
+   body='<h3>Practice · تمرین</h3><p>Mixed review: complete the sentence, recognize word order and match Dari words to their meanings.</p><div class="single-word-card"><span class="pill">Practice '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<button class="secondary practice-choice" type="button" data-choice="'+escapeHtml(o)+'" data-correct="'+escapeHtml(q.answer)+'">'+escapeHtml(o)+'</button>').join('')+'<p class="answer practice-feedback" aria-live="polite"></p></div>';
   }  if(s===8){
    total=examItems.length;idx=Math.min(idx,total-1);
    if(st.examPassed)body='<h3>Lesson Exam · امتحان درس</h3><div class="single-word-card"><div class="single-word-art">🏆</div><span class="pill">Lesson passed</span><h3>Well done!</h3><p>Your score: '+(st.examScore||0)+' / '+total+'</p><p>You have completed all nine stages of this lesson.</p><button type="button" class="next-unit-unlock">'+(i<units.length-1?'Unlock Unit '+(i+2)+' →':'Book 1 completed · Congratulations!')+'</button></div>';
@@ -1214,7 +1214,7 @@ function renderUnit(i){
   panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback');feedback.textContent=btn.dataset.answer===btn.dataset.correct?'✓ Correct!':'Not quite. Read the prompt again and try once more.';}));
   panel.querySelectorAll('.listening-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.listening-feedback');feedback.textContent=btn.dataset.choice===btn.dataset.correct?'✓ Correct!':'Listen again, then choose the word you heard.';}));
   panel.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===(i===0?'صبح بخیر':u.correct)?'Correct.':'Try again after reviewing the reading text.'}));
-  panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.practice-feedback').textContent=btn.dataset.choice===u.v[0][2]?'Correct!':'Not quite. Review the Words section and try again.'}));
+  panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.practice-feedback').textContent=btn.dataset.choice===btn.dataset.correct?'✓ Correct!':'Not quite. Review the question and try again.'}));
   panel.querySelectorAll('.grammar-practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.grammar-practice-feedback').textContent=btn.dataset.choice===u.correct?'Correct! “شما” is the polite form of “you”.':'Not quite. The polite form is “شما”.'}));
   }catch(error){
    console.error('Lesson stage render failed', {unit:i+1,stage:s,error});
