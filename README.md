@@ -9,7 +9,7 @@
 - **Developer:** Mustafa Mehri (مصطفی مهری)
 - **Curriculum Compiler:** Mustafa Mehri (مصطفی مهری)
 
-The curriculum alignment, website design, development, and completion are credited to Mustafa Mehri.
+The curriculum alignment, website design, development, and completion are credited to Mustafa Mehri (مصطفی مهری).
 
 ## Books
 - **Book 0 — Dari Literacy & Pre-A1 (Grade 1):** preparation lessons, alphabet groups, letter-keyword lessons, thematic reading and Afghan cultural notes. Three sample lessons demonstrate all nine learning sections.
@@ -22,4 +22,4 @@ Static HTML5, CSS3 and vanilla JavaScript. Learning progress is stored locally i
 Open `index.html` in a modern browser. For best compatibility with browser speech features, serve the folder using a simple local HTTP server.
 
 ## Copyright
-Learn Dari · Dari Book 1 (A1) & Book 0 (Pre-A1) — Created, designed, developed, and completed by Mustafa Mehri. © 2026 Mustafa Mehri. All rights reserved.
+Learn Dari · Dari Book 1 (A1) & Book 0 (Pre-A1) — Created, designed, developed, and completed by Mustafa Mehri (مصطفی مهری). © 2026 Mustafa Mehri.
