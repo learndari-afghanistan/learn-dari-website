@@ -998,6 +998,7 @@ const imageFor={
 function saveStages(){try{localStorage.setItem(stageKey,JSON.stringify(stageData))}catch(e){}}
 function stateFor(i){if(!stageData[i]||typeof stageData[i]!=='object')stageData[i]={current:0,done:[],examPassed:false,wordIndex:0,itemIndex:0};const st=stageData[i];if(!Number.isInteger(st.current)||st.current<0||st.current>8)st.current=0;if(!Array.isArray(st.done))st.done=[];st.done=st.done.filter(n=>Number.isInteger(n)&&n>=0&&n<=8);if(typeof st.examPassed!=='boolean')st.examPassed=false;if(!Number.isInteger(st.wordIndex)||st.wordIndex<0)st.wordIndex=0;if(!Number.isInteger(st.itemIndex)||st.itemIndex<0)st.itemIndex=0;return st}
 function sentenceFor(i,w){const ex=i===0?unitOneExamples[w[0]]:null;return ex?ex:{dari:exampleSentences[w[0]]||('من '+w[0]+' را یاد می‌گیرم.'),roman:'',en:''}}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function readingParts(u){const words=u.read.split(/(?<=[.!؟])\s+/).filter(Boolean);return words.length>1?words:[u.read]}
 function renderUnit(i){
  const u=units[i],st=stateFor(i),current=Math.min(st.current,8);
