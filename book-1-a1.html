@@ -1054,13 +1054,19 @@ function renderUnit(i){
   panel.replaceChildren();
   panel.setAttribute('data-rendering-stage',String(s));
   try{
-  el.querySelectorAll('.stage-tab').forEach((btn,j)=>{btn.classList.toggle('active',j===s);btn.classList.toggle('finished',st.done.includes(j));btn.disabled=j>s&&!st.done.includes(j)});
+  el.querySelectorAll('.stage-tab').forEach((btn,j)=>{btn.classList.toggle('active',j===s);btn.classList.toggle('finished',st.done.includes(j));btn.disabled=false});
   el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';
   el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';
   let body='';
   if(s===0){
    const wi=Math.max(0,Math.min(st.wordIndex,u.v.length-1)),w=u.v[wi];
-   body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>Study the Dari word, pronunciation and English meaning.</p><p class="unit-one-big-note">بزرگ = کلان = Big · Both Dari words mean “big”.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label></div><span class="pill">Word '+(wi+1)+' of '+u.v.length+'</span></div><div class="word-progress"><span style="width:'+((wi+1)/u.v.length*100)+'%"></span></div><article class="single-word-card word-learning-card"><div class="single-word-art">'+(imageFor[w[0]]||'📘')+'</div><div class="word-field-label">Dari word · واژه دری</div><div class="single-word-dari fa" lang="fa">'+w[0]+'</div><div class="word-detail-grid"><div class="word-detail pronunciation-detail"><span class="word-field-label">Pronunciation · تلفظ</span><div class="single-word-roman roman">'+w[1]+'</div></div><div class="word-detail meaning-detail"><span class="word-field-label">English meaning · معنی انگلیسی</span><div class="single-word-meaning">'+w[2]+'</div></div></div><button class="secondary word-audio" type="button" data-word="'+w[0]+'" data-audio="audio/book1/unit'+String(i+1).padStart(2,'0')+'/word-'+String(wi+1).padStart(2,'0')+'.mp3">🔊 Listen to pronunciation</button></article><div class="word-navigation">'+(wi>0?'<button type="button" class="secondary word-prev">← Previous word</button>':'<span></span>')+'<button type="button" class="word-next" aria-label="Next word">'+(wi===u.v.length-1?'Finish Words & unlock next section':'Next word →')+'</button></div><p class="word-reminder">📌 <b>Remember:</b> Complete all '+u.v.length+' words in this section. Only then will “Words in Sentences” become available.</p>';
+   if(i===0){
+    const cards=u.v.map((w,j)=>'<article class="vocab-card unit1-vocab-card"><div class="word-art" aria-hidden="true">'+(imageFor[w[0]]||'📘')+'</div><div class="fa" lang="fa" dir="rtl">'+escapeHtml(w[0])+'</div><div class="pron roman">'+escapeHtml(w[1])+'</div><div class="meaning">'+escapeHtml(w[2])+'</div><button class="secondary word-audio" type="button" data-word="'+escapeHtml(w[0])+'" data-audio="audio/book1/unit01/word-'+String(j+1).padStart(2,'0')+'.mp3">🔊 Listen to word</button></article>').join('');
+    body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>All 20 Unit 1 target words · Dari, pronunciation, meaning and audio.</p><p class="unit-one-big-note">بزرگ = کلان = Big · Both Dari words mean “big”.</p></div><span class="pill">20 target words</span></div><div class="vocab-grid unit1-vocab-grid">'+cards+'</div><details class="supporting-words-note" open><summary>Supporting words used in the Unit 1 sentences · واژه‌های کمکی</summary><p dir="rtl" lang="fa">بزرگ = Big · موتر = Car · مهربان = Kind · آماده = Ready · جوان = Young · آبی = Blue · نزدیک = Near · امروز = Today · آرام = Quiet · زیبا = Beautiful</p><p>Also remember: بزرگ = کلان = Big.</p></details>';
+   }else{
+    const wi=Math.max(0,Math.min(st.wordIndex,u.v.length-1)),w=u.v[wi];
+    body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>Study the Dari word, pronunciation and English meaning.</p></div><span class="pill">Word '+(wi+1)+' of '+u.v.length+'</span></div><article class="single-word-card word-learning-card"><div class="single-word-dari fa" lang="fa">'+w[0]+'</div><div class="single-word-roman roman">'+w[1]+'</div><div class="single-word-meaning">'+w[2]+'</div><button class="secondary word-audio" type="button" data-word="'+w[0]+'">🔊 Listen to word</button></article>';
+   }
   }
   let items=[],idx=Math.max(0,st.itemIndex||0),total=1;
   if(s===1){
@@ -1081,32 +1087,45 @@ function renderUnit(i){
    body='<article class="single-word-card reading-text-card unified-reading-card"><header class="unified-reading-header"><div><h3>Reading Text · خوانش متن</h3><p>Read the complete passage. Select any sentence to study it.</p></div><button class="secondary reading-full-audio" type="button" data-word="'+escapeHtml(items.join(' '))+'" data-audio="audio/book1/unit'+String(i+1).padStart(2,'0')+'/reading.mp3">🔊 Listen to full passage</button></header><div class="unified-reading-options"><label><input class="stage-roman-toggle" type="checkbox" '+(showRoman.checked?'checked':'')+'> Show pronunciation</label><label><input class="stage-english-toggle" type="checkbox" checked> Show English</label></div><div class="unified-reading-passage fa" lang="fa" dir="rtl">'+passageHtml+'</div><details class="supporting-words-note"><summary>Supporting words used in the Unit 1 sentences · واژه‌های کمکی</summary><p dir="rtl" lang="fa">بزرگ = Big · موتر = Car · مهربان = Kind · آماده = Ready · جوان = Young · آبی = Blue · نزدیک = Near · امروز = Today · آرام = Quiet · زیبا = Beautiful</p><p>Also remember: بزرگ = کلان = Big.</p></details><section class="unified-reading-detail"><div class="unified-reading-progress"><strong>جملهٔ '+(idx+1)+' از '+total+' · Sentence '+(idx+1)+' of '+total+'</strong><div class="unified-reading-nav"><button class="secondary sentence-prev" type="button" '+(idx===0?'disabled':'')+'>← Previous</button><button class="sentence-next" type="button">'+(idx<total-1?'Next →':'Finish & continue →')+'</button></div></div><div class="reading-current-details"><div class="sentence-pronunciation"><div class="word-field-label">PRONUNCIATION · تلفظ</div><p class="sentence-roman roman" lang="en" dir="ltr">'+escapeHtml(romanized[idx]||'')+'</p></div><div class="sentence-translation"><div class="word-field-label">ENGLISH · ترجمه</div><p class="sentence-english" lang="en" dir="ltr">'+escapeHtml(translations[idx]||'')+'</p></div></div><button class="secondary reading-active-audio" type="button" data-word="'+escapeHtml(items[idx])+'" data-audio="audio/book1/unit'+String(i+1).padStart(2,'0')+'/sentence-'+String(idx+1).padStart(2,'0')+'.mp3">🔊 Listen to active sentence</button></section></article>';
   }
   if(s===3){
-   items=i===0?unitOneReading.dariParts:readingParts(u);total=items.length+1;idx=Math.min(idx,total-1);
-   if(idx<items.length)body='<h3>Reading Practice · تمرین خواندن</h3><p>Read this part aloud twice. Then continue to the next part.</p><div class="single-word-card"><span class="pill">Reading part '+(idx+1)+' of '+items.length+'</span><p class="fa reading-text" lang="fa">'+items[idx]+'</p><p>First read slowly. Then read again without looking at the Romanized pronunciation.</p><button class="secondary" type="button" data-word="'+items[idx]+'">🔊 Listen</button></div>';
-   else body='<h3>Reading Practice · درک مطلب</h3><div class="task"><b>Comprehension check</b><p>'+(i===0?'Which greeting is used in the morning in the passage?':u.task)+'</p>'+(i===0?['صبح بخیر','شب بخیر','خداحافظ']:u.opts).map(o=>'<button class="secondary read-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer read-feedback"></p></div>';
-  }
-  if(s===4){
-   items=[{title:'Plan your writing',prompt:'Think of the key information you want to communicate. '+u.write},{title:'Write your answer',prompt:u.write},{title:'Review your writing',prompt:'Check your spelling, word order and punctuation. Read your answer aloud.'}];total=items.length;idx=Math.min(idx,total-1);
-   body='<h3>Writing · نوشتن</h3><p>Complete the writing process one step at a time.</p><div class="single-word-card"><span class="pill">Writing step '+(idx+1)+' of '+total+'</span><h3>'+items[idx].title+'</h3><p>'+items[idx].prompt+'</p><textarea rows="6" placeholder="Write your Dari answer here..."></textarea><p class="small muted">Your writing stays in this browser session; copy it before leaving if you want to keep it.</p></div>';
-  }
-  if(s===5){
-   items=u.v.map((w,j)=>({name:w[0],file:'audio/book1/unit'+String(i+1).padStart(2,'0')+'/word-'+String(j+1).padStart(2,'0')+'.mp3'}));
-   items.push({name:'Reading passage',file:'audio/book1/unit'+String(i+1).padStart(2,'0')+'/reading.mp3'});
+   items=i===0?[
+    {q:'Choose the Dari word for “house”.',options:['خانه','کتاب','آب'],answer:'خانه'},
+    {q:'What does «شب» mean?',options:['Day','Night','School'],answer:'Night'},
+    {q:'Find the target word «مادر» in this sentence.',options:['مادرِ من مهربان است.','من آب می‌نوشم.','این کتاب خوب است.'],answer:'مادرِ من مهربان است.'},
+    {q:'True or false: «کلان» means “big”.',options:['True','False'],answer:'True'}
+   ]:[{q:'Choose the correct word.',options:u.v.slice(0,3).map(w=>w[0]),answer:u.v[0][0]}];
+   total=items.length;idx=Math.min(idx,total-1);const q=items[idx];
+   body='<h3>Reading Practice · تمرین خواندن</h3><p>Read carefully, then choose the correct answer. Use only words and supporting words introduced in this unit.</p><div class="single-word-card"><span class="pill">Exercise '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<button type="button" class="secondary unit1-reading-answer" data-answer="'+escapeHtml(o)+'" data-correct="'+escapeHtml(q.answer)+'">'+escapeHtml(o)+'</button>').join('')+'<p class="answer unit1-reading-feedback" aria-live="polite"></p><p class="small muted">Read the sentence aloud after answering.</p></div>';
+  }  if(s===4){
+   items=i===0?[
+    {title:'Trace and copy the target words',prompt:'Write each word from right to left. Keep the letters connected where appropriate: خانه، کتاب، قلم، آب، نان، غذا، چای.'},
+    {title:'Write about your family',prompt:'Use Unit 1 words to write two short sentences about your mother, father, brother or sister.'},
+    {title:'Copy a complete sentence',prompt:'Copy carefully: خانهٔ من بزرگ است. Then write one new sentence using a Unit 1 word.'}
+   ]:[{title:'Write the lesson words',prompt:u.write}];
+   total=items.length;idx=Math.min(idx,total-1);
+   body='<h3>Writing · نوشتن</h3><p>Write Dari from right to left. Start at the right side, keep letters connected where required, and leave clear spaces between words.</p><div class="single-word-card"><span class="pill">Writing task '+(idx+1)+' of '+total+'</span><h3>'+items[idx].title+'</h3><p>'+items[idx].prompt+'</p><textarea class="dari-writing-area" dir="rtl" lang="fa" rows="6" placeholder="اینجا به زبان دری بنویسید…"></textarea><p class="small muted">Your writing is saved in this browser for this lesson.</p></div>';
+  }  if(s===5){
+   items=i===0?u.v.map((w,j)=>({name:w[0],meaning:w[2],file:'audio/book1/unit01/word-'+String(j+1).padStart(2,'0')+'.mp3',text:w[0]})).concat([{name:'Full Unit 1 reading passage',meaning:'Listen to all seven sentences.',file:'audio/book1/unit01/reading.mp3',text:unitOneReading.dari}]):u.v.map((w,j)=>({name:w[0],meaning:w[2],file:'',text:w[0]}));
    total=items.length;idx=Math.min(idx,total-1);const a=items[idx];
-   const listeningText=idx===items.length-1?(i===0?unitOneReading.dari:u.read):a.name;
-   body='<h3>Listening · شنیدن</h3><p>Listen to the Dari word or passage. Playback uses the voice available in your browser; a native Afghan Dari recording can be added later.</p><div class="single-word-card"><div class="single-word-art">🎧</div><span class="pill">Listening item '+(idx+1)+' of '+total+'</span><h3>'+a.name+'</h3><button class="secondary listening-play" type="button" data-word="'+listeningText+'">🔊 Play listening audio</button><p class="small muted">If no voice is available, check your device speech and language settings.</p></div>';
-  }
-  if(s===6){
-   items=u.speak;total=items.length;idx=Math.min(idx,total-1);const d=items[idx];
-   body='<h3>Speaking · صحبت کردن</h3><p>Practise one dialogue line at a time. Say it aloud, then move to the next speaker.</p><div class="single-word-card"><span class="pill">Dialogue line '+(idx+1)+' of '+total+'</span><h3>Speaker '+d[0]+'</h3><p class="fa reading-text" lang="fa">'+d[1]+'</p><p class="pron roman">'+d[2]+'</p><p>'+d[3]+'</p><button class="secondary" type="button" data-word="'+d[1]+'">🔊 Listen</button></div>';
-  }
-  if(s===7){
-   items=i===0?[{kind:'quiz'},{kind:'grammar'},{kind:'writing'}]:[{kind:'quiz'},{kind:'writing'}];total=items.length;idx=Math.min(idx,total-1);
-   if(idx===0)body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice 1 of '+total+'</span><h3>Vocabulary check</h3><p>What does <span class="fa" lang="fa">'+u.v[0][0]+'</span> mean?</p>'+[u.v[0][2],u.v[1][2],u.v[2][2]].map(o=>'<button class="secondary practice-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer practice-feedback"></p></div>';
-   else if(i===0&&idx===1)body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice 2 of '+total+'</span><h3>Grammar focus · دستور زبان</h3><p>'+u.grammar+'</p><p><b>Question:</b> Which word is the polite form of “you”?</p>'+u.opts.map(o=>'<button class="secondary grammar-practice-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer grammar-practice-feedback"></p></div>';
-   else body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice '+(idx+1)+' of '+total+'</span><h3>Make your own sentence</h3><p>Write one sentence using a word from this lesson, then say it aloud.</p><textarea rows="4" placeholder="Write your Dari sentence..."></textarea></div>';
-  }
-  if(s===8){
+   body='<h3>Listening · شنیدن</h3><p>Listen first, then identify what you heard. Audio uses the existing MP3 recording when available and browser speech as a fallback.</p><div class="single-word-card"><div class="single-word-art">🎧</div><span class="pill">Listening item '+(idx+1)+' of '+total+'</span><h3>'+a.name+'</h3><p>'+a.meaning+'</p><button class="secondary listening-play" type="button" data-word="'+escapeHtml(a.text)+'" data-audio="'+a.file+'">🔊 Listen</button><div class="listening-answer-options">'+(i===0?['خانه','کتاب','آب'].map(o=>'<button class="secondary listening-choice" type="button" data-choice="'+o+'" data-correct="'+a.name+'">'+o+'</button>').join(''):'')+'</div><p class="answer listening-feedback" aria-live="polite"></p></div>';
+  }  if(s===6){
+   items=i===0?[
+    {prompt:'Describe your house.',dari:'خانهٔ من بزرگ است.',latin:'Khāna-ye man bozorg ast.',en:'My house is big.'},
+    {prompt:'Introduce a family member.',dari:'مادرِ من مهربان است.',latin:'Mādar-e man mehrabān ast.',en:'My mother is kind.'},
+    {prompt:'Talk about your school.',dari:'مکتبِ ما نزدیک است.',latin:'Maktab-e mā nazdik ast.',en:'Our school is near.'},
+    {prompt:'Say what you drink.',dari:'من آب و چای می‌نوشم.',latin:'Man āb wa chāy menūsham.',en:'I drink water and tea.'}
+   ]:u.speak.map(d=>({prompt:d[0],dari:d[1],latin:d[2],en:d[3]}));
+   total=items.length;idx=Math.min(idx,total-1);const d=items[idx];
+   body='<h3>Speaking · گفتن</h3><p>Read the prompt, say your answer aloud, then listen to the model pronunciation.</p><div class="single-word-card"><span class="pill">Speaking prompt '+(idx+1)+' of '+total+'</span><h3>'+d.prompt+'</h3><p class="fa reading-text" lang="fa" dir="rtl">'+d.dari+'</p><p class="pron roman" lang="en" dir="ltr">'+d.latin+'</p><p lang="en" dir="ltr">'+d.en+'</p><button class="secondary" type="button" data-word="'+escapeHtml(d.dari)+'">🔊 Listen to model</button><p class="small muted">Now repeat the sentence without looking at the pronunciation.</p></div>';
+  }  if(s===7){
+   items=i===0?[
+    {q:'Fill in the blank: من ___ می‌نوشم.',options:['آب','کتاب','مکتب'],answer:'آب'},
+    {q:'Choose the correct word order.',options:['من آب می‌نوشم.','آب من می‌نوشم.','می‌نوشم من آب.'],answer:'من آب می‌نوشم.'},
+    {q:'Match «نان» with its meaning.',options:['Bread','Tea','Pen'],answer:'Bread'},
+    {q:'Which word means “teacher”?',options:['استاد','شاگرد','دوست'],answer:'استاد'}
+   ]:[{q:'What does '+u.v[0][0]+' mean?',options:[u.v[0][2],u.v[1][2],u.v[2][2]],answer:u.v[0][2]}];
+   total=items.length;idx=Math.min(idx,total-1);const q=items[idx];
+   body='<h3>Practice · تمرین</h3><p>Mixed review: complete the sentence, recognize word order and match Dari words to their meanings.</p><div class="single-word-card"><span class="pill">Practice '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<button class="secondary practice-choice" type="button" data-choice="'+escapeHtml(o)+'">'+escapeHtml(o)+'</button>').join('')+'<p class="answer practice-feedback" aria-live="polite"></p></div>';
+  }  if(s===8){
    total=examItems.length;idx=Math.min(idx,total-1);
    if(st.examPassed)body='<h3>Lesson Exam · امتحان درس</h3><div class="single-word-card"><div class="single-word-art">🏆</div><span class="pill">Lesson passed</span><h3>Well done!</h3><p>Your score: '+(st.examScore||0)+' / '+total+'</p><p>You have completed all nine stages of this lesson.</p><button type="button" class="next-unit-unlock">'+(i<units.length-1?'Unlock Unit '+(i+2)+' →':'Book 1 completed · Congratulations!')+'</button></div>';
    else{const q=examItems[idx];body='<h3>Lesson Exam · امتحان درس</h3><p>Answer each question individually. You need at least 4 out of 5 correct to pass.</p><div class="single-word-card"><span class="pill">Question '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'exam'+idx+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'<p class="answer lesson-exam-feedback" aria-live="polite"></p></div>'}
@@ -1188,10 +1207,12 @@ function renderUnit(i){
   panel.querySelector('.item-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage()});
   panel.querySelector('.item-next')?.addEventListener('click',()=>{
    if(s===8){const picked=panel.querySelector('input[name="unit'+i+'exam'+idx+'"]:checked');const feedback=panel.querySelector('.lesson-exam-feedback');if(!picked){feedback.textContent='Choose an answer before continuing.';return}if(picked.value===examItems[idx].answer)st.examScore=(st.examScore||0)+1;
-    if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{const n=st.examScore||0;if(n>=4){st.examPassed=true;if(!st.done.includes(8))st.done.push(8);feedback.textContent='Passed! Your score: '+n+'/5. This lesson is complete.';saveStages();drawStage();renderUnitMenu()}else{feedback.textContent='You scored '+n+'/5. You need 4/5. Restart the exam to try again.';st.examScore=0;st.itemIndex=0;saveStages();drawStage();}}return;
+    if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{const n=st.examScore||0;if(n>=Math.ceil(total*.7)){st.examPassed=true;if(!st.done.includes(8))st.done.push(8);feedback.textContent='Passed! Your score: '+n+'/5. This lesson is complete.';saveStages();drawStage();renderUnitMenu()}else{feedback.textContent='You scored '+n+'/5. You need at least 70%. Restart the exam to try again.';st.examScore=0;st.itemIndex=0;saveStages();drawStage();}}return;
    }
    if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{if(!st.done.includes(s))st.done.push(s);st.current=Math.min(8,s+1);st.itemIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}
   });
+  panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback');feedback.textContent=btn.dataset.answer===btn.dataset.correct?'✓ Correct!':'Not quite. Read the prompt again and try once more.';}));
+  panel.querySelectorAll('.listening-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.listening-feedback');feedback.textContent=btn.dataset.choice===btn.dataset.correct?'✓ Correct!':'Listen again, then choose the word you heard.';}));
   panel.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===(i===0?'صبح بخیر':u.correct)?'Correct.':'Try again after reviewing the reading text.'}));
   panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.practice-feedback').textContent=btn.dataset.choice===u.v[0][2]?'Correct!':'Not quite. Review the Words section and try again.'}));
   panel.querySelectorAll('.grammar-practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.grammar-practice-feedback').textContent=btn.dataset.choice===u.correct?'Correct! “شما” is the polite form of “you”.':'Not quite. The polite form is “شما”.'}));
@@ -1202,7 +1223,7 @@ function renderUnit(i){
   }
  }
  el.querySelector('.back-unit-menu')?.addEventListener('click',showUnitMenu);
-el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{const target=Number(btn.dataset.stage);if(!Number.isInteger(target)||target<0||target>8)return;if(target===st.current||st.done.includes(target)){st.current=target;st.itemIndex=0;saveStages();drawStage();const active=el.querySelector('.stage-tab.active');if(active)active.setAttribute('aria-current','step');}}));
+el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{const target=Number(btn.dataset.stage);if(!Number.isInteger(target)||target<0||target>8)return;if(target>=0&&target<=8){st.current=target;st.itemIndex=0;saveStages();drawStage();const active=el.querySelector('.stage-tab.active');if(active)active.setAttribute('aria-current','step');}}));
  el._drawStage=drawStage;
  drawStage();
 }
