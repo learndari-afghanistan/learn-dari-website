@@ -1023,9 +1023,23 @@ function renderUnit(i){
   const romanToggle=panel.querySelector('.stage-roman-toggle');
   if(romanToggle){
    romanToggle.checked=showRoman.checked;
-   const applyPronunciation=()=>{panel.querySelectorAll('.roman').forEach(x=>{x.classList.toggle('hidden',!romanToggle.checked);x.classList.toggle('pronunciation-hidden',!romanToggle.checked);});};
+   const applyPronunciation=()=>{
+    const visible=romanToggle.checked;
+    panel.querySelectorAll('.sentence-pronunciation').forEach(box=>{
+     box.hidden=!visible;
+     box.style.display=visible?'':'none';
+     box.setAttribute('aria-hidden',String(!visible));
+    });
+    panel.querySelectorAll('.sentence-roman').forEach(x=>{
+     x.classList.toggle('hidden',!visible);
+     x.classList.toggle('pronunciation-hidden',!visible);
+    });
+   };
    applyPronunciation();
-   romanToggle.addEventListener('change',()=>{showRoman.checked=romanToggle.checked;applyPronunciation();});
+   romanToggle.addEventListener('change',()=>{
+    showRoman.checked=romanToggle.checked;
+    applyPronunciation();
+   });
   }
 
   const sentencePrev=panel.querySelector('.sentence-prev');
@@ -1120,7 +1134,14 @@ unitList.addEventListener('click',function(event){
  const audio=event.target.closest('[data-word]');
  if(audio&&unitList.contains(audio)){event.preventDefault();say(audio.dataset.word,audio);}
 });
-function setRomanVisibility(){document.querySelectorAll('.roman').forEach(el=>el.classList.toggle('hidden',!showRoman.checked));}
+function setRomanVisibility(){
+ const visible=showRoman.checked;
+ document.querySelectorAll('.roman').forEach(el=>el.classList.toggle('hidden',!visible));
+ document.querySelectorAll('#unitList .sentence-pronunciation').forEach(box=>{
+  box.hidden=!visible;box.style.display=visible?'':'none';box.setAttribute('aria-hidden',String(!visible));
+ });
+ document.querySelectorAll('#unitList .stage-roman-toggle').forEach(toggle=>{toggle.checked=visible;});
+}
 showRoman.addEventListener('change',setRomanVisibility);setRomanVisibility();
 document.querySelectorAll('.grammar-choice').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.unit),ok=b.dataset.choice===units[i].correct;document.getElementById('grammar-feedback-'+i).textContent=ok?'Correct!':'Try again. Review the grammar explanation.'}));
 document.querySelectorAll('.practice-choice').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.practiceUnit),correct=units[i].v[0][2],ok=b.dataset.practiceChoice===correct;document.getElementById('practice-feedback-'+i).textContent=ok?'✓ Correct!':'Not quite. Review the vocabulary table and try again.';document.querySelectorAll('[data-practice-unit="'+i+'"]').forEach(x=>x.disabled=true)}));
