@@ -689,6 +689,36 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
   #unitList .guided-unit .sentence-navigation button{min-height:27px!important}
 }
 
+
+/* Matching Pronunciation and English panels */
+#unitList .guided-unit .sentence-info-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:6px!important;
+}
+#unitList .guided-unit .sentence-pronunciation,
+#unitList .guided-unit .sentence-translation{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:76px!important;height:100%!important;
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+  align-items:stretch!important;border:1px solid #ead8e4!important;border-radius:9px!important;
+  padding:7px 8px!important;background:#fff8fc!important;
+}
+#unitList .guided-unit .sentence-pronunciation .word-field-label,
+#unitList .guided-unit .sentence-translation .word-field-label{
+  display:block!important;min-height:14px!important;text-align:left!important;
+  font-size:9px!important;font-weight:700!important;letter-spacing:.04em!important;
+}
+#unitList .guided-unit .sentence-pronunciation .sentence-roman,
+#unitList .guided-unit .sentence-translation .sentence-english{
+  flex:1 1 auto!important;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;margin:3px 0 0!important;padding:0!important;
+  text-align:left!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:600px){
+ #unitList .guided-unit .sentence-pronunciation,
+ #unitList .guided-unit .sentence-translation{min-height:66px!important;padding:5px 6px!important}
+}
+
 </style>
 </head>
 <body>
@@ -863,7 +893,7 @@ function renderUnit(i){
    items=u.v.map(w=>sentenceFor(i,w));
    total=items.length;idx=Math.min(idx,total-1);const x=items[idx],w=u.v[idx];
    const highlightedSentence=x.dari.replace(w[0],'<strong class="sentence-highlight">'+w[0]+'</strong>');
-   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>Study the word, sentence, pronunciation and meaning.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="sentence-learning-card"><div class="sentence-topline"><div class="sentence-count">WORD '+(idx+1)+' OF '+total+'</div><div class="sentence-visual" aria-hidden="true">'+(imageFor[w[0]]||'💬')+'</div><div class="sentence-target"><span class="sentence-target-label">TARGET WORD</span><strong>'+w[0]+'</strong><span>'+w[2]+'</span></div></div><div class="sentence-field"><span class="word-field-label">DARI SENTENCE · جمله دری</span><div class="sentence-dari fa" lang="fa">'+highlightedSentence+'</div></div><div class="sentence-info-grid"><div class="sentence-pronunciation"><span class="word-field-label">SENTENCE PRONUNCIATION · تلفظ جمله</span><div class="sentence-roman roman">'+x.roman+'</div></div><div class="sentence-translation"><span class="word-field-label">ENGLISH TRANSLATION · ترجمه انگلیسی</span><div class="sentence-english">'+x.en+'</div></div></div><div class="sentence-controls"><button class="secondary sentence-audio" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button><div class="sentence-navigation"><button class="secondary sentence-prev" type="button" '+(idx===0?'disabled':'')+'>← Previous</button><button class="sentence-next" type="button">'+(idx<total-1?'Next →':'Finish & continue →')+'</button></div></div></article>';
+   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>Study the word, sentence, pronunciation and meaning.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="sentence-learning-card"><div class="sentence-topline"><div class="sentence-count">WORD '+(idx+1)+' OF '+total+'</div><div class="sentence-visual" aria-hidden="true">'+(imageFor[w[0]]||'💬')+'</div><div class="sentence-target"><span class="sentence-target-label">TARGET WORD</span><strong>'+w[0]+'</strong><span>'+w[2]+'</span></div></div><div class="sentence-field"><span class="word-field-label">DARI SENTENCE · جمله دری</span><div class="sentence-dari fa" lang="fa">'+highlightedSentence+'</div></div><div class="sentence-info-grid"><div class="sentence-pronunciation"><span class="word-field-label">PRONUNCIATION</span><div class="sentence-roman roman">'+x.roman+'</div></div><div class="sentence-translation"><span class="word-field-label">ENGLISH</span><div class="sentence-english">'+x.en+'</div></div></div><div class="sentence-controls"><button class="secondary sentence-audio" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button><div class="sentence-navigation"><button class="secondary sentence-prev" type="button" '+(idx===0?'disabled':'')+'>← Previous</button><button class="sentence-next" type="button">'+(idx<total-1?'Next →':'Finish & continue →')+'</button></div></div></article>';
   }
   if(s===2){
    const full=i===0?unitOneReading.dari:u.read,fullEn=i===0?unitOneReading.en:u.readEn;
