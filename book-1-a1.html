@@ -590,6 +590,63 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
   #unitList .guided-unit .sentence-navigation button{font-size:13px!important;padding:9px 7px!important}
 }
 
+
+/* FINAL compact sentence layout: fit every control in a short screen */
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card){
+  padding:5px!important;gap:4px!important;overflow-y:auto!important;
+}
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card) > h3{
+  font-size:14px!important;margin:0 0 2px!important;line-height:1.15!important;
+}
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card) > p{
+  font-size:10px!important;margin:0!important;line-height:1.2!important;
+}
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card) .stage-pron-toggle{
+  font-size:10px!important;padding:2px 6px!important;margin:0!important;
+}
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card) .word-progress{
+  height:5px!important;margin:2px auto 3px!important;
+}
+#unitList .guided-unit .sentence-learning-card{
+  padding:6px!important;gap:4px!important;border-radius:13px!important;
+  box-shadow:none!important;
+}
+#unitList .guided-unit .sentence-topline{min-height:30px!important;gap:5px!important}
+#unitList .guided-unit .sentence-topline .sentence-count{font-size:8px!important;min-width:65px!important}
+#unitList .guided-unit .sentence-visual{
+  width:30px!important;height:30px!important;font-size:21px!important;border-radius:8px!important;
+}
+#unitList .guided-unit .sentence-topline .sentence-target{
+  min-width:0!important;padding:3px 6px!important;gap:4px!important;border-radius:8px!important;
+}
+#unitList .guided-unit .sentence-topline .sentence-target-label{font-size:7px!important}
+#unitList .guided-unit .sentence-topline .sentence-target strong{font-size:16px!important}
+#unitList .guided-unit .sentence-topline .sentence-target span:last-child{font-size:10px!important}
+#unitList .guided-unit .sentence-field{padding:1px 3px!important}
+#unitList .guided-unit .sentence-field .word-field-label{font-size:8px!important}
+#unitList .guided-unit .sentence-dari{font-size:clamp(21px,5vw,27px)!important;line-height:1.3!important;margin:1px 0!important}
+#unitList .guided-unit .sentence-info-grid{gap:4px!important}
+#unitList .guided-unit .sentence-pronunciation,
+#unitList .guided-unit .sentence-translation{padding:4px 5px!important;border-radius:8px!important}
+#unitList .guided-unit .sentence-pronunciation .word-field-label,
+#unitList .guided-unit .sentence-translation .word-field-label{font-size:7px!important;line-height:1.1!important}
+#unitList .guided-unit .sentence-pronunciation .sentence-roman,
+#unitList .guided-unit .sentence-translation .sentence-english{
+  font-size:clamp(10px,2.7vw,12px)!important;line-height:1.2!important;padding:2px!important;
+}
+#unitList .guided-unit .sentence-controls{gap:4px!important;margin-top:1px!important}
+#unitList .guided-unit .sentence-audio{min-height:29px!important;padding:4px 10px!important;font-size:10px!important}
+#unitList .guided-unit .sentence-navigation{gap:6px!important}
+#unitList .guided-unit .sentence-navigation button{
+  min-height:32px!important;padding:4px 8px!important;font-size:10px!important;
+}
+@media(max-width:600px){
+  #unitList .guided-unit .sentence-info-grid{grid-template-columns:1fr 1fr!important}
+  #unitList .guided-unit .sentence-learning-card{width:100%!important}
+  #unitList .guided-unit .sentence-pronunciation .sentence-roman,
+  #unitList .guided-unit .sentence-translation .sentence-english{font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
