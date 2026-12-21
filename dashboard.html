@@ -20,6 +20,8 @@
       <a class="active" href="dashboard.html"><span>▦</span> Dashboard</a>
       <a href="book-1-a1.html?unit=1&stage=0"><span>▤</span> Units / Library</a>
       <a href="#courses"><span>▣</span> Books / Courses</a>
+      <a href="book-1-a1.html#exam"><span>✓</span> Book test</a>
+      <a href="index.html"><span>⌂</span> Main website</a>
       <a href="book-1-a1.html?unit=1&stage=7"><span>✦</span> Practice</a>
       <a href="#community"><span>◎</span> Community / Forum</a>
     </nav>
@@ -34,7 +36,7 @@
       <span class="promo-kicker">START FROM THE BEGINNING</span>
       <h3>Book 0: Dari Literacy & Pre-A1</h3>
       <p>Learn the Dari alphabet, letter sounds and first reading skills step by step.</p>
-      <a class="promo-button" href="index.html#books">Open Book 0 <span>→</span></a>
+      <a class="promo-button" href="#book0-course">Open Book 0 <span>→</span></a>
     </article>
     <div class="side-credit">Created by Mustafa Mehri<br>ساخته و طراحی: مصطفی مهری</div>
   </aside>
@@ -56,6 +58,16 @@
     </header>
 
     <div class="creator-credit">Created by Mustafa Mehri · ساخته و طراحی: مصطفی مهری</div>
+
+    <section class="dashboard-hero" aria-labelledby="dashboardHeroTitle">
+      <div class="eyebrow">AFGHAN DARI · LANGUAGE &amp; LITERACY</div>
+      <h1 id="dashboardHeroTitle">Learn Dari. Connect with Afghanistan.</h1>
+      <p>A structured learning space for English-speaking beginners, Afghan learners and the diaspora. Study Dari script, pronunciation, vocabulary, reading, writing and culture step by step.</p>
+      <div class="dashboard-hero-actions">
+        <a class="primary-button" href="#courses">Explore the books ↓</a>
+        <a class="hero-secondary classic-book-link" href="book-1-a1.html">Open classic Book 1 page →</a>
+      </div>
+    </section>
 
     <section class="dashboard-grid" aria-label="Learning overview">
       <article class="panel recently-card">
@@ -102,14 +114,14 @@
     </section>
 
     <section class="courses-section" id="courses">
-      <div class="courses-heading"><div><span class="eyebrow">YOUR LEARNING PATH</span><h2>My Courses</h2><p>Keep track of your books and learning progress.</p></div><a href="index.html#books" class="see-more">See More <span>→</span></a></div>
+      <div class="courses-heading"><div><span class="eyebrow">YOUR LEARNING PATH</span><h2>My Courses</h2><p>Keep track of your books and learning progress.</p></div><a href="#book0-course" class="see-more">View Book 0 <span>→</span></a></div>
       <div class="course-toolbar"><div class="filter-tabs" role="group" aria-label="Filter courses"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="current">Current</button><button class="filter-tab" data-filter="completed">Completed</button></div><span class="course-total" id="courseTotal">2 courses</span></div>
       <div class="course-table-wrap">
         <table class="course-table">
           <thead><tr><th>Course / Book name</th><th>Progress</th><th>Level</th><th>Status</th></tr></thead>
           <tbody id="courseRows">
             <tr data-course="book1"><td><a href="book-1-a1.html?unit=1&continue=1" class="course-name"><span class="book-cover cover-one">د</span><span><b>Book 1: Dari A1</b><small>Unit 1: Greetings and polite expressions</small></span></a></td><td><div class="table-progress"><span id="book1Bar"></span></div><small id="book1Progress">0 / 9 sections</small></td><td><span class="level-badge">Beginner · A1</span></td><td><span class="status-badge current-status" id="book1Status">In progress</span></td></tr>
-            <tr data-course="book0"><td><a href="index.html#books" class="course-name"><span class="book-cover cover-zero">ا ب</span><span><b>Book 0: Dari Literacy & Pre-A1</b><small>Grade 1 · 58 curriculum lessons · 3 sample lessons</small></span></a></td><td><div class="table-progress"><span id="book0Bar"></span></div><small id="book0Progress">0 / 3 sample lessons</small></td><td><span class="level-badge">Pre-A1</span></td><td><span class="status-badge" id="book0Status">Start learning</span></td></tr>
+            <tr data-course="book0" id="book0-course"><td><a href="#book0-course" class="course-name"><span class="book-cover cover-zero">ا ب</span><span><b>Book 0: Dari Literacy & Pre-A1</b><small>Grade 1 · 58 curriculum lessons · 3 sample lessons</small></span></a></td><td><div class="table-progress"><span id="book0Bar"></span></div><small id="book0Progress">0 / 3 sample lessons</small></td><td><span class="level-badge">Pre-A1</span></td><td><span class="status-badge" id="book0Status">Start learning</span></td></tr>
           </tbody>
         </table>
       </div>
