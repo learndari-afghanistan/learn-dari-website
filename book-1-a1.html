@@ -183,6 +183,109 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  #unitList .guided-unit .stage-actions{margin-top:3px}
 }
 
+
+/* Readable typography and clear pronunciation/meaning hierarchy inside lesson cards */
+#unitList .guided-unit .stage-panel,
+#unitList .guided-unit .stage-panel *{box-sizing:border-box}
+#unitList .guided-unit .stage-panel .single-word-card{
+ width:min(100%,760px);
+ padding:clamp(12px,2vw,24px);
+ gap:clamp(5px,.8vw,10px);
+ border:1px solid #d8e6de;
+ border-radius:18px;
+ background:linear-gradient(155deg,#ffffff 0%,#f7fbf8 100%);
+ box-shadow:0 8px 24px rgba(27,65,49,.08);
+}
+#unitList .guided-unit .single-word-dari,
+#unitList .guided-unit .sentence-dari,
+#unitList .guided-unit .reading-text,
+#unitList .guided-unit .fa{
+ font-family:Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+ font-weight:600;
+ color:#173f38;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+}
+#unitList .guided-unit .single-word-dari{font-size:clamp(30px,4.2vw,46px);margin:2px 0 0}
+#unitList .guided-unit .single-word-roman,
+#unitList .guided-unit .pron,
+#unitList .guided-unit .roman{
+ display:inline-block;
+ max-width:100%;
+ padding:5px 13px;
+ margin:5px auto;
+ border:1px solid #ead8a8;
+ border-radius:999px;
+ background:#fff8e8;
+ color:#78520c;
+ font-family:Arial,sans-serif;
+ font-size:clamp(13px,1.35vw,16px);
+ font-weight:700;
+ line-height:1.45;
+ letter-spacing:.025em;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+#unitList .guided-unit .single-word-meaning{
+ width:min(100%,560px);
+ padding:9px 14px;
+ margin:4px auto 8px;
+ border-radius:11px;
+ background:#edf5f0;
+ color:#244d3b;
+ font-size:clamp(15px,1.5vw,19px);
+ font-weight:700;
+ line-height:1.45;
+ overflow-wrap:anywhere;
+}
+#unitList .guided-unit .sentence-focus{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;
+ padding:7px 12px;border-radius:12px;background:#edf5f0;color:#315746;
+ font-size:clamp(12px,1.3vw,15px);font-weight:650
+}
+#unitList .guided-unit .sentence-dari{font-size:clamp(23px,3.2vw,35px);margin:7px auto 3px}
+#unitList .guided-unit .single-word-roman{font-size:clamp(14px,1.5vw,17px)}
+#unitList .guided-unit .sentence-translation{
+ width:min(100%,600px);padding:10px 14px;margin:6px auto;
+ border:1px solid #e0ebe4;border-radius:12px;background:#f0f6f2;
+ color:#304c3d;font-size:clamp(13px,1.3vw,16px);line-height:1.5;
+ overflow-wrap:anywhere
+}
+#unitList .guided-unit .stage-panel h3{color:#173f38;line-height:1.3}
+#unitList .guided-unit .stage-panel p{max-width:760px;line-height:1.5;overflow-wrap:anywhere}
+#unitList .guided-unit .stage-panel button.secondary,
+#unitList .guided-unit .stage-panel .word-next{
+ min-height:38px;border-radius:10px;font-weight:700;padding:8px 14px
+}
+#unitList .guided-unit .stage-panel textarea{
+ display:block;width:100%;max-width:650px;min-height:75px;max-height:125px;
+ resize:vertical;margin:7px auto;padding:11px 13px;
+ border:1.5px solid #b9d1c3;border-radius:12px;background:#fff;
+ color:#183d32;font:16px/1.6 Arial,Tahoma,sans-serif
+}
+#unitList .guided-unit .stage-panel textarea::placeholder{color:#718379;opacity:1}
+#unitList .guided-unit .exam-option{
+ display:flex;align-items:center;gap:9px;width:min(100%,540px);
+ padding:9px 12px;margin:5px auto;border:1px solid #dce8e0;
+ border-radius:10px;background:#f8fbf9;color:#284638;
+ font-size:14px;line-height:1.4;text-align:left
+}
+#unitList .guided-unit .exam-option input{flex:0 0 auto;accent-color:#087f75}
+#unitList .guided-unit .word-reminder{font-size:11px;line-height:1.35;color:#53675e}
+#unitList .guided-unit .pron-control,
+#unitList .guided-unit label{color:#345447}
+@media(max-width:600px){
+ #unitList .guided-unit .single-word-dari{font-size:clamp(27px,8vw,38px)}
+ #unitList .guided-unit .sentence-dari{font-size:clamp(21px,6vw,29px)}
+ #unitList .guided-unit .single-word-roman,
+ #unitList .guided-unit .pron,
+ #unitList .guided-unit .roman{font-size:13px;padding:4px 9px}
+ #unitList .guided-unit .single-word-meaning{font-size:15px;padding:7px 10px}
+ #unitList .guided-unit .sentence-translation{font-size:13px;padding:8px 10px}
+ #unitList .guided-unit .stage-panel p{font-size:12px}
+ #unitList .guided-unit .stage-panel textarea{font-size:16px;min-height:65px}
+}
+
 </style>
 </head>
 <body>
