@@ -59,7 +59,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 
 /* Clear, focused lesson flow: one open section at a time */
-#book-guide{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#book-guide .card{padding:14px}#book-guide h2{font-size:18px;margin:0 0 5px}#book-guide p,#book-guide li{font-size:13px;line-height:1.4}#book-guide ol{margin:6px 0;padding-left:19px}@media(max-width:700px){#book-guide{grid-template-columns:1fr 1fr}#book-guide .card{padding:10px}#book-guide p,#book-guide li{font-size:11px}#book-guide ol{padding-left:16px}}\n/* Unit chooser: all 20 units fit in one viewport without page scrolling */
+#book-guide{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#book-guide .card{padding:14px}#book-guide h2{font-size:18px;margin:0 0 5px}#book-guide p,#book-guide li{font-size:13px;line-height:1.4}#book-guide ol{margin:6px 0;padding-left:19px}@media(max-width:700px){#book-guide{grid-template-columns:1fr 1fr}#book-guide .card{padding:10px}#book-guide p,#book-guide li{font-size:11px}#book-guide ol{padding-left:16px}}
+/* Unit chooser: all 20 units fit in one viewport without page scrolling */
 #units:not([hidden]){min-height:calc(100svh - 110px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-top:8px;padding-bottom:8px}
 #units>.eyebrow{margin-bottom:3px}
 #units>h2{margin:2px 0 4px;font-size:clamp(20px,2.4vw,27px)}
@@ -669,7 +670,9 @@ const unitUnlockList=document.getElementById('unitUnlockList');
 const unitsSection=document.getElementById('units');
 function highestUnlockedUnit(){let n=0;for(let i=0;i<units.length-1;i++){if(stateFor(i).examPassed)n=i+1;else break;}return n;}
 function showUnitMenu(){document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);unitList.hidden=true;unitsSection.hidden=false;renderUnitMenu();unitsSection.scrollIntoView({behavior:'smooth',block:'start'});}
-function startUnits(){const overview=document.getElementById('overview'),guide=document.getElementById('book-guide'),card=document.getElementById('beginUnitsCard');try{localStorage.setItem(guideKey,'yes')}catch(e){}if(overview)overview.hidden=true;if(guide)guide.hidden=true;if(card)card.hidden=true;unitsSection.hidden=false;unitList.hidden=true;renderUnitMenu();unitsSection.scrollIntoView({behavior:'smooth',block:'start'});}\nconst beginUnitsButton=document.getElementById('beginUnits');\nif(beginUnitsButton){beginUnitsButton.addEventListener('click',event=>{event.preventDefault();try{startUnits()}catch(error){console.error('Could not open units:',error);beginUnitsButton.textContent='Please refresh and try again';}});}
+function startUnits(){const overview=document.getElementById('overview'),guide=document.getElementById('book-guide'),card=document.getElementById('beginUnitsCard');try{localStorage.setItem(guideKey,'yes')}catch(e){}if(overview)overview.hidden=true;if(guide)guide.hidden=true;if(card)card.hidden=true;unitsSection.hidden=false;unitList.hidden=true;renderUnitMenu();unitsSection.scrollIntoView({behavior:'smooth',block:'start'});}
+const beginUnitsButton=document.getElementById('beginUnits');
+if(beginUnitsButton){beginUnitsButton.addEventListener('click',event=>{event.preventDefault();try{startUnits()}catch(error){console.error('Could not open units:',error);beginUnitsButton.textContent='Please refresh and try again';}});}
 function openUnit(i){unitsSection.hidden=true;unitList.hidden=false;document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);let el=document.getElementById('unit-'+(i+1));if(!el){renderUnit(i);el=document.getElementById('unit-'+(i+1));}if(el){el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'});}}
 function renderUnitMenu(){
  const unlocked=highestUnlockedUnit();
