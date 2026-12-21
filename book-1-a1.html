@@ -996,7 +996,7 @@ const imageFor={
 'کمک':'🆘','فهمیدن':'💡','نمی‌فهمم':'❔','آهسته':'🐢','صحبت کردن':'🗣️','دوباره':'🔁'
 };
 function saveStages(){try{localStorage.setItem(stageKey,JSON.stringify(stageData))}catch(e){}}
-function stateFor(i){if(!stageData[i])stageData[i]={current:0,done:[],examPassed:false,wordIndex:0,itemIndex:0};if(typeof stageData[i].wordIndex!=='number')stageData[i].wordIndex=0;if(typeof stageData[i].itemIndex!=='number')stageData[i].itemIndex=0;return stageData[i]}
+function stateFor(i){if(!stageData[i]||typeof stageData[i]!=='object')stageData[i]={current:0,done:[],examPassed:false,wordIndex:0,itemIndex:0};const st=stageData[i];if(!Number.isInteger(st.current)||st.current<0||st.current>8)st.current=0;if(!Array.isArray(st.done))st.done=[];st.done=st.done.filter(n=>Number.isInteger(n)&&n>=0&&n<=8);if(typeof st.examPassed!=='boolean')st.examPassed=false;if(!Number.isInteger(st.wordIndex)||st.wordIndex<0)st.wordIndex=0;if(!Number.isInteger(st.itemIndex)||st.itemIndex<0)st.itemIndex=0;return st}
 function sentenceFor(i,w){const ex=i===0?unitOneExamples[w[0]]:null;return ex?ex:{dari:exampleSentences[w[0]]||('من '+w[0]+' را یاد می‌گیرم.'),roman:'',en:''}}
 function readingParts(u){const words=u.read.split(/(?<=[.!؟])\s+/).filter(Boolean);return words.length>1?words:[u.read]}
 function renderUnit(i){
@@ -1016,7 +1016,7 @@ function renderUnit(i){
  el.innerHTML='<div class="unit-head"><button type="button" class="secondary back-unit-menu">← All units</button><div><span class="pill">Unit '+(i+1)+' · A1</span><h2>'+u.title+'</h2><p>'+u.goal+'</p></div><div class="stage-status">'+st.done.length+'/9 sections completed</div></div><div class="progress unit-progress"><span style="width:'+(st.done.length/9*100)+'%"></span></div><div class="stage-tabs" aria-label="Lesson stages">'+stageNames.map((n,j)=>'<button type="button" class="stage-tab '+(j===current?'active':'')+' '+(st.done.includes(j)?'finished':'')+'" data-stage="'+j+'" '+(j!==current?'disabled':'')+' aria-current="'+(j===current?'step':'false')+'"><span>'+stageIcons[j]+'</span><span>'+(j+1)+'. '+n+'</span>'+(st.done.includes(j)?'<b>✓ Completed</b>':'')+'</button>').join('')+'</div><div class="stage-panel" id="stage-panel-'+i+'" aria-live="polite" tabindex="0"></div>';
  unitList.appendChild(el);
  function drawStage(){
-  const panel=el.querySelector('.stage-panel'),s=st.current;
+  const panel=el.querySelector('.stage-panel');st.current=Number.isInteger(st.current)?Math.max(0,Math.min(8,st.current)):0;const s=st.current;panel.dataset.stageIndex=String(s);
   el.querySelectorAll('.stage-tab').forEach((btn,j)=>{btn.classList.toggle('active',j===s);btn.classList.toggle('finished',st.done.includes(j));btn.disabled=j>s&&!st.done.includes(j)});
   el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';
   el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';
@@ -1077,7 +1077,7 @@ function renderUnit(i){
   const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
   const stepPrev=s>0&&s!==1&&idx>0?'<button type="button" class="secondary item-prev">'+(s===2?'← Previous sentence':'← Previous')+'</button>':'';
   const stepNext=s>0&&s<8&&s!==1?'<button type="button" class="item-next">'+(idx<total-1?(s===2?'Next sentence →':'Next →'):(s===2?'Finish reading & continue →':'Complete section & continue →'))+'</button>':'';
-  panel.innerHTML=body+'<div class="stage-actions">'+previous+stepPrev+stepNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';
+  panel.innerHTML=body+'<div class="stage-actions">'+previous+stepPrev+stepNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';panel.dataset.stageIndex=String(s);if(s===2&&!panel.querySelector('.unified-reading-card')){panel.innerHTML='<article class="single-word-card unified-reading-card"><h3>خوانش متن · Reading Text</h3><p>The reading passage could not be displayed. Please reload this lesson.</p></article>';console.error('Reading Text stage rendered without its unified card.');}
   const writingArea=panel.querySelector('textarea');
   if(writingArea){
    const writingKey=String(s)+':'+String(idx);
@@ -1157,7 +1157,7 @@ function renderUnit(i){
   panel.querySelectorAll('.grammar-practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.grammar-practice-feedback').textContent=btn.dataset.choice===u.correct?'Correct! “شما” is the polite form of “you”.':'Not quite. The polite form is “شما”.'}));
  }
  el.querySelector('.back-unit-menu')?.addEventListener('click',showUnitMenu);
-el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{const target=Number(btn.dataset.stage);if(target===st.current||st.done.includes(target)){st.current=target;st.itemIndex=0;saveStages();drawStage();}}));
+el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{const target=Number(btn.dataset.stage);if(!Number.isInteger(target)||target<0||target>8)return;if(target===st.current||st.done.includes(target)){st.current=target;st.itemIndex=0;saveStages();drawStage();const active=el.querySelector('.stage-tab.active');if(active)active.setAttribute('aria-current','step');}}));
  el._drawStage=drawStage;
  drawStage();
 }
