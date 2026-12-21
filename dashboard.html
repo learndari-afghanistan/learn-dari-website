@@ -1,0 +1,123 @@
+<!-- Learn Dari Dashboard — Designed, developed, and completed by Mustafa Mehri (مصطفی مهری) -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Mustafa Mehri">
+<meta name="copyright" content="© 2026 Mustafa Mehri">
+<meta name="description" content="Your Learn Dari dashboard: continue Afghan Dari lessons, review progress and practise.">
+<title>Dashboard — Learn Dari by Mustafa Mehri</title>
+<link rel="stylesheet" href="dashboard.css?v=1">
+<script src="dashboard.js?v=1" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="side-brand" href="dashboard.html"><span class="brand-mark">د</span><span><b>Learn Dari</b><small>افغان دری · Afghan Dari</small></span></a>
+    <div class="side-label">MENU</div>
+    <nav class="side-nav" aria-label="Dashboard navigation">
+      <a class="active" href="dashboard.html"><span>▦</span> Dashboard</a>
+      <a href="book-1-a1.html?unit=1&stage=0"><span>▤</span> Units / Library</a>
+      <a href="#courses"><span>▣</span> Books / Courses</a>
+      <a href="book-1-a1.html?unit=1&stage=7"><span>✦</span> Practice</a>
+      <a href="#community"><span>◎</span> Community / Forum</a>
+    </nav>
+    <div class="side-label settings-label">SETTINGS</div>
+    <nav class="side-nav">
+      <a href="#profile"><span>⚙</span> Settings</a>
+      <a href="#help"><span>?</span> Help center</a>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <article class="promo-card">
+      <div class="promo-icon">ا ب پ</div>
+      <span class="promo-kicker">START FROM THE BEGINNING</span>
+      <h3>Book 0: Dari Literacy & Pre-A1</h3>
+      <p>Learn the Dari alphabet, letter sounds and first reading skills step by step.</p>
+      <a class="promo-button" href="index.html#books">Open Book 0 <span>→</span></a>
+    </article>
+    <div class="side-credit">Created by Mustafa Mehri<br>ساخته و طراحی: مصطفی مهری</div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div class="welcome">
+        <div class="welcome-title"><span class="wave">👋</span> Welcome back<span id="welcomeName"></span></div>
+        <p>Continue learning Afghan Dari step by step</p>
+      </div>
+      <div class="top-actions">
+        <label class="language-switch"><span>Language</span><select id="languageSelect" aria-label="Select language"><option value="en">EN</option><option value="fa">دری</option></select></label>
+        <div class="profile" id="profile">
+          <div class="avatar">م</div>
+          <div class="profile-copy"><input id="learnerName" aria-label="Your profile name" value="Mustafa Mehri" maxlength="35"><small id="profileRole">Owner · Free Plan</small></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="creator-credit">Created by Mustafa Mehri · ساخته و طراحی: مصطفی مهری</div>
+
+    <section class="dashboard-grid" aria-label="Learning overview">
+      <article class="panel recently-card">
+        <div class="panel-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Recently Studied</h2></div><span class="tiny-icon">↗</span></div>
+        <div class="recent-art" aria-hidden="true"><div class="art-sun"></div><div class="art-book">د</div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-caption">افغان دری</div></div>
+        <div class="course-meta"><span class="badge">Unit 1 · A1</span><span class="muted" id="recentProgress">0 / 9 sections</span></div>
+        <h3>Greetings and polite expressions <span lang="fa" dir="rtl">· سلام و ادب</span></h3>
+        <p class="card-description">Build your first everyday Dari vocabulary and practise simple sentences.</p>
+        <div class="mini-progress"><span id="recentProgressBar"></span></div>
+        <a class="primary-button full-button" id="continueStudy" href="book-1-a1.html?unit=1&continue=1">Continue Study <span>→</span></a>
+      </article>
+
+      <article class="panel practice-card">
+        <div class="panel-heading"><div><span class="eyebrow">KEEP YOUR MOMENTUM</span><h2>Let's Practise</h2></div><span class="tiny-icon">✦</span></div>
+        <div class="practice-summary">
+          <div class="progress-ring" id="progressRing" style="--progress:0"><div><strong id="progressPercent">0%</strong><small>progress</small></div></div>
+          <div class="term-stats"><div><strong id="completedTerms">0</strong><span>Completed</span></div><div><strong id="remainingTerms">20</strong><span>Terms remaining</span></div></div>
+        </div>
+        <button class="action-row" id="starredToggle"><span class="action-icon">☆</span><span><b>Study the starred terms</b><small>Focus on terms you starred.</small></span><span class="action-count" id="starredCount">0</span></button>
+        <div class="starred-editor" id="starredEditor" hidden><div class="starred-editor-head"><b>Star Unit 1 words</b><button id="closeStarred" aria-label="Close starred words">×</button></div><div class="starred-list" id="starredList"></div></div>
+        <button class="action-row" id="restartFlashcards"><span class="action-icon">↻</span><span><b>Restart Flashcards</b><small>Study all 20 terms from the beginning.</small></span><span>→</span></button>
+        <a class="primary-button full-button" href="book-1-a1.html?unit=1&stage=7">Let's Practise <span>→</span></a>
+      </article>
+
+      <div class="widget-column">
+        <article class="panel calendar-card">
+          <div class="panel-heading"><div><span class="eyebrow">YOUR STUDY SCHEDULE</span><h2 id="calendarMonth">Calendar</h2></div><span class="calendar-mark">▦</span></div>
+          <div class="calendar-weekdays"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+          <div class="calendar-days" id="calendarDays"></div>
+          <div class="calendar-footer"><span class="today-dot"></span> Today</div>
+        </article>
+        <article class="panel activity-card">
+          <div class="panel-heading"><div><span class="eyebrow">YOUR CONSISTENCY</span><h2>Activity</h2></div><span class="tiny-icon">⌁</span></div>
+          <div class="activity-chart" id="activityChart" role="img" aria-label="Weekly activity chart"></div>
+          <div class="chart-legend"><span><i class="legend-words"></i>Words</span><span><i class="legend-reading"></i>Reading</span><span><i class="legend-practice"></i>Practice</span></div>
+        </article>
+        <article class="panel tasks-card">
+          <div class="panel-heading"><div><span class="eyebrow">YOUR NEXT STEPS</span><h2>Tasks</h2></div><span class="task-count" id="taskCount">0/3</span></div>
+          <label class="task-item"><input type="checkbox" data-task="reading"><span>Complete Unit 1 Reading Text</span></label>
+          <label class="task-item"><input type="checkbox" data-task="words"><span>Review 20 Unit 1 words</span></label>
+          <label class="task-item"><input type="checkbox" data-task="exam"><span>Take Lesson Exam</span></label>
+        </article>
+      </div>
+    </section>
+
+    <section class="courses-section" id="courses">
+      <div class="courses-heading"><div><span class="eyebrow">YOUR LEARNING PATH</span><h2>My Courses</h2><p>Keep track of your books and learning progress.</p></div><a href="index.html#books" class="see-more">See More <span>→</span></a></div>
+      <div class="course-toolbar"><div class="filter-tabs" role="group" aria-label="Filter courses"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="current">Current</button><button class="filter-tab" data-filter="completed">Completed</button></div><span class="course-total" id="courseTotal">2 courses</span></div>
+      <div class="course-table-wrap">
+        <table class="course-table">
+          <thead><tr><th>Course / Book name</th><th>Progress</th><th>Level</th><th>Status</th></tr></thead>
+          <tbody id="courseRows">
+            <tr data-course="book1"><td><a href="book-1-a1.html?unit=1&continue=1" class="course-name"><span class="book-cover cover-one">د</span><span><b>Book 1: Dari A1</b><small>Unit 1: Greetings and polite expressions</small></span></a></td><td><div class="table-progress"><span id="book1Bar"></span></div><small id="book1Progress">0 / 9 sections</small></td><td><span class="level-badge">Beginner · A1</span></td><td><span class="status-badge current-status" id="book1Status">In progress</span></td></tr>
+            <tr data-course="book0"><td><a href="index.html#books" class="course-name"><span class="book-cover cover-zero">ا ب</span><span><b>Book 0: Dari Literacy & Pre-A1</b><small>Grade 1 · Alphabet and early reading</small></span></a></td><td><div class="table-progress"><span id="book0Bar"></span></div><small id="book0Progress">0 / 58 lessons</small></td><td><span class="level-badge">Pre-A1</span></td><td><span class="status-badge" id="book0Status">Start learning</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="dashboard-footer"><div><b>Learn Dari</b> · Dari Book 1 (A1) & Book 0 (Pre-A1)</div><p>Created, designed, developed, and completed by Mustafa Mehri (مصطفی مهری). © 2026 Mustafa Mehri.</p><p lang="fa" dir="rtl">این وب‌سایت توسط مصطفی مهری طراحی، ساخته و تکمیل شده است.</p><div class="footer-links"><a href="index.html">Main website</a><a href="book-1-a1.html">Book 1 lesson</a><a href="#help" id="help">Help center</a></div></footer>
+  </main>
+</div>
+<div class="mobile-scrim" id="mobileScrim"></div>
+</body>
+</html>
