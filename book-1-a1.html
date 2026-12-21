@@ -387,6 +387,65 @@ body{background:var(--paper);color:var(--ink)}header{background:#fff8fbea;border
  #unitList .guided-unit .stage-tab span:first-child{font-size:11px}
 }
 
+
+/* Consistent pink classroom design across every unit and learning section */
+:root{--ink:#38283a;--muted:#786b78;--teal:#b84d83;--mint:#fbe8f1;--gold:#d68caf;--paper:#fff8fb;--line:#f0dce7;--white:#fff}
+body{background:#fff8fb;color:#38283a}
+header{background:#fff9fcf2;border-bottom-color:#f0dce7}
+.brand,.eyebrow,.stage-panel h3{color:#b84d83}
+.hero{background:linear-gradient(125deg,#ffe6f1,#fff2f7);border-color:#f2d5e3}
+.card,.unit,.panel,.guided-unit{border-color:#f0dce7}
+.pill,.secondary,.stage-pron-toggle{background:#fbe8f1;color:#a63d73;border-color:#efcadd}
+button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
+.progress span,.word-progress span{background:linear-gradient(90deg,#c65a91,#ed9abd)}
+.stage-tab{background:#fff3f8;border-color:#f0dce7;color:#76556a}
+.stage-tab.finished{background:#fbe8f1;color:#a63d73;border-color:#edcadd}
+.stage-panel{background:linear-gradient(160deg,#fff 0%,#fff8fb 100%);border-color:#f0dce7}
+#unitList .guided-unit .stage-panel{overflow:hidden!important;justify-content:center!important}
+#unitList .guided-unit .single-word-card,
+#unitList .guided-unit .sentence-learning-card,
+#unitList .guided-unit .sentence-field,
+#unitList .guided-unit .sentence-detail,
+#unitList .guided-unit .task,
+#unitList .guided-unit .reading-part,
+#unitList .guided-unit .audio-slot,
+#unitList .guided-unit .dialogue,
+#unitList .guided-unit .exam-option{
+ background:#fff7fb;border:1px solid #f0d5e3;border-radius:14px;
+ box-shadow:0 5px 16px #a63d730d;
+}
+#unitList .guided-unit .single-word-card{max-width:760px;width:100%;margin:7px auto;padding:clamp(10px,1.5vw,20px)!important}
+#unitList .guided-unit .single-word-art{background:linear-gradient(140deg,#ffe4f0,#fff1f7)}
+#unitList .guided-unit .single-word-dari,#unitList .guided-unit .sentence-dari{color:#8e315f}
+#unitList .guided-unit .word-detail-grid,
+#unitList .guided-unit .sentence-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:650px;margin:6px auto}
+#unitList .guided-unit .word-detail,
+#unitList .guided-unit .sentence-detail{min-width:0;padding:8px 10px;border-radius:11px;background:#fff0f6;border:1px solid #f0d5e3}
+#unitList .guided-unit .word-field-label{color:#9e4b75;font-size:10px;font-weight:850;letter-spacing:.04em}
+#unitList .guided-unit .single-word-roman,
+#unitList .guided-unit .sentence-roman{color:#8f5572;font-size:clamp(12px,1.5vw,16px);overflow-wrap:anywhere}
+#unitList .guided-unit .single-word-meaning,
+#unitList .guided-unit .sentence-english{color:#493442;font-size:clamp(13px,1.5vw,17px);font-weight:750;overflow-wrap:anywhere}
+#unitList .guided-unit .word-navigation{margin:5px auto 0}
+#unitList .guided-unit .word-next{background:#b84d83;color:#fff;border:1px solid #b84d83;cursor:pointer;pointer-events:auto;position:relative;z-index:2}
+#unitList .guided-unit .word-next:active{transform:translateY(1px)}
+#unitList .guided-unit .stage-actions button{background:#b84d83;color:#fff}
+#unitList .guided-unit .stage-actions .secondary,
+#unitList .guided-unit .stage-panel .secondary{background:#fbe8f1;color:#9e3e70}
+#unitList .guided-unit .stage-panel .reading-text{background:#fff0f6;border-color:#f0d5e3;color:#713451}
+#unitList .guided-unit .stage-panel textarea{border-color:#e8b9d0;background:#fff}
+@media(max-width:600px){
+ #unitList .guided-unit .word-detail-grid,
+ #unitList .guided-unit .sentence-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #unitList .guided-unit .word-detail,
+ #unitList .guided-unit .sentence-detail{padding:6px}
+ #unitList .guided-unit .word-field-label{font-size:9px}
+ #unitList .guided-unit .single-word-meaning,
+ #unitList .guided-unit .sentence-english{font-size:12px}
+ #unitList .guided-unit .single-word-roman,
+ #unitList .guided-unit .sentence-roman{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -521,7 +580,7 @@ function renderUnit(i){
   let body='';
   if(s===0){
    const wi=Math.max(0,Math.min(st.wordIndex,u.v.length-1)),w=u.v[wi];
-   body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>Study the Dari word, pronunciation and English meaning.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label></div><span class="pill">Word '+(wi+1)+' of '+u.v.length+'</span></div><div class="word-progress"><span style="width:'+((wi+1)/u.v.length*100)+'%"></span></div><article class="single-word-card word-learning-card"><div class="single-word-art">'+(imageFor[w[0]]||'📘')+'</div><div class="word-field-label">Dari word · واژه دری</div><div class="single-word-dari fa" lang="fa">'+w[0]+'</div><div class="word-detail-grid"><div class="word-detail pronunciation-detail"><span class="word-field-label">Pronunciation · تلفظ</span><div class="single-word-roman roman">'+w[1]+'</div></div><div class="word-detail meaning-detail"><span class="word-field-label">English meaning · معنی انگلیسی</span><div class="single-word-meaning">'+w[2]+'</div></div></div><button class="secondary word-audio" type="button" data-word="'+w[0]+'">🔊 Listen to pronunciation</button></article><div class="word-navigation">'+(wi>0?'<button type="button" class="secondary word-prev">← Previous word</button>':'<span></span>')+'<button type="button" class="word-next">'+(wi===u.v.length-1?'Finish Words & unlock next section':'Next word →')+'</button></div><p class="word-reminder">📌 <b>Remember:</b> Complete all '+u.v.length+' words in this section. Only then will “Words in Sentences” become available.</p>';
+   body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>Study the Dari word, pronunciation and English meaning.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label></div><span class="pill">Word '+(wi+1)+' of '+u.v.length+'</span></div><div class="word-progress"><span style="width:'+((wi+1)/u.v.length*100)+'%"></span></div><article class="single-word-card word-learning-card"><div class="single-word-art">'+(imageFor[w[0]]||'📘')+'</div><div class="word-field-label">Dari word · واژه دری</div><div class="single-word-dari fa" lang="fa">'+w[0]+'</div><div class="word-detail-grid"><div class="word-detail pronunciation-detail"><span class="word-field-label">Pronunciation · تلفظ</span><div class="single-word-roman roman">'+w[1]+'</div></div><div class="word-detail meaning-detail"><span class="word-field-label">English meaning · معنی انگلیسی</span><div class="single-word-meaning">'+w[2]+'</div></div></div><button class="secondary word-audio" type="button" data-word="'+w[0]+'">🔊 Listen to pronunciation</button></article><div class="word-navigation">'+(wi>0?'<button type="button" class="secondary word-prev">← Previous word</button>':'<span></span>')+'<button type="button" class="word-next" aria-label="Next word">'+(wi===u.v.length-1?'Finish Words & unlock next section':'Next word →')+'</button></div><p class="word-reminder">📌 <b>Remember:</b> Complete all '+u.v.length+' words in this section. Only then will “Words in Sentences” become available.</p>';
   }
   let items=[],idx=Math.max(0,st.itemIndex||0),total=1;
   if(s===1){
@@ -571,7 +630,7 @@ function renderUnit(i){
   if(romanToggle){romanToggle.checked=showRoman.checked;panel.querySelectorAll('.roman').forEach(x=>x.classList.toggle('hidden',!romanToggle.checked));romanToggle.addEventListener('change',()=>{showRoman.checked=romanToggle.checked;document.querySelectorAll('.roman').forEach(x=>x.classList.toggle('hidden',!romanToggle.checked));});}
   panel.querySelectorAll('[data-word]').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word)));
   panel.querySelector('.word-prev')?.addEventListener('click',()=>{st.wordIndex=Math.max(0,st.wordIndex-1);saveStages();drawStage()});
-  panel.querySelector('.word-next')?.addEventListener('click',()=>{if(st.wordIndex<u.v.length-1){st.wordIndex++;saveStages();drawStage()}else{if(!st.done.includes(0))st.done.push(0);st.current=1;st.wordIndex=0;st.itemIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+  panel.onclick=(event)=>{const nextButton=event.target.closest('.word-next');if(!nextButton)return;event.preventDefault();if(st.wordIndex<u.v.length-1){st.wordIndex=Number(st.wordIndex||0)+1;saveStages();drawStage();}else{if(!st.done.includes(0))st.done.push(0);st.current=1;st.wordIndex=0;st.itemIndex=0;saveStages();drawStage();}};
   panel.querySelector('.next-unit-unlock')?.addEventListener('click',()=>{renderUnitMenu();if(i<units.length-1){el.hidden=true;const nextIndex=i+1;let next=document.getElementById('unit-'+(nextIndex+1));if(!next){renderUnit(nextIndex);next=document.getElementById('unit-'+(nextIndex+1));}if(next){unitList.hidden=false;next.hidden=false;next.scrollIntoView({behavior:'smooth',block:'start'});}}else{document.getElementById('exam').hidden=false;document.getElementById('exam').scrollIntoView({behavior:'smooth',block:'start'});}});
   panel.querySelector('.stage-prev')?.addEventListener('click',()=>{st.current=Math.max(0,st.current-1);st.itemIndex=0;saveStages();drawStage()});
   panel.querySelector('.item-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage()});
