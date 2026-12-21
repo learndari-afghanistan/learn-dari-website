@@ -550,6 +550,7 @@ const unitOneReading={dari:"صبح است. من به دوستم می‌رسم و
 
 const unitList=document.getElementById('unitList');
 const stageNames=['Words','Words in Sentences','Reading Text','Reading Practice','Writing','Listening','Speaking','Practice','Lesson Exam'];
+const showRoman=document.getElementById('showRoman');
 const stageIcons=['📚','💬','📖','🔎','✍️','🎧','🗣️','🧩','🏁'];
 const stageKey='learndari_book1_stage_v1';
 let stageData={};
@@ -676,7 +677,6 @@ try{if(localStorage.getItem(guideKey)==='yes'){document.getElementById('overview
 
 function say(t){if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){alert('Audio playback is not supported in this browser. Try opening the lesson in Chrome or Safari.');return}const synth=window.speechSynthesis;synth.cancel();const utterance=new SpeechSynthesisUtterance(String(t||''));utterance.lang='fa-IR';utterance.rate=.78;utterance.pitch=1;const voices=synth.getVoices();const voice=voices.find(v=>/^fa(-|$)/i.test(v.lang))||voices.find(v=>/^prs(-|$)/i.test(v.lang))||voices.find(v=>/^ps(-|$)/i.test(v.lang))||voices.find(v=>/^ar(-|$)/i.test(v.lang));if(voice)utterance.voice=voice;utterance.onerror=function(){alert('This device could not play the Dari/Persian voice. The browser may not have a compatible voice installed.');};synth.speak(utterance);}
 document.querySelectorAll('[data-word]').forEach(b=>b.addEventListener('click',()=>say(b.dataset.word)));
-const showRoman=document.getElementById('showRoman');
 function setRomanVisibility(){document.querySelectorAll('.roman').forEach(el=>el.classList.toggle('hidden',!showRoman.checked));}
 showRoman.addEventListener('change',setRomanVisibility);setRomanVisibility();
 document.querySelectorAll('.grammar-choice').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.unit),ok=b.dataset.choice===units[i].correct;document.getElementById('grammar-feedback-'+i).textContent=ok?'Correct!':'Try again. Review the grammar explanation.'}));
