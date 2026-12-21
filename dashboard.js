@@ -158,7 +158,7 @@ function applyLanguage(language,save=true){
  const progressLabel=document.querySelector(".progress-ring small");
  if(progressLabel)progressLabel.textContent=dari?"پیشرفت":"progress";
  const toAsciiDigits=value=>value.replace(/[۰-۹]/g,digit=>"۰۱۲۳۴۵۶۷۸۹".indexOf(digit));
- [["#recentProgress","sections","بخش"],["#book1Progress","sections","بخش"],["#book0Progress","sample lessons","درس نمونه"]].forEach(([selector,enLabel,faLabel])=>{const el=$(selector);if(!el)return;const match=toAsciiDigits(el.textContent).match(/(\\d+)\\s*\\/\\s*(\\d+)/);if(match)el.textContent=dari?Number(match[1]).toLocaleString("fa-AF")+" / "+Number(match[2]).toLocaleString("fa-AF")+" "+faLabel:match[1]+" / "+match[2]+" "+enLabel;});
+ [["#recentProgress","sections","بخش"],["#book1Progress","sections","بخش"],["#book0Progress","sample lessons","درس نمونه"]].forEach(([selector,enLabel,faLabel])=>{const el=$(selector);if(!el)return;const match=toAsciiDigits(el.textContent).match(/(\d+)\s*\/\s*(\d+)/);if(match)el.textContent=dari?Number(match[1]).toLocaleString("fa-AF")+" / "+Number(match[2]).toLocaleString("fa-AF")+" "+faLabel:match[1]+" / "+match[2]+" "+enLabel;});
  const courseTotal=$("#courseTotal");
  if(courseTotal)courseTotal.textContent=dari?"۲ کتاب":"2 courses";
  const profileRole=$("#profileRole");
