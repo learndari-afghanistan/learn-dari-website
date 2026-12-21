@@ -54,7 +54,14 @@
 <article class="lesson"><h3>4. Negation</h3><p>For many present-tense verbs, add نمی (na/mi prefix in writing) before the verb.</p><div class="phrase">من نمی‌دانم.</div><div class="pron">Man nemedaanam.</div><div class="meaning">I do not know.</div><div class="phrase">او نمی‌آید.</div><div class="pron">U nemeyaayad.</div><div class="meaning">He/She is not coming.</div></article>
 </div></section>
 <section class="section" id="practice"><div class="eyebrow">Test yourself</div><h2>Interactive practice</h2><p>Choose an answer and get instant feedback. Questions are selected from the vocabulary and lessons.</p><div class="quiz"><div class="small muted" id="qnum">Question 1</div><h3 id="question">What does سلام mean?</h3><div id="options"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="toolbar"><button id="next">Next question</button><button class="secondary" id="restart">Restart quiz</button></div><div class="progress"><span id="bar"></span></div><p class="small" id="score"></p></div>
-<div class="panel"><h3>Conversation practice: Meeting someone</h3><div class="dialogue"><div class="bubble"><b>A:</b> سلام! نام شما چیست؟<br><span class="pron">Salaam! Naam-e shoma chist?</span><br>Hello! What is your name?</div><div class="bubble right"><b>B:</b> سلام، اسم من سارا است.<br><span class="pron">Salaam, esm-e man Sara ast.</span><br>Hello, my name is Sara.</div><div class="bubble"><b>A:</b> خوش شدم. از کجا هستید؟<br><span class="pron">Khosh shodam. Az koja hastid?</span><br>Nice to meet you. Where are you from?</div><div class="bubble right"><b>B:</b> من از افغانستان هستم.<br><span class="pron">Man az Afghanistan hastam.</span><br>I am from Afghanistan.</div></div></div></section>
+<div class="panel"><h3>Conversation practice: Meeting someone</h3><div class="dialogue"><div class="bubble"><b>A:</b> سلام! نام شما چیست؟<br><span class="pron">Salaam! Naam-e shoma chist?</span><br>Hello! What is your name?</div><div class="bubble right"><b>B:</b> سلام، اسم من سارا است.<br><span class="pron">Salaam, esm-e man Sara ast.</span><br>Hello, my name is Sara.</div><div class="bubble"><b>A:</b> خوش شدم. از کجا هستید؟<br><span class="pron">Khosh shodam. Az koja hastid?</span><br>Nice to meet you. Where are you from?</div><div class="bubble right"><b>B:</b> من از افغانستان هستم.<br><span class="pron">Man az Afghanistan hastam.</span><br>I am from Afghanistan.</div></div></div><div class="panel" id="flashcards" style="margin-top:24px">
+<div class="eyebrow">Quick revision</div><h3>Vocabulary flashcards</h3>
+<p>Think of the English meaning first, then reveal the answer. Use the arrows to practise more words.</p>
+<div class="flashcard" aria-live="polite">
+<div class="small muted" id="flashIndex">Card 1</div><div class="flash-dari" id="flashDari">سلام</div>
+<div class="pron" id="flashPron">Salaam</div><div class="flash-answer" id="flashMeaning" hidden>Hello</div></div>
+<div class="flash-actions"><button type="button" class="secondary" id="revealFlash">Show English meaning</button><button type="button" id="nextFlash">Next card →</button></div></div>
+</section>
 <section class="section" id="culture"><div class="eyebrow">Afghanistan</div><h2>Language and culture</h2><div class="cards"><article class="card"><h3>Greetings and respect</h3><p>Polite greetings are important in Afghan social life. “سلام علیکم” is a respectful greeting; “وعلیکم سلام” is a common response.</p></article><article class="card"><h3>Hospitality</h3><p>Offering tea and welcoming guests are valued traditions in many Afghan communities. A warm welcome often begins with “خوش آمدید”.</p></article><article class="card"><h3>Dari in Afghanistan</h3><p>Dari is one of Afghanistan’s official languages and is used in education, media, literature and daily communication across diverse communities.</p></article></div></section>
 </main>
 <footer><strong>Learn Dari</strong><p>Learn Afghan Dari through words, conversation and culture.</p><span class="small">Educational learning resource · Version 2</span></footer>
@@ -128,5 +135,6 @@ document.getElementById('next').onclick=()=>{if(qi<questions.length-1){qi++;show
  document.getElementById('nextFlash').addEventListener('click',()=>{cardIndex=(cardIndex+1)%cards.length;shown=false;paintCard()});
  paintCard();
 })();
-\n</script>
+
+</script>
 </body></html>
