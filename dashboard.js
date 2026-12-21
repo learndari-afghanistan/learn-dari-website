@@ -35,7 +35,7 @@ function updateContinueLinks(){
 }
 function calendar(){
  const now=new Date(),year=now.getFullYear(),month=now.getMonth();
- setText("#calendarMonth",now.toLocaleDateString("en",{month:"long",year:"numeric"}));
+ setText("#calendarMonth",now.toLocaleDateString(activeLanguage==="fa"?"fa-AF":"en",{month:"long",year:"numeric"}));
  const first=new Date(year,month,1),start=(first.getDay()+6)%7,total=new Date(year,month+1,0).getDate(),prevTotal=new Date(year,month,0).getDate();
  const days=[];
  for(let i=0;i<start;i++)days.push({n:prevTotal-start+i+1,other:true});
@@ -44,7 +44,7 @@ function calendar(){
  $("#calendarDays").innerHTML=days.map(d=>'<span class="'+(d.other?"other-month ":"")+(d.today?"today":"")+'" '+(d.today?'aria-current="date"':'')+'>'+d.n+'</span>').join("");
 }
 function activity(){
- const labels=["M","T","W","T","F","S","S"];
+ const labels=activeLanguage==="fa"?["د","س","چ","پ","ج","ش","ی"]:["M","T","W","T","F","S","S"];
  const vals=Array.from({length:7},(_,i)=>({w:[24,38,30,55,42,70,62][i],r:[12,20,16,30,24,44,35][i],p:[8,14,10,19,16,28,22][i]}));
  if(done.length){const today=new Date().getDay(),slot=(today+6)%7;vals[slot]={w:Math.min(100,30+done.filter(x=>x===0||x===1).length*12),r:Math.min(100,20+done.filter(x=>x===2).length*20),p:Math.min(100,15+done.filter(x=>x>=3).length*12)}}
  $("#activityChart").innerHTML=vals.map((v,i)=>'<div class="day-bars" aria-label="'+labels[i]+' activity"><i style="height:'+v.w+'%"></i><i style="height:'+v.r+'%"></i><i style="height:'+v.p+'%"></i><small>'+labels[i]+'</small></div>').join("");
@@ -96,14 +96,81 @@ function mobileMenu(){
  scrim.addEventListener("click",close);
  sidebar.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));
 }
-function language(){
- $("#languageSelect").addEventListener("change",e=>{
-  document.documentElement.lang=e.target.value==="fa"?"fa":"en";
-  document.body.classList.toggle("dari-ui",e.target.value==="fa");
- });
+
+const LANGUAGE_KEY="learndari_dashboard_language_v1";
+let activeLanguage="en";
+const DARI={
+"MENU":"فهرست","Dashboard":"داشبورد","Units / Library":"درس‌ها / کتابخانه","Books / Courses":"کتاب‌ها / کورس‌ها","Book test":"امتحان کتاب","Main website":"صفحهٔ اصلی","Practice":"تمرین","SETTINGS":"تنظیمات","Settings":"تنظیمات","Help center":"مرکز راهنما",
+"START FROM THE BEGINNING":"از آغاز شروع کنید","Book 0: Dari Literacy & Pre-A1":"کتاب صفر: سواد دری و پیش از A1","Learn the Dari alphabet, letter sounds and first reading skills step by step.":"الفبای دری، صداهای حروف و مهارت‌های نخست خواندن را گام‌به‌گام بیاموزید.","Open Book 0":"باز کردن کتاب صفر",
+"Welcome back":"خوش آمدید","Continue learning Afghan Dari step by step":"یادگیری دری افغانستان را گام‌به‌گام ادامه دهید","Language":"زبان","Owner · Free Plan":"مالک · طرح رایگان","Learner · Free Plan":"زبان‌آموز · طرح رایگان",
+"AFGHAN DARI · LANGUAGE & LITERACY":"دری افغانستان · زبان و سوادآموزی","Learn Dari. Connect with Afghanistan.":"دری بیاموزید؛ با افغانستان پیوند بگیرید.","A structured learning space for English-speaking beginners, Afghan learners and the diaspora. Study Dari script, pronunciation, vocabulary, reading, writing and culture step by step.":"یک فضای آموزشی منظم برای نوآموزان انگلیسی‌زبان، زبان‌آموزان افغان و افغان‌های دور از وطن. خط دری، تلفظ، واژگان، خواندن، نوشتن و فرهنگ را گام‌به‌گام بیاموزید.","Explore the books ↓":"کتاب‌ها را ببینید ↓","Open classic Book 1 page →":"باز کردن صفحهٔ اصلی کتاب اول →",
+"PICK UP WHERE YOU LEFT OFF":"از همان‌جا که مانده‌اید ادامه دهید","Recently Studied":"اخیراً مطالعه‌شده","Unit 1 · A1":"یونیت ۱ · A1","Greetings and polite expressions":"سلام و عبارت‌های مؤدبانه","Build your first everyday Dari vocabulary and practise simple sentences.":"نخستین واژگان روزمرهٔ دری را بیاموزید و جمله‌های ساده تمرین کنید.","Continue Study":"ادامهٔ مطالعه",
+"KEEP YOUR MOMENTUM":"پیوستگی یادگیری را حفظ کنید","Let's Practise":"بیایید تمرین کنیم","progress":"پیشرفت","Completed":"تکمیل‌شده","Terms remaining":"واژه‌های باقی‌مانده","Study the starred terms":"واژه‌های نشان‌دار را مطالعه کنید","Focus on terms you starred.":"روی واژه‌هایی تمرکز کنید که نشان‌دار کرده‌اید.","Star Unit 1 words":"واژه‌های یونیت ۱ را نشان‌دار کنید","Study selected terms →":"مطالعهٔ واژه‌های انتخاب‌شده →","Restart Flashcards":"آغاز دوبارهٔ کارت‌های آموزشی","Study all 20 terms from the beginning.":"هر ۲۰ واژه را از آغاز مطالعه کنید.","Close starred words":"بستن واژه‌های نشان‌دار",
+"YOUR STUDY SCHEDULE":"برنامهٔ مطالعهٔ شما","Calendar":"تقویم","Today":"امروز","YOUR CONSISTENCY":"پیوستگی شما","Activity":"فعالیت","Words":"واژه‌ها","Reading":"خواندن",
+"YOUR NEXT STEPS":"گام‌های بعدی شما","Tasks":"وظایف","Complete Unit 1 Reading Text":"متن خواندنی یونیت ۱ را تکمیل کنید","Review 20 Unit 1 words":"۲۰ واژهٔ یونیت ۱ را مرور کنید","Take Lesson Exam":"در امتحان درس اشتراک کنید",
+"YOUR LEARNING PATH":"مسیر یادگیری شما","My Courses":"کتاب‌ها / درس‌های من","Keep track of your books and learning progress.":"کتاب‌ها و پیشرفت آموزشی خود را دنبال کنید.","View Book 0":"دیدن کتاب صفر","All":"همه","Current":"جاری","Completed":"تکمیل‌شده","2 courses":"۲ کتاب",
+"Course / Book name":"نام کورس / کتاب","Progress":"پیشرفت","Level":"سطح","Status":"وضعیت","Book 1: Dari A1":"کتاب اول: دری A1","Unit 1: Greetings and polite expressions":"یونیت ۱: سلام و عبارت‌های مؤدبانه","Beginner · A1":"مبتدی · A1","In progress":"در حال یادگیری","Start learning":"شروع یادگیری","Grade 1 · 58 curriculum lessons · 3 sample lessons":"صنف اول · ۵۸ درس در نصاب · ۳ درس نمونه",
+"Dari Book 1 (A1) & Book 0 (Pre-A1)":"کتاب اول دری (A1) و کتاب صفر (پیش از A1)","Book 1 lesson":"درس کتاب اول","This website was designed, built and completed by Mustafa Mehri.":"این وب‌سایت توسط مصطفی مهری طراحی، ساخته و تکمیل شده است.",
+"Select language":"زبان را انتخاب کنید","Your profile name":"نام نمایشی شما","Open menu":"باز کردن فهرست","Weekly activity chart":"نمودار فعالیت هفتگی","Filter courses":"فلتر کردن کتاب‌ها",
+"Mo":"د","Tu":"س","We":"چ","Th":"پ","Fr":"ج","Sa":"ش","Su":"ی"
+};
+function applyLanguage(language,save=true){
+ activeLanguage=language==="fa"?"fa":"en";
+ const dari=activeLanguage==="fa";
+ document.documentElement.lang=dari?"fa-AF":"en";
+ document.documentElement.dir=dari?"rtl":"ltr";
+ document.body.classList.toggle("dari-ui",dari);
+ const selector=$("#languageSelect");
+ if(selector)selector.value=activeLanguage;
+ const languageLabel=document.querySelector("[data-language-label]");
+ if(languageLabel)languageLabel.textContent=dari?"زبان":"Language";
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+  const original=node.nodeValue,trimmed=original.trim();
+  if(!trimmed)continue;
+  const translated=DARI[trimmed];
+  if(translated){
+   const leading=(original.match(/^\s*/)||[""])[0];
+   const trailing=(original.match(/\s*$/)||[""])[0];
+   node.nodeValue=leading+(dari?translated:trimmed)+trailing;
+  }
+ }
+ const aria={
+ languageSelect:["Select language","زبان را انتخاب کنید"],
+ learnerName:["Your profile name","نام نمایشی شما"],
+ mobileMenu:["Open menu","باز کردن فهرست"],
+ activityChart:["Weekly activity chart","نمودار فعالیت هفتگی"]
+ };
+ Object.keys(aria).forEach(id=>{const el=document.getElementById(id);if(el)el.setAttribute("aria-label",aria[id][dari?1:0])});
+ const now=new Date();
+ setText("#calendarMonth",now.toLocaleDateString(dari?"fa-AF":"en",{month:"long",year:"numeric"}));
+ const weekdays=dari?["د","س","چ","پ","ج","ش","ی"]:["Mo","Tu","We","Th","Fr","Sa","Su"];
+ document.querySelectorAll(".calendar-weekdays span").forEach((el,i)=>el.textContent=weekdays[i]);
+ const todayLabel=document.querySelector(".calendar-footer");
+ if(todayLabel)todayLabel.lastChild.textContent=dari?" امروز":" Today";
+ const chartLabels=dari?["د","س","چ","پ","ج","ش","ی"]:["M","T","W","T","F","S","S"];
+ document.querySelectorAll(".day-bars small").forEach((el,i)=>el.textContent=chartLabels[i]);
+ const chart=$("#activityChart");
+ if(chart)chart.setAttribute("aria-label",dari?"نمودار فعالیت هفتگی":"Weekly activity chart");
+ const progressLabel=document.querySelector(".progress-ring small");
+ if(progressLabel)progressLabel.textContent=dari?"پیشرفت":"progress";
+ const courseTotal=$("#courseTotal");
+ if(courseTotal)courseTotal.textContent=dari?"۲ کتاب":"2 courses";
+ const profileRole=$("#profileRole");
+ if(profileRole){const name=$("#learnerName").value;profileRole.textContent=dari?(name==="Mustafa Mehri"?"مالک · طرح رایگان":"زبان‌آموز · طرح رایگان"):(name==="Mustafa Mehri"?"Owner · Free Plan":"Learner · Free Plan");}
+ if(save){try{localStorage.setItem(LANGUAGE_KEY,activeLanguage)}catch(e){console.warn("Could not save dashboard language",e)}}
 }
+function language(){
+ let saved="en";
+ try{saved=localStorage.getItem(LANGUAGE_KEY)||"en"}catch(e){console.warn("Could not read dashboard language",e)}
+ applyLanguage(saved,false);
+ const selector=$("#languageSelect");
+ if(selector)selector.addEventListener("change",event=>applyLanguage(event.target.value,true));
+}
+
 function init(){
- progress();updateContinueLinks();calendar();activity();starredWords();taskSetup();courses();filters();profile();mobileMenu();language();
+ progress();updateContinueLinks();calendar();activity();starredWords();taskSetup();courses();filters();profile();mobileMenu();language();applyLanguage(activeLanguage,false);
  $("#starredToggle").addEventListener("click",()=>{$("#starredEditor").hidden=!$("#starredEditor").hidden});
  $("#closeStarred").addEventListener("click",()=>{$("#starredEditor").hidden=true});
  $("#studyStarred").addEventListener("click",event=>{const selected=safeRead(STAR_KEY,[]);if(!selected.length){event.preventDefault();$("#starredEditor").hidden=false;$("#starredEditor").scrollIntoView({behavior:"smooth",block:"nearest"});}});
