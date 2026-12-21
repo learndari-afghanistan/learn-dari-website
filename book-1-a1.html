@@ -434,13 +434,17 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 #unitList .guided-unit .stage-actions .secondary,
 #unitList .guided-unit .stage-panel .secondary{background:#fbe8f1;color:#9e3e70}
 #unitList .guided-unit .stage-panel .reading-text{background:#fff0f6;border-color:#f0d5e3;color:#713451}
-#unitList .guided-unit .reading-word-highlight{background:#f8cfe1;color:#713451;border-radius:4px;padding:0 2px;text-decoration:underline;text-decoration-color:#d978a5;text-underline-offset:3px}
-#unitList .guided-unit .reading-text-card{max-width:800px;margin-inline:auto}
-#unitList .guided-unit .reading-full-passage{margin-top:16px;padding:14px;border:1px solid #f0d5e3;border-radius:12px;background:#fff8fb}
-#unitList .guided-unit .reading-full-passage .reading-text{font-size:19px;line-height:2;margin:8px 0}
+#unitList .guided-unit .stage-panel:has(.reading-text-card){display:block;width:100%;min-width:0}
+#unitList .guided-unit .reading-text-card{display:block;width:100%;max-width:780px;min-width:0;margin:0 auto;box-sizing:border-box}
+#unitList .guided-unit .reading-text-card .reading-text,#unitList .guided-unit .reading-full-row .reading-text{background:#fff;color:#30252b;border:1px solid #eadde3}
+#unitList .guided-unit .reading-word-highlight{background:#fcebf2;color:#53243b;border-radius:3px;padding:0 1px;text-decoration:underline;text-decoration-color:#bd6b91;text-underline-offset:3px}
+#unitList .guided-unit .reading-full-passage{display:block;width:100%;max-width:780px;box-sizing:border-box;margin:16px auto 0;padding:14px;border:1px solid #ead4df;border-radius:12px;background:#fff}
+#unitList .guided-unit .reading-full-row{display:block;width:100%;padding:12px 0;border-bottom:1px solid #ead4df}
+#unitList .guided-unit .reading-full-row:last-child{border-bottom:0}
+#unitList .guided-unit .reading-full-row .reading-text{font-size:19px;line-height:2;margin:8px 0}
 #unitList .guided-unit .sentence-pronunciation{margin:12px 0}
 #unitList .guided-unit .sentence-translation{margin:12px 0}
-#unitList .guided-unit .reading-full-toggle{background:#fbe8f1;color:#9e3e70}
+#unitList .guided-unit .reading-full-toggle{background:#fbe8f1;color:#713451}
 #unitList .guided-unit .stage-panel textarea{border-color:#e8b9d0;background:#fff}
 @media(max-width:600px){
  #unitList .guided-unit .word-detail-grid,
@@ -919,9 +923,9 @@ const unitOneExamples={
 "کلان":{dari:"این موتر کلان است.",roman:"In motor kalān ast.",en:"This car is big."}
 };
 const unitOneReading={
-dariParts:["خانهٔ ما بزرگ است و موتر پدر کلان است.","مادر من مهربان است و غذا آماده است.","برادر من جوان است و خواهر من کتاب می‌خواند.","دوست من شاگرد خوبی است و کتاب و قلم آبی دارد.","مکتب ما نزدیک است و استاد در مکتب است.","امروز روز خوبی است؛ من نان می‌خورم و آب و چای می‌نوشم.","شب آرام است و شهر ما زیبا است."],
+dariParts:["خانهٔ ما بزرگ است و موترِ پدر کلان است.","مادر من مهربان است و غذا آماده است.","برادر من جوان است و خواهر من کتاب می‌خواند.","دوست من شاگرد خوب است و کتاب و قلم آبی دارد.","مکتب ما نزدیک است و استاد در مکتب است.","امروز روز خوبی است؛ من نان می‌خورم و آب و چای می‌نوشم.","شب آرام است و شهر ما زیبا است."],
 enParts:["Our house is big and my father's car is big.","My mother is kind and the food is ready.","My brother is young and my sister reads a book.","My friend is a good student and has a book and a blue pen.","Our school is near and the teacher is at school.","Today is a good day; I eat bread and drink water and tea.","The night is quiet and our city is beautiful."],
-romanParts:["Khāna-ye mā bozorg ast wa motor-e pedar kalān ast.","Mādar-e man mehrabān ast wa ghazā āmāda ast.","Barādar-e man jawān ast wa khwāhar-e man ketāb mekhānad.","Dust-e man shāgerd-e khubi ast wa ketāb wa qalam-e ābi dārad.","Maktab-e mā nazdik ast wa ostād dar maktab ast.","Emroz roz-e khubi ast; man nān mekhōram wa āb wa chāy menūsham.","Shab ārām ast wa shahr-e mā zebā ast."],
+romanParts:["Khāna-ye mā bozorg ast wa motor-e pedar kalān ast.","Mādar-e man mehrabān ast wa ghazā āmāda ast.","Barādar-e man jawān ast wa khwāhar-e man ketāb mekhānad.","Dust-e man shāgerd-e khub ast wa ketāb wa qalam-e ābi dārad.","Maktab-e mā nazdik ast wa ostād dar maktab ast.","Emroz roz-e khubi ast; man nān mekhōram wa āb wa chāy menūsham.","Shab ārām ast wa shahr-e mā zebā ast."],
 dari:"خانهٔ ما بزرگ است و موتر پدر کلان است. مادر من مهربان است و غذا آماده است. برادر من جوان است و خواهر من کتاب می‌خواند. دوست من شاگرد خوبی است و کتاب و قلم آبی دارد. مکتب ما نزدیک است و استاد در مکتب است. امروز روز خوبی است؛ من نان می‌خورم و آب و چای می‌نوشم. شب آرام است و شهر ما زیبا است.",
 en:"Our house is big and my father's car is big. My mother is kind and the food is ready. My brother is young and my sister reads a book. My friend is a good student and has a book and a blue pen. Our school is near and the teacher is at school. Today is a good day; I eat bread and drink water and tea. The night is quiet and our city is beautiful."
 };
@@ -988,11 +992,11 @@ function renderUnit(i){
    const translations=i===0?unitOneReading.enParts:readingParts({read:fullEn});
    const romanized=i===0?unitOneReading.romanParts:items.map(()=> '');
    total=items.length;idx=Math.min(idx,total-1);
-   const targetWords=i===0?u.v.map(w=>w[0]).concat(["موتر","بزرگ","مهربان","آماده","جوان","می‌خواند","آبی","دارد","نزدیک","امروز","خوبی","می‌خورم","می‌نوشم","آرام","زیبا"]):[];
+   const targetWords=i===0?["خانه","موتر","کلان","مادر","غذا","برادر","خواهر","کتاب","دوست","شاگرد","قلم","مکتب","استاد","روز","نان","آب","چای","شب","شهر"]:u.v.map(w=>w[0]);
    const escapeHtml=value=>String(value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
-   const highlightReading=value=>{let out=escapeHtml(value);targetWords.sort((x,y)=>y.length-x.length).forEach(word=>{out=out.split(word).join('<mark class="reading-word-highlight">'+word+'</mark>')});return out};
-   const fullHighlighted=items.map(line=>'<p class="fa reading-text" lang="fa" dir="rtl">'+highlightReading(line)+'</p>').join("");
-   body='<div class="words-heading"><div><h3>Reading Text · متن خواندنی</h3><p>Read the passage sentence by sentence. Focus on words you already learned.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label></div><span class="pill">Sentence '+(idx+1)+' of '+total+'</span></div><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="single-word-card reading-text-card"><p class="fa reading-text" lang="fa" dir="rtl">'+highlightReading(items[idx])+'</p><div class="sentence-pronunciation"><div class="word-field-label">PRONUNCIATION · تلفظ</div><p class="sentence-roman roman" lang="en" dir="ltr">'+escapeHtml(romanized[idx]||"")+'</p></div><div class="sentence-translation"><div class="word-field-label">ENGLISH · ترجمه</div><p dir="ltr">'+escapeHtml(translations[idx]||fullEn)+'</p></div><div class="sentence-audio-group"><button class="secondary" type="button" data-word="'+escapeHtml(items[idx])+'">🔊 Listen to sentence</button><button class="secondary reading-full-toggle" type="button" aria-expanded="false">View full passage</button></div><div class="reading-full-passage" hidden><h4>Full passage · متن کامل</h4>'+fullHighlighted+'<p dir="ltr">'+escapeHtml(fullEn)+'</p></div></article>';
+   const highlightReading=value=>{let out=escapeHtml(value);targetWords.slice().sort((x,y)=>y.length-x.length).forEach(word=>{out=out.split(word).join('<mark class="reading-word-highlight">'+word+'</mark>')});return out};
+   const fullRows=items.map((line,j)=>'<article class="reading-full-row"><span class="pill">Sentence '+(j+1)+' of '+total+'</span><p class="fa reading-text" lang="fa" dir="rtl">'+highlightReading(line)+'</p><div class="sentence-pronunciation"><div class="word-field-label">PRONUNCIATION · تلفظ</div><p class="sentence-roman roman" lang="en" dir="ltr">'+escapeHtml(romanized[j]||"")+'</p></div><div class="sentence-translation"><div class="word-field-label">ENGLISH · ترجمه</div><p dir="ltr">'+escapeHtml(translations[j]||"")+'</p></div><button class="secondary" type="button" data-word="'+escapeHtml(line)+'">🔊 Listen to sentence</button></article>').join("");
+   body='<div class="words-heading"><div><h3>Reading Text · متن خواندنی</h3><p>Read the passage sentence by sentence. Focus on words you already learned.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label></div><span class="pill">Sentence '+(idx+1)+' of '+total+'</span></div><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="single-word-card reading-text-card"><p class="fa reading-text" lang="fa" dir="rtl">'+highlightReading(items[idx])+'</p><div class="sentence-pronunciation"><div class="word-field-label">PRONUNCIATION · تلفظ</div><p class="sentence-roman roman" lang="en" dir="ltr">'+escapeHtml(romanized[idx]||"")+'</p></div><div class="sentence-translation"><div class="word-field-label">ENGLISH · ترجمه</div><p dir="ltr">'+escapeHtml(translations[idx]||fullEn)+'</p></div><div class="sentence-audio-group"><button class="secondary" type="button" data-word="'+escapeHtml(items[idx])+'">🔊 Listen to sentence</button><button class="secondary reading-full-toggle" type="button" aria-expanded="false">View full passage</button></div><div class="reading-full-passage" hidden><h4>Full passage · متن کامل</h4>'+fullRows+'</div></article>';
   }
   if(s===3){
    items=i===0?unitOneReading.dariParts:readingParts(u);total=items.length+1;idx=Math.min(idx,total-1);
@@ -1026,8 +1030,8 @@ function renderUnit(i){
    else{const q=examItems[idx];body='<h3>Lesson Exam · امتحان درس</h3><p>Answer each question individually. You need at least 4 out of 5 correct to pass.</p><div class="single-word-card"><span class="pill">Question '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'exam'+idx+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'<p class="answer lesson-exam-feedback" aria-live="polite"></p></div>'}
   }
   const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
-  const stepPrev=s>0&&s!==1&&idx>0?'<button type="button" class="secondary item-prev">← Previous</button>':'';
-  const stepNext=s>0&&s<8&&s!==1?'<button type="button" class="item-next">'+(idx<total-1?'Next →':(s===8?'Submit answer':'Complete section & continue →'))+'</button>':'';
+  const stepPrev=s>0&&s!==1&&idx>0?'<button type="button" class="secondary item-prev">'+(s===2?'← Previous sentence':'← Previous')+'</button>':'';
+  const stepNext=s>0&&s<8&&s!==1?'<button type="button" class="item-next">'+(idx<total-1?(s===2?'Next sentence →':'Next →'):(s===2?'Finish reading & continue →':'Complete section & continue →'))+'</button>':'';
   panel.innerHTML=body+'<div class="stage-actions">'+previous+stepPrev+stepNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';
   const writingArea=panel.querySelector('textarea');
   if(writingArea){
