@@ -31,7 +31,7 @@ function progress(){
 function updateContinueLinks(){
  const url="book-1-a1.html?unit=1&continue=1";
  $("#continueStudy").href=url;
- document.querySelectorAll('a[href^="book-1-a1.html"]').forEach(a=>{if(a.id!=="continueStudy"&&!a.href.includes("stage=7"))a.href=url});
+ document.querySelectorAll('a[href^="book-1-a1.html"]').forEach(a=>{if(a.id!=="continueStudy"&&!a.classList.contains("classic-book-link")&&!a.href.includes("stage=7"))a.href=url});
 }
 function calendar(){
  const now=new Date(),year=now.getFullYear(),month=now.getMonth();
