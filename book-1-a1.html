@@ -107,9 +107,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div class="pron-control"><label><input id="showRoman" type="checkbox" checked> Show pronunciation in English letters</label><span class="small muted">Turn this off to hide Romanized pronunciation.</span></div><div id="unitUnlockList" class="grid"></div><div id="unitList"></div>
 </section>
 <section class="panel quiz" id="exam" hidden>
-<div class="eyebrow">Book 1 assessment</div><h2>Final review test</h2><p>Twenty questions covering vocabulary, reading and grammar. Choose one answer for each question.</p>
+<div class="eyebrow">Book 1 assessment</div><h2>Final review test</h2><p>Forty questions sampling vocabulary from all twenty units. Choose one answer for each question.</p>
 <div class="progress"><span id="examProgress"></span></div>
-<p id="examCount" class="small">Question 1 of 20</p><h3 id="examQuestion"></h3><div id="examOptions"></div><p class="answer" id="examFeedback" aria-live="polite"></p>
+<p id="examCount" class="small">Question 1 of 40</p><h3 id="examQuestion"></h3><div id="examOptions"></div><p class="answer" id="examFeedback" aria-live="polite"></p>
 <div class="toolbar"><button id="examNext">Next question</button><button class="secondary" id="examRestart">Restart test</button></div><p id="examScore"></p>
 </section>
 </main>
@@ -142,6 +142,7 @@ const extraWords=[
 "بیمار|Bimaar|Sick;درد|Dard|Pain;سر|Sar|Head;چشم|Chashm|Eye;گوش|Gosh|Ear;دست|Dast|Hand;پا|Paa|Foot;دهن|Dahan|Mouth;دندان|Dandaan|Tooth;دوا|Dawaa|Medicine;شفاخانه|Shafakhaana|Hospital;دواخانه|Dawaakhaana|Pharmacy;داغ|Daagh|Hot"
 ];
 extraWords.forEach((s,i)=>units[i].v.push(...s.split(";").map(x=>x.split("|"))));
+units.forEach(u=>{u.v=u.v.slice(0,20)});
 const topicUnits=[
 ["School and learning","Talk about school and lessons.","مکتب|Maktab|School;صنف|Sinf|Classroom;شاگرد|Shaagerd|Pupil;استاد|Ustaad|Teacher;درس|Dars|Lesson;کتابچه|Ketaabcha|Notebook;قلم|Qalam|Pen;پنسل|Pencil|Pencil;کاغذ|Kaaghaz|Paper;تخته|Takhta|Board;امتحان|Emtehaan|Exam;سؤال|Sawaal|Question;جواب|Jawaab|Answer;خواندن|Khaandan|To read;نوشتن|Neweshtan|To write;یاد گرفتن|Yaad gereftan|To learn;کتابخانه|Ketaabkhaana|Library;قانون|Qaanoon|Rule;تکلیف|Taklif|Homework;صنف‌دار|Sinf-daar|Class monitor"],
 ["Work and occupations","Name jobs and describe a workplace.","وظیفه|Wazifa|Job;دفتر|Daftar|Office;شرکت|Sherkat|Company;مدیر|Modir|Manager;دکاندار|Dukaandaar|Shopkeeper;راننده|Raananda|Driver;آشپز|Aashpaz|Cook;دهقان|Dehqaan|Farmer;انجنیر|Anjenir|Engineer;پولیس|Polis|Police officer;کارگر|Kaargar|Worker;معاش|Maaash|Salary;مصروف|Masroof|Busy;آزاد|Aazaad|Free;شروع|Shoroo|Start;ختم|Khatm|End;جلسه|Jalsa|Meeting;همکار|Hamkaar|Colleague;تجربه|Tajroba|Experience;مشتری|Moshtari|Customer"],
@@ -261,7 +262,7 @@ function renderUnit(i){
   panel.querySelectorAll('[data-word]').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word)));
   panel.querySelector('.word-prev')?.addEventListener('click',()=>{st.wordIndex=Math.max(0,st.wordIndex-1);saveStages();drawStage()});
   panel.querySelector('.word-next')?.addEventListener('click',()=>{if(st.wordIndex<u.v.length-1){st.wordIndex++;saveStages();drawStage()}else{if(!st.done.includes(0))st.done.push(0);st.current=1;st.wordIndex=0;st.itemIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}});
-  panel.querySelector('.next-unit-unlock')?.addEventListener('click',()=>{renderUnitMenu();if(i<units.length-1){const next=document.getElementById('unit-'+(i+2));if(next){next.hidden=false;el.hidden=true;unitUnlockList.querySelector('[data-open-unit="'+(i+1)+'"]')?.click();}}else{document.getElementById('exam').hidden=false;document.getElementById('exam').scrollIntoView({behavior:'smooth',block:'start'});}});
+  panel.querySelector('.next-unit-unlock')?.addEventListener('click',()=>{renderUnitMenu();if(i<units.length-1){el.hidden=true;const nextIndex=i+1;let next=document.getElementById('unit-'+(nextIndex+1));if(!next){renderUnit(nextIndex);next=document.getElementById('unit-'+(nextIndex+1));}if(next){next.hidden=false;next.scrollIntoView({behavior:'smooth',block:'start'});}}else{document.getElementById('exam').hidden=false;document.getElementById('exam').scrollIntoView({behavior:'smooth',block:'start'});}});
   panel.querySelector('.stage-prev')?.addEventListener('click',()=>{st.current=Math.max(0,st.current-1);st.itemIndex=0;saveStages();drawStage()});
   panel.querySelector('.item-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage()});
   panel.querySelector('.item-next')?.addEventListener('click',()=>{
@@ -283,7 +284,7 @@ function highestUnlockedUnit(){let n=0;for(let i=0;i<units.length-1;i++){if(stat
 function renderUnitMenu(){
  const unlocked=highestUnlockedUnit();
  unitUnlockList.innerHTML=units.map((u,i)=>'<button type="button" class="card" style="text-align:left;background:'+(i<=unlocked?'#fff':'#f1f4f2')+';color:'+(i<=unlocked?'#172b36':'#82918a')+';border:1px solid #e3ebe7;padding:16px;cursor:'+(i<=unlocked?'pointer':'not-allowed')+'" '+(i<=unlocked?'data-open-unit="'+i+'"':'disabled')+'><span class="pill">'+(i<=unlocked?(stateFor(i).examPassed?'✓ Completed':(i===unlocked?'Available':'Unlocked')):'🔒 Locked')+'</span><h3 style="margin:8px 0 3px">Unit '+(i+1)+' · '+u.title+'</h3><span class="small">'+(i<=unlocked?'Open this unit':'Complete the previous unit exam first')+'</span></button>').join('');
- unitUnlockList.querySelectorAll('[data-open-unit]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.openUnit);document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);const el=document.getElementById('unit-'+(i+1));if(el){el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'});}}));
+ unitUnlockList.querySelectorAll('[data-open-unit]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.openUnit);document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);let el=document.getElementById('unit-'+(i+1));if(!el){renderUnit(i);el=document.getElementById('unit-'+(i+1));}if(el){el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'});}}));
 }
 units.forEach((u,i)=>{if(i===0||stateFor(i-1).examPassed){renderUnit(i);const el=document.getElementById('unit-'+(i+1));if(el&&i!==0)el.hidden=true;}});
 renderUnitMenu();
@@ -300,7 +301,7 @@ document.querySelectorAll('.grammar-choice').forEach(b=>b.addEventListener('clic
 document.querySelectorAll('.practice-choice').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.practiceUnit),correct=units[i].v[0][2],ok=b.dataset.practiceChoice===correct;document.getElementById('practice-feedback-'+i).textContent=ok?'✓ Correct!':'Not quite. Review the vocabulary table and try again.';document.querySelectorAll('[data-practice-unit="'+i+'"]').forEach(x=>x.disabled=true)}));
 const key='learndari_book1_completed';let done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){done=[]}
 document.querySelectorAll('.unit-done').forEach(c=>{c.checked=done.includes(Number(c.dataset.unit));c.addEventListener('change',()=>{const n=Number(c.dataset.unit);done=c.checked?[...new Set([...done,n])]:done.filter(x=>x!==n);try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}})});
-const qs=[
+const qs=units.flatMap((u,i)=>[0,1].map(j=>{const w=u.v[(i*3+j*7)%u.v.length];return ['Unit '+(i+1)+': What does “'+w[0]+'” mean?',[w[2],u.v[(i*3+j*7+1)%u.v.length][2],u.v[(i*3+j*7+2)%u.v.length][2]],w[2]]}));const legacyQs=[
 ["What does تشکر mean?",["Please","Thank you","Goodbye"],"Thank you"],
 ["Which word means “mother”?",["مادر","پدر","خواهر"],"مادر"],
 ["What does فردا mean?",["Yesterday","Today","Tomorrow"],"Tomorrow"],
