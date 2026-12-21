@@ -474,6 +474,38 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 #unitList .guided-unit .sentence-translation{width:min(100%,650px);box-sizing:border-box;margin:0 auto;padding:10px 14px;text-align:center;background:#ffe5f0;border-radius:13px;color:#392536;font-size:clamp(17px,2vw,21px)}
 #unitList .guided-unit .sentence-translation .sentence-english{font-size:clamp(19px,2.2vw,24px);color:#392536;padding:5px}
 @media(max-width:600px){#unitList .guided-unit .sentence-learning-card{gap:7px;padding:10px}#unitList .guided-unit .sentence-visual{width:58px;height:58px;font-size:38px}#unitList .guided-unit .sentence-dari{font-size:clamp(25px,7vw,34px)}#unitList .guided-unit .sentence-target{padding:7px 10px}}
+
+/* Keep all Words in Sentences content and navigation visible together */
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card){justify-content:flex-start!important;gap:4px}
+#unitList .guided-unit .sentence-learning-card{width:min(100%,820px);height:100%;max-height:100%;min-height:0;overflow:hidden;box-sizing:border-box;flex:1 1 auto;padding:clamp(8px,1.3vw,14px);gap:clamp(5px,.8vw,9px);display:flex;align-items:stretch}
+#unitList .guided-unit .sentence-topline{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;min-height:48px}
+#unitList .guided-unit .sentence-topline .sentence-count{min-width:100px}
+#unitList .guided-unit .sentence-visual{width:clamp(42px,5vw,58px);height:clamp(42px,5vw,58px);flex:0 0 auto;font-size:clamp(28px,4vw,38px);border-radius:13px;margin:0}
+#unitList .guided-unit .sentence-topline .sentence-target{width:auto;min-width:180px;margin:0;padding:5px 12px;gap:8px}
+#unitList .guided-unit .sentence-topline .sentence-target strong{font-size:clamp(19px,2.4vw,27px)}
+#unitList .guided-unit .sentence-field{flex:0 0 auto;padding:3px 8px}
+#unitList .guided-unit .sentence-dari{font-size:clamp(25px,3.3vw,36px);line-height:1.45;margin:2px 0}
+#unitList .guided-unit .sentence-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:0 0 auto}
+#unitList .guided-unit .sentence-pronunciation,#unitList .guided-unit .sentence-translation{width:100%;min-width:0;box-sizing:border-box;padding:7px 10px;margin:0}
+#unitList .guided-unit .sentence-pronunciation .sentence-roman,#unitList .guided-unit .sentence-translation .sentence-english{font-size:clamp(15px,1.8vw,19px);padding:3px;line-height:1.35;overflow-wrap:anywhere}
+#unitList .guided-unit .sentence-controls{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:auto;flex:0 0 auto}
+#unitList .guided-unit .sentence-audio{min-height:34px;padding:6px 14px}
+#unitList .guided-unit .sentence-navigation{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#unitList .guided-unit .sentence-navigation button{min-height:38px;min-width:120px;padding:7px 14px}
+#unitList .guided-unit .sentence-navigation .sentence-prev:disabled{opacity:.42;cursor:not-allowed}
+#unitList .guided-unit .sentence-next{margin:0}
+@media(max-width:600px){
+#unitList .guided-unit .sentence-topline{gap:6px;min-height:42px}
+#unitList .guided-unit .sentence-topline .sentence-count{min-width:76px;font-size:9px}
+#unitList .guided-unit .sentence-topline .sentence-target{min-width:0;flex:1;padding:5px 7px;gap:5px}
+#unitList .guided-unit .sentence-topline .sentence-target-label{font-size:8px}
+#unitList .guided-unit .sentence-topline .sentence-target strong{font-size:21px}
+#unitList .guided-unit .sentence-info-grid{grid-template-columns:1fr 1fr;gap:6px}
+#unitList .guided-unit .sentence-pronunciation,#unitList .guided-unit .sentence-translation{padding:6px 7px}
+#unitList .guided-unit .sentence-pronunciation .word-field-label,#unitList .guided-unit .sentence-translation .word-field-label{font-size:8px}
+#unitList .guided-unit .sentence-pronunciation .sentence-roman,#unitList .guided-unit .sentence-translation .sentence-english{font-size:14px}
+#unitList .guided-unit .sentence-navigation button{min-width:0;flex:1}
+}
 </style>
 </head>
 <body>
@@ -648,7 +680,7 @@ function renderUnit(i){
    items=u.v.map(w=>sentenceFor(i,w));
    total=items.length;idx=Math.min(idx,total-1);const x=items[idx],w=u.v[idx];
    const highlightedSentence=x.dari.replace(w[0],'<strong class="sentence-highlight">'+w[0]+'</strong>');
-   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>See the word, read it in a sentence, listen and understand its meaning.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="sentence-learning-card"><div class="sentence-count">WORD '+(idx+1)+' OF '+total+'</div><div class="sentence-visual" aria-hidden="true">'+(imageFor[w[0]]||'💬')+'</div><div class="sentence-target"><span class="sentence-target-label">TARGET WORD</span><strong>'+w[0]+'</strong><span>'+w[2]+'</span></div><div class="sentence-field"><span class="word-field-label">DARI SENTENCE · جمله دری</span><div class="sentence-dari fa" lang="fa">'+highlightedSentence+'</div></div><div class="sentence-pronunciation"><span class="word-field-label">SENTENCE PRONUNCIATION · تلفظ جمله</span><div class="sentence-roman roman">'+x.roman+'</div></div><div class="sentence-translation"><span class="word-field-label">ENGLISH TRANSLATION · ترجمه انگلیسی</span><div class="sentence-english">'+x.en+'</div></div><button class="secondary sentence-audio" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button><button class="sentence-next" type="button">'+(idx<total-1?'Next word →':'Finish sentences & continue →')+'</button></article>';
+   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>Study the word, sentence, pronunciation and meaning.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="sentence-learning-card"><div class="sentence-topline"><div class="sentence-count">WORD '+(idx+1)+' OF '+total+'</div><div class="sentence-visual" aria-hidden="true">'+(imageFor[w[0]]||'💬')+'</div><div class="sentence-target"><span class="sentence-target-label">TARGET WORD</span><strong>'+w[0]+'</strong><span>'+w[2]+'</span></div></div><div class="sentence-field"><span class="word-field-label">DARI SENTENCE · جمله دری</span><div class="sentence-dari fa" lang="fa">'+highlightedSentence+'</div></div><div class="sentence-info-grid"><div class="sentence-pronunciation"><span class="word-field-label">SENTENCE PRONUNCIATION · تلفظ جمله</span><div class="sentence-roman roman">'+x.roman+'</div></div><div class="sentence-translation"><span class="word-field-label">ENGLISH TRANSLATION · ترجمه انگلیسی</span><div class="sentence-english">'+x.en+'</div></div></div><div class="sentence-controls"><button class="secondary sentence-audio" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button><div class="sentence-navigation"><button class="secondary sentence-prev" type="button" '+(idx===0?'disabled':'')+'>← Previous</button><button class="sentence-next" type="button">'+(idx<total-1?'Next →':'Finish & continue →')+'</button></div></div></article>';
   }
   if(s===2){
    const full=i===0?unitOneReading.dari:u.read,fullEn=i===0?unitOneReading.en:u.readEn;
@@ -687,7 +719,7 @@ function renderUnit(i){
    else{const q=examItems[idx];body='<h3>Lesson Exam · امتحان درس</h3><p>Answer each question individually. You need at least 4 out of 5 correct to pass.</p><div class="single-word-card"><span class="pill">Question '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'exam'+idx+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'<p class="answer lesson-exam-feedback" aria-live="polite"></p></div>'}
   }
   const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
-  const stepPrev=s>0&&idx>0?'<button type="button" class="secondary item-prev">← Previous</button>':'';
+  const stepPrev=s>0&&s!==1&&idx>0?'<button type="button" class="secondary item-prev">← Previous</button>':'';
   const stepNext=s>0&&s<8&&s!==1?'<button type="button" class="item-next">'+(idx<total-1?'Next →':(s===8?'Submit answer':'Complete section & continue →'))+'</button>':'';
   panel.innerHTML=body+'<div class="stage-actions">'+previous+stepPrev+stepNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';
   const writingArea=panel.querySelector('textarea');
@@ -699,6 +731,7 @@ function renderUnit(i){
   const romanToggle=panel.querySelector('.stage-roman-toggle');
   if(romanToggle){romanToggle.checked=showRoman.checked;panel.querySelectorAll('.roman').forEach(x=>x.classList.toggle('hidden',!romanToggle.checked));romanToggle.addEventListener('change',()=>{showRoman.checked=romanToggle.checked;document.querySelectorAll('.roman').forEach(x=>x.classList.toggle('hidden',!romanToggle.checked));});}
 
+  panel.querySelector('.sentence-prev')?.addEventListener('click',()=>{if(idx>0){st.itemIndex=idx-1;saveStages();drawStage()}});
   panel.querySelector('.sentence-next')?.addEventListener('click',()=>{if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{if(!st.done.includes(1))st.done.push(1);st.current=2;st.itemIndex=0;saveStages();drawStage()}});
   panel.querySelector('.word-prev')?.addEventListener('click',()=>{st.wordIndex=Math.max(0,st.wordIndex-1);saveStages();drawStage()});
 
