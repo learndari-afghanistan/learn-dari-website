@@ -100,7 +100,7 @@ function mobileMenu(){
 const LANGUAGE_KEY="learndari_dashboard_language_v1";
 let activeLanguage="en";
 const DARI={
-"MENU":"فهرست","Dashboard":"داشبورد","Units / Library":"درس‌ها / کتابخانه","Books / Courses":"کتاب‌ها / کورس‌ها","Book test":"امتحان کتاب","Main website":"صفحهٔ اصلی","Practice":"تمرین","SETTINGS":"تنظیمات","Settings":"تنظیمات","Help center":"مرکز راهنما",
+"MENU":"فهرست","Dashboard":"داشبورد","Units / Library":"درس‌ها / کتابخانه","Books / Courses":"کتاب‌ها / درس‌ها","Book test":"امتحان کتاب","Main website":"صفحهٔ اصلی","Practice":"تمرین","SETTINGS":"تنظیمات","Settings":"تنظیمات","Help center":"مرکز راهنما",
 "START FROM THE BEGINNING":"از آغاز شروع کنید","Book 0: Dari Literacy & Pre-A1":"کتاب صفر: سواد دری و پیش از A1","Learn the Dari alphabet, letter sounds and first reading skills step by step.":"الفبای دری، صداهای حروف و مهارت‌های نخست خواندن را گام‌به‌گام بیاموزید.","Open Book 0":"باز کردن کتاب صفر",
 "Welcome back":"خوش آمدید","Continue learning Afghan Dari step by step":"یادگیری دری افغانستان را گام‌به‌گام ادامه دهید","Language":"زبان","Owner · Free Plan":"مالک · طرح رایگان","Learner · Free Plan":"زبان‌آموز · طرح رایگان",
 "AFGHAN DARI · LANGUAGE & LITERACY":"دری افغانستان · زبان و سوادآموزی","Learn Dari. Connect with Afghanistan.":"دری بیاموزید؛ با افغانستان پیوند بگیرید.","A structured learning space for English-speaking beginners, Afghan learners and the diaspora. Study Dari script, pronunciation, vocabulary, reading, writing and culture step by step.":"یک فضای آموزشی منظم برای نوآموزان انگلیسی‌زبان، زبان‌آموزان افغان و افغان‌های دور از وطن. خط دری، تلفظ، واژگان، خواندن، نوشتن و فرهنگ را گام‌به‌گام بیاموزید.","Explore the books ↓":"کتاب‌ها را ببینید ↓","Open classic Book 1 page →":"باز کردن صفحهٔ اصلی کتاب اول →",
