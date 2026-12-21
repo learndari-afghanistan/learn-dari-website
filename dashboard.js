@@ -121,6 +121,7 @@ function applyLanguage(language,save=true){
  document.documentElement.lang=dari?"fa-AF":"en";
  document.documentElement.dir=dari?"rtl":"ltr";
  document.body.classList.toggle("dari-ui",dari);
+ document.title=dari?"داشبورد — لرن دری":"Dashboard — Learn Dari by Mustafa Mehri";
  const selector=$("#languageSelect");
  if(selector)selector.value=activeLanguage;
  const languageLabel=document.querySelector("[data-language-label]");
