@@ -368,7 +368,7 @@ body{background:var(--paper);color:var(--ink)}header{background:#fff8fbea;border
 <p>Audio recordings are not included yet. The listening section has dedicated spaces for the Afghan Dari recordings that will be added later.</p>
 <p class="small">Tip: read the Dari script aloud slowly, then repeat it at a natural speed.</p></article>
 </section>
-<div id="beginUnitsCard" class="card" style="margin-top:16px;text-align:center"><h2>Your learning path is ready</h2><p>Complete this book guide first. Then open the unit list and begin with Unit 1.</p><button id="beginUnits" type="button">I have finished the book guide · Open units →</button></div>
+<div id="beginUnitsCard" class="card" style="margin-top:16px;text-align:center"><h2>Your learning path is ready</h2><p>Complete this book guide first. Then open the unit list and begin with Unit 1.</p><button id="beginUnits" type="button" onclick="startUnits()">I have finished the book guide · Open units →</button></div>
 <section id="units" hidden><div class="eyebrow">Course contents</div><h2>Twenty units · بیست درس</h2><p>Use the play buttons to hear available device speech. Read the English meaning and pronunciation beside each Dari word.</p>
 <div class="pron-control"><label><input id="showRoman" type="checkbox" checked> Show pronunciation in English letters</label><span class="small muted">Turn this off to hide Romanized pronunciation.</span></div><div id="unitUnlockList" class="unit-menu-grid"></div>
 </section>
@@ -553,6 +553,7 @@ const unitUnlockList=document.getElementById('unitUnlockList');
 const unitsSection=document.getElementById('units');
 function highestUnlockedUnit(){let n=0;for(let i=0;i<units.length-1;i++){if(stateFor(i).examPassed)n=i+1;else break;}return n;}
 function showUnitMenu(){document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);unitList.hidden=true;unitsSection.hidden=false;renderUnitMenu();unitsSection.scrollIntoView({behavior:'smooth',block:'start'});}
+function startUnits(){try{localStorage.setItem(guideKey,'yes')}catch(e){}document.getElementById('overview').hidden=true;document.getElementById('book-guide').hidden=true;document.getElementById('beginUnitsCard').hidden=true;unitsSection.hidden=false;unitList.hidden=true;renderUnitMenu();unitsSection.scrollIntoView({behavior:'smooth',block:'start'});}
 function openUnit(i){unitsSection.hidden=true;unitList.hidden=false;document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);let el=document.getElementById('unit-'+(i+1));if(!el){renderUnit(i);el=document.getElementById('unit-'+(i+1));}if(el){el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'});}}
 function renderUnitMenu(){
  const unlocked=highestUnlockedUnit();
@@ -563,7 +564,7 @@ units.forEach((u,i)=>{if(i===0||stateFor(i-1).examPassed){renderUnit(i);const el
 renderUnitMenu();
 if(units.every((_,i)=>stateFor(i).examPassed)){document.getElementById('exam').hidden=false;}
 const beginUnits=document.getElementById('beginUnits');
-beginUnits.addEventListener('click',()=>{try{localStorage.setItem(guideKey,'yes')}catch(e){}document.getElementById('overview').hidden=true;document.getElementById('book-guide').hidden=true;beginUnits.closest('.card').hidden=true;unitsSection.hidden=false;unitList.hidden=true;renderUnitMenu();unitsSection.scrollIntoView({behavior:'smooth',block:'start'});});
+// The button uses startUnits() directly so the transition remains available even if later lesson setup fails.
 try{if(localStorage.getItem(guideKey)==='yes'){document.getElementById('overview').hidden=true;document.getElementById('book-guide').hidden=true;beginUnits.closest('.card').hidden=true;unitsSection.hidden=false;unitList.hidden=true;}}catch(e){}
 
 function say(t){if(!('speechSynthesis'in window)){alert('Speech playback is not supported by this browser.');return}speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(t);s.lang='fa-AF';s.rate=.82;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase()==='fa-af')||voices.find(x=>x.lang.toLowerCase().startsWith('fa'));if(v)s.voice=v;speechSynthesis.speak(s)}
