@@ -1650,7 +1650,8 @@ function renderUnit(i){
   const stepPrev=s>0&&s!==1&&idx>0?'<button type="button" class="secondary item-prev">'+(s===2?'← Previous sentence':s===4?'← Previous word':'← Previous')+'</button>':'';
   const stepNext=s>0&&s!==1&&s!==2&&!(s===4&&idx===total-1)&&!(s===3&&idx===total-1&&st.done.includes(3))&&!(s===4&&st.done.includes(4))&&(s<8||(s===8&&!st.examPassed))?'<button type="button" class="item-next" '+((s===3&&st.readingPracticeAnswers[idx]!==true)||(s===4&&!(Array.isArray(st.writingChecked)&&st.writingChecked[idx]===true))||(s===5&&st.listeningAnswers[idx]!==true)||(s===7&&st.practiceAnswers[idx]!==true)?'disabled':'')+'>'+(s===3?(idx<total-1?'Next Exercise →':'Complete Reading Practice ✓'):s===4?'Next word →':s===8?(idx<total-1?'Next question →':'Submit exam →'):idx<total-1?'Next →':'Complete section & continue →')+'</button>':'';
   el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';el.querySelectorAll('.stage-tab').forEach((btn,j)=>{btn.classList.toggle('finished',st.done.includes(j));if(st.done.includes(j)&&!btn.querySelector('b'))btn.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');});
-  const writingAllChecked=s===4&&Array.from({length:8},(_,j)=>Array.isArray(st.writingChecked)&&st.writingChecked[j]===true).every(Boolean);\n  const sectionNext=(s===2||s===3&&st.done.includes(3)||s===4&&writingAllChecked)?'<button type="button" class="stage-next">'+(s===3?'Finish Section 4 / Continue to Writing →':s===4?'Finish Section 5 / Continue to Listening →':'Next section →')+'</button>':'';
+  const writingAllChecked=s===4&&Array.from({length:8},(_,j)=>Array.isArray(st.writingChecked)&&st.writingChecked[j]===true).every(Boolean);
+  const sectionNext=(s===2||s===3&&st.done.includes(3)||s===4&&writingAllChecked)?'<button type="button" class="stage-next">'+(s===3?'Finish Section 4 / Continue to Writing →':s===4?'Finish Section 5 / Continue to Listening →':'Next section →')+'</button>':'';
   panel.innerHTML=body+'<div class="stage-actions'+(s===3?' reading-practice-actions':'')+'">'+previous+stepPrev+stepNext+sectionNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';panel.dataset.stageIndex=String(s);if(s===2&&!panel.querySelector('.unified-reading-card')){panel.innerHTML='<article class="single-word-card unified-reading-card"><h3>خوانش متن · Reading Text</h3><p>The reading passage could not be displayed. Please reload this lesson.</p></article>';console.error('Reading Text stage rendered without its unified card.');}
   const writingFields=panel.querySelectorAll('.writing-field');
   if(writingFields.length&&s===4){
@@ -1664,9 +1665,8 @@ function renderUnit(i){
    panel.querySelector('.writing-check')?.addEventListener('click',()=>{
     saveField();const ok=normalizeDari(field.value)===normalizeDari(field.dataset.answer);
     field.classList.toggle('writing-correct',ok);field.classList.toggle('writing-incorrect',!ok);
-    if(ok){st.writingChecked[idx]=true;saveStages();if(feedback)feedback.textContent='✓ Correct! آفرین، پاسخ درست است. You can move to the next word.';}
+    if(ok){st.writingChecked[idx]=true;saveStages();if(feedback)feedback.textContent='✓ Correct! آفرین، پاسخ درست است. You can move to the next word.';drawStage();}
     else{st.writingChecked[idx]=false;saveStages();if(feedback)feedback.textContent='✕ Try again. Compare your spelling with the model above.';field.focus();}
-    drawStage();
    });
    const toggle=panel.querySelector('.writing-keyboard-toggle'),keyboard=panel.querySelector('.dari-onscreen-keyboard');
    toggle?.addEventListener('click',()=>{const opening=keyboard.hidden;keyboard.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));});
