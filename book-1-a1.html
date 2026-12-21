@@ -77,7 +77,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div class="pron-control"><label><input id="showRoman" type="checkbox" checked> Show pronunciation in English letters</label><span class="small muted">Turn this off to hide Romanized pronunciation.</span></div><div id="unitList"></div>
 </section>
 <section class="panel quiz" id="exam">
-<div class="eyebrow">Book 1 assessment</div><h2>Final review test</h2><p>Eighteen questions covering vocabulary, reading and grammar. Choose one answer for each question.</p>
+<div class="eyebrow">Book 1 assessment</div><h2>Final review test</h2><p>Twenty questions covering vocabulary, reading and grammar. Choose one answer for each question.</p>
 <div class="progress"><span id="examProgress"></span></div>
 <p id="examCount" class="small">Question 1 of 20</p><h3 id="examQuestion"></h3><div id="examOptions"></div><p class="answer" id="examFeedback" aria-live="polite"></p>
 <div class="toolbar"><button id="examNext">Next question</button><button class="secondary" id="examRestart">Restart test</button></div><p id="examScore"></p>
@@ -121,7 +121,7 @@ const imageFor={
 'کمک':'🆘','فهمیدن':'💡','نمی‌فهمم':'❔','آهسته':'🐢','صحبت کردن':'🗣️','دوباره':'🔁'
 };
 function saveStages(){try{localStorage.setItem(stageKey,JSON.stringify(stageData))}catch(e){}}
-function stateFor(i){if(!stageData[i])stageData[i]={current:0,done:[],examPassed:false,wordIndex:0};if(typeof stageData[i].wordIndex!=='number')stageData[i].wordIndex=0;return stageData[i]}
+function stateFor(i){if(!stageData[i])stageData[i]={current:0,done:[],examPassed:false,wordIndex:0,itemIndex:0};if(typeof stageData[i].wordIndex!=='number')stageData[i].wordIndex=0;if(typeof stageData[i].itemIndex!=='number')stageData[i].itemIndex=0;return stageData[i]}
 function sentenceFor(i,w){const ex=i===0?unitOneExamples[w[0]]:null;return ex?ex:{dari:exampleSentences[w[0]]||('این '+w[0]+' است.'),roman:'',en:''}}
 function readingParts(u){const words=u.read.split(/(?<=[.!؟])\s+/).filter(Boolean);return words.length>1?words:[u.read]}
 function renderUnit(i){
@@ -144,25 +144,62 @@ function renderUnit(i){
    const wi=Math.max(0,Math.min(st.wordIndex,u.v.length-1)),w=u.v[wi];
    body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>Learn each word before moving to the next one. You do not need to scroll through a long vocabulary list.</p></div><span class="pill">Word '+(wi+1)+' of '+u.v.length+'</span></div><div class="word-progress"><span style="width:'+((wi+1)/u.v.length*100)+'%"></span></div><article class="single-word-card"><div class="single-word-art">'+(imageFor[w[0]]||'📘')+'</div><div class="single-word-dari fa" lang="fa">'+w[0]+'</div><div class="single-word-roman roman">'+w[1]+'</div><div class="single-word-meaning">'+w[2]+'</div><button class="secondary word-audio" type="button" data-word="'+w[0]+'">🔊 Listen to word</button></article><div class="word-navigation">'+(wi>0?'<button type="button" class="secondary word-prev">← Previous word</button>':'<span></span>')+'<button type="button" class="word-next">'+(wi===u.v.length-1?'Finish Words & unlock next section':'Next word →')+'</button></div><p class="word-reminder">📌 <b>Remember:</b> Complete all '+u.v.length+' words in this section. Only then will “Words in Sentences” become available.</p>';
   }
-  if(s===1)body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>See how every new word works in a natural sentence. Read each Dari sentence and its meaning.</p><div class="example-grid">'+examples+'</div>';
-  if(s===2)body='<h3>Reading Text · متن خواندن</h3><p class="fa reading-text" lang="fa">'+(i===0?unitOneReading.dari:u.read)+'</p><p><b>English translation:</b> '+(i===0?unitOneReading.en:u.readEn)+'</p><button class="secondary" type="button" data-word="'+(i===0?unitOneReading.dari:u.read)+'">Listen to reading text</button>';
-  if(s===3)body='<h3>Reading Practice · تمرین خواندن</h3><p>Read the passage in small parts. Complete each part before moving on.</p>'+parts+'<div class="task"><b>Comprehension check</b><p>'+u.task+'</p>'+u.opts.map(o=>'<button class="secondary read-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer read-feedback"></p></div>';
-  if(s===4)body='<h3>Writing · نوشتن</h3><div class="task"><b>Writing assignment</b><p>'+u.write+'</p><textarea rows="6" placeholder="Write your answer in Dari here..."></textarea><p class="small muted">Your writing is not sent anywhere. You can copy it before leaving this page.</p></div>';
-  if(s===5)body='<h3>Listening · شنیدن</h3><p>Audio recordings will be added by the course author. The recording slots below are prepared for your own Afghan Dari voice recordings.</p><div class="audio-list">'+u.v.map((w,j)=>'<div class="audio-slot"><span class="audio-icon">🎧</span><div><b>'+w[0]+'</b><div class="small muted">Planned file: audio/book1/unit'+String(i+1).padStart(2,'0')+'/word-'+String(j+1).padStart(2,'0')+'.mp3</div></div><span class="pill">Recording pending</span></div>').join('')+'<div class="audio-slot"><span class="audio-icon">🎙️</span><div><b>Reading passage</b><div class="small muted">Planned file: audio/book1/unit'+String(i+1).padStart(2,'0')+'/reading.mp3</div></div><span class="pill">Recording pending</span></div></div><p class="small muted">No audio file is available yet. These are preparation slots, not working recordings.</p>';
-  if(s===6)body='<h3>Speaking · صحبت کردن</h3><p>Read the dialogue aloud. Practise both roles, then try it without looking.</p>'+dialogue+'<div class="task"><b>Speaking challenge</b><p>Use at least three words from this lesson to create a new spoken conversation.</p></div>';
-  if(s===7)body='<h3>Practice · تمرین</h3><div class="task"><b>Quick vocabulary check</b><p>What does <span class="fa" lang="fa">'+u.v[0][0]+'</span> mean?</p>'+[u.v[0][2],u.v[1][2],u.v[2][2]].map(o=>'<button class="secondary practice-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer practice-feedback"></p><hr><b>Make your own sentence</b><p>Write one sentence using a word from this lesson, then say it aloud.</p><textarea rows="3" placeholder="Write your Dari sentence..."></textarea></div>';
-  if(s===8)body='<h3>Lesson Exam · امتحان درس</h3><p>Five questions check your vocabulary from this lesson. You need at least 4 correct answers (80%) to pass and complete the lesson.</p><div class="lesson-exam" data-exam-unit="'+i+'">'+examItems.map((q,j)=>'<div class="exam-item" data-q="'+j+'"><b>'+(j+1)+'. '+q.q+'</b>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'q'+j+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'</div>').join('')+'<button type="button" class="submit-lesson-exam">Submit lesson exam</button><p class="answer lesson-exam-feedback" aria-live="polite"></p></div>';
+  let items=[],idx=Math.max(0,st.itemIndex||0),total=1;
+  if(s===1){
+   items=u.v.map(w=>sentenceFor(i,w));
+   total=items.length;idx=Math.min(idx,total-1);const x=items[idx],w=u.v[idx];
+   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>Study one example at a time. Notice how the new word is used in a natural sentence.</p><div class="single-word-card"><div class="single-word-art">'+(imageFor[w[0]]||'💬')+'</div><div class="single-word-meaning">'+w[2]+'</div><div class="single-word-dari fa" lang="fa">'+x.dari+'</div>'+(x.roman?'<div class="single-word-roman roman">'+x.roman+'</div>':'')+(x.en?'<p>'+x.en+'</p>':'<p class="small muted">Read the Dari sentence aloud and identify the highlighted lesson word.</p>')+'<button class="secondary" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button></div>';
+  }
+  if(s===2){
+   const full=i===0?unitOneReading.dari:u.read,fullEn=i===0?unitOneReading.en:u.readEn;
+   items=readingParts({read:full});const translations=readingParts({read:fullEn});total=items.length;idx=Math.min(idx,total-1);
+   body='<h3>Reading Text · متن خواندن</h3><p>Read the passage sentence by sentence. Focus on meaning before moving forward.</p><div class="single-word-card"><span class="pill">Sentence '+(idx+1)+' of '+total+'</span><p class="fa reading-text" lang="fa">'+items[idx]+'</p><p><b>English:</b> '+(translations[idx]||fullEn)+'</p><button class="secondary" type="button" data-word="'+items[idx]+'">🔊 Listen to sentence</button></div>';
+  }
+  if(s===3){
+   items=readingParts(u);total=items.length+1;idx=Math.min(idx,total-1);
+   if(idx<items.length)body='<h3>Reading Practice · تمرین خواندن</h3><p>Read this part aloud twice. Then continue to the next part.</p><div class="single-word-card"><span class="pill">Reading part '+(idx+1)+' of '+items.length+'</span><p class="fa reading-text" lang="fa">'+items[idx]+'</p><p>First read slowly. Then read again without looking at the Romanized pronunciation.</p><button class="secondary" type="button" data-word="'+items[idx]+'">🔊 Listen</button></div>';
+   else body='<h3>Reading Practice · درک مطلب</h3><div class="task"><b>Comprehension check</b><p>'+u.task+'</p>'+u.opts.map(o=>'<button class="secondary read-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer read-feedback"></p></div>';
+  }
+  if(s===4){
+   items=[{title:'Plan your writing',prompt:'Think of the key information you want to communicate. '+u.write},{title:'Write your answer',prompt:u.write},{title:'Review your writing',prompt:'Check your spelling, word order and punctuation. Read your answer aloud.'}];total=items.length;idx=Math.min(idx,total-1);
+   body='<h3>Writing · نوشتن</h3><p>Complete the writing process one step at a time.</p><div class="single-word-card"><span class="pill">Writing step '+(idx+1)+' of '+total+'</span><h3>'+items[idx].title+'</h3><p>'+items[idx].prompt+'</p><textarea rows="6" placeholder="Write your Dari answer here..."></textarea><p class="small muted">Your writing stays in this browser session; copy it before leaving if you want to keep it.</p></div>';
+  }
+  if(s===5){
+   items=u.v.map((w,j)=>({name:w[0],file:'audio/book1/unit'+String(i+1).padStart(2,'0')+'/word-'+String(j+1).padStart(2,'0')+'.mp3'}));
+   items.push({name:'Reading passage',file:'audio/book1/unit'+String(i+1).padStart(2,'0')+'/reading.mp3'});
+   total=items.length;idx=Math.min(idx,total-1);const a=items[idx];
+   body='<h3>Listening · شنیدن</h3><p>Listen to one recording slot at a time. These slots are ready for your own Afghan Dari recordings in the future.</p><div class="single-word-card"><div class="single-word-art">🎧</div><span class="pill">Recording '+(idx+1)+' of '+total+'</span><h3>'+a.name+'</h3><p class="small muted">Planned file: '+a.file+'</p><span class="pill">Recording pending</span><p class="small muted">No recording has been uploaded yet.</p></div>';
+  }
+  if(s===6){
+   items=u.speak;total=items.length;idx=Math.min(idx,total-1);const d=items[idx];
+   body='<h3>Speaking · صحبت کردن</h3><p>Practise one dialogue line at a time. Say it aloud, then move to the next speaker.</p><div class="single-word-card"><span class="pill">Dialogue line '+(idx+1)+' of '+total+'</span><h3>Speaker '+d[0]+'</h3><p class="fa reading-text" lang="fa">'+d[1]+'</p><p class="pron roman">'+d[2]+'</p><p>'+d[3]+'</p><button class="secondary" type="button" data-word="'+d[1]+'">🔊 Listen</button></div>';
+  }
+  if(s===7){
+   items=[{kind:'quiz'},{kind:'writing'}];total=items.length;idx=Math.min(idx,total-1);
+   if(idx===0)body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice 1 of 2</span><h3>Vocabulary check</h3><p>What does <span class="fa" lang="fa">'+u.v[0][0]+'</span> mean?</p>'+[u.v[0][2],u.v[1][2],u.v[2][2]].map(o=>'<button class="secondary practice-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer practice-feedback"></p></div>';
+   else body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice 2 of 2</span><h3>Make your own sentence</h3><p>Write one sentence using a word from this lesson, then say it aloud.</p><textarea rows="4" placeholder="Write your Dari sentence..."></textarea></div>';
+  }
+  if(s===8){
+   total=examItems.length;idx=Math.min(idx,total-1);const q=examItems[idx];
+   body='<h3>Lesson Exam · امتحان درس</h3><p>Answer each question individually. You need at least 4 out of 5 correct to pass.</p><div class="single-word-card"><span class="pill">Question '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'exam'+idx+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'<p class="answer lesson-exam-feedback" aria-live="polite"></p></div>';
+  }
   const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
-  const next=s>0&&s<8?'<button type="button" class="stage-next">Complete section & continue →</button>':'';
-  panel.innerHTML=body+'<div class="stage-actions">'+previous+next+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';
+  const stepPrev=s>0&&idx>0?'<button type="button" class="secondary item-prev">← Previous</button>':'';
+  const stepNext=s>0&&s<8?'<button type="button" class="item-next">'+(idx<total-1?'Next →':(s===8?'Submit answer':'Complete section & continue →'))+'</button>':'';
+  panel.innerHTML=body+'<div class="stage-actions">'+previous+stepPrev+stepNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';
   panel.querySelectorAll('[data-word]').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word)));
   panel.querySelector('.word-prev')?.addEventListener('click',()=>{st.wordIndex=Math.max(0,st.wordIndex-1);saveStages();drawStage()});
-  panel.querySelector('.word-next')?.addEventListener('click',()=>{if(st.wordIndex<u.v.length-1){st.wordIndex++;saveStages();drawStage()}else{if(!st.done.includes(0))st.done.push(0);st.current=1;st.wordIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}});
-  panel.querySelector('.stage-prev')?.addEventListener('click',()=>{st.current=Math.max(0,st.current-1);saveStages();drawStage()});
-  panel.querySelector('.stage-next')?.addEventListener('click',()=>{if(!st.done.includes(s))st.done.push(s);st.current=Math.min(8,s+1);saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})});
-  panel.querySelector('.read-choice')?.parentElement.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===u.correct?'Correct. You can continue.':'Try again after reviewing the lesson.'}));
+  panel.querySelector('.word-next')?.addEventListener('click',()=>{if(st.wordIndex<u.v.length-1){st.wordIndex++;saveStages();drawStage()}else{if(!st.done.includes(0))st.done.push(0);st.current=1;st.wordIndex=0;st.itemIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+  panel.querySelector('.stage-prev')?.addEventListener('click',()=>{st.current=Math.max(0,st.current-1);st.itemIndex=0;saveStages();drawStage()});
+  panel.querySelector('.item-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage()});
+  panel.querySelector('.item-next')?.addEventListener('click',()=>{
+   if(s===8){const picked=panel.querySelector('input[name="unit'+i+'exam'+idx+'"]:checked');const feedback=panel.querySelector('.lesson-exam-feedback');if(!picked){feedback.textContent='Choose an answer before continuing.';return}if(picked.value===examItems[idx].answer)st.examScore=(st.examScore||0)+1;
+    if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{const n=st.examScore||0;if(n>=4){st.examPassed=true;if(!st.done.includes(8))st.done.push(8);feedback.textContent='Passed! Your score: '+n+'/5. This lesson is complete.';saveStages();drawStage()}else{feedback.textContent='You scored '+n+'/5. You need 4/5. Restart the exam to try again.';st.examScore=0;st.itemIndex=0;saveStages();}}return;
+   }
+   if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{if(!st.done.includes(s))st.done.push(s);st.current=Math.min(8,s+1);st.itemIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  });
+  panel.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===u.correct?'Correct.':'Try again after reviewing the lesson.'}));
   panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.practice-feedback').textContent=btn.dataset.choice===u.v[0][2]?'Correct!':'Not quite. Review the Words section and try again.'}));
-  panel.querySelector('.submit-lesson-exam')?.addEventListener('click',()=>{let n=0;examItems.forEach((q,j)=>{const picked=panel.querySelector('input[name="unit'+i+'q'+j+'"]:checked');if(picked&&picked.value===q.answer)n++});const f=panel.querySelector('.lesson-exam-feedback');if(n>=4){st.examPassed=true;if(!st.done.includes(8))st.done.push(8);saveStages();f.textContent='Passed! Your score: '+n+'/5. This lesson is complete.';el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';el.querySelectorAll('.stage-tab')[8].classList.add('finished')}else{f.textContent='You scored '+n+'/5. You need 4/5 to pass. Review the lesson and try again.'}});
  }
  el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{const j=Number(btn.dataset.stage);if(j<=st.current||st.done.includes(j)){st.current=j;saveStages();drawStage()}}));
  drawStage();
