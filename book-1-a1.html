@@ -659,7 +659,7 @@ function renderUnit(i){
   panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.practice-feedback').textContent=btn.dataset.choice===u.v[0][2]?'Correct!':'Not quite. Review the Words section and try again.'}));
  }
  el.querySelector('.back-unit-menu')?.addEventListener('click',showUnitMenu);
-el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{if(Number(btn.dataset.stage)===st.current)drawStage()}));
+el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{const target=Number(btn.dataset.stage);if(target===st.current||st.done.includes(target)){st.current=target;st.itemIndex=0;saveStages();drawStage();}}));
  el._drawStage=drawStage;
  drawStage();
 }
