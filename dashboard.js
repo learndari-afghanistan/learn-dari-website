@@ -65,13 +65,11 @@ function taskSetup(){
 }
 function taskCount(){const boxes=[...document.querySelectorAll("[data-task]")];setText("#taskCount",boxes.filter(x=>x.checked).length+"/"+boxes.length)}
 function courses(){
- const totalBook0=58;
- const keys=Object.keys(localStorage).filter(k=>k.startsWith("learndari-progress-"));
- let book0Done=0;
- keys.forEach(k=>{const val=safeRead(k,[]);if(Array.isArray(val))book0Done+=val.length});
- const pct=Math.min(100,Math.round(book0Done/totalBook0*100));
- $("#book0Bar").style.width=pct+"%";setText("#book0Progress",book0Done+" / "+totalBook0+" lessons");
- setText("#book0Status",book0Done?"In progress":"Start learning");
+ const sampleIds=["prep-1","alpha-1","letter-1"];
+ const book0Done=sampleIds.filter(id=>{const val=safeRead("learndari-progress-"+id,[]);return Array.isArray(val)&&val.includes(8)}).length;
+ const pct=Math.round(book0Done/sampleIds.length*100);
+ $("#book0Bar").style.width=pct+"%";setText("#book0Progress",book0Done+" / "+sampleIds.length+" sample lessons");
+ setText("#book0Status",book0Done===sampleIds.length?"Completed":book0Done?"In progress":"Start learning");
 }
 function filters(){
  const tabs=[...document.querySelectorAll(".filter-tab")],rows=[...document.querySelectorAll("[data-course]")];
