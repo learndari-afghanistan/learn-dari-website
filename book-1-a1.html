@@ -454,6 +454,11 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 #unitList .guided-unit .word-navigation .word-next:disabled{opacity:1!important;filter:none!important}
 #unitList .guided-unit .word-learning-card .word-audio{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;cursor:pointer;touch-action:manipulation;pointer-events:auto}
 
+
+/* Clear Next control for the Words in Sentences sequence */
+#unitList .guided-unit .sentence-next{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;margin:12px auto 0;background:#d94691;color:#fff;border:0;border-radius:10px;font-weight:800;cursor:pointer;touch-action:manipulation;position:relative;z-index:5}
+#unitList .guided-unit .sentence-learning-card{display:flex;flex-direction:column;align-items:center;gap:8px}
+#unitList .guided-unit .sentence-next:focus-visible{outline:3px solid #f3a6cd;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -595,7 +600,7 @@ function renderUnit(i){
   if(s===1){
    items=u.v.map(w=>sentenceFor(i,w));
    total=items.length;idx=Math.min(idx,total-1);const x=items[idx],w=u.v[idx];
-   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>Learn how to use each word naturally. Read, listen, understand, then make your own sentence.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="sentence-learning-card"><div class="sentence-count">SENTENCE '+(idx+1)+' OF '+total+'</div><div class="sentence-target"><span class="sentence-target-label">TARGET WORD</span><strong>'+(imageFor[w[0]]||'💬')+' '+w[0]+'</strong><span>'+w[2]+'</span></div><div class="sentence-field"><span class="word-field-label">DARI SENTENCE · جمله دری</span><div class="sentence-dari fa" lang="fa">'+x.dari+'</div></div><div class="sentence-detail-grid"><div class="sentence-detail"><span class="word-field-label">PRONUNCIATION · تلفظ</span>'+(x.roman?'<div class="sentence-roman roman">'+x.roman+'</div>':'<div class="sentence-missing">Pronunciation guide will be added.</div>')+'</div><div class="sentence-detail"><span class="word-field-label">ENGLISH TRANSLATION · ترجمه انگلیسی</span>'+(x.en?'<div class="sentence-english">'+x.en+'</div>':'<div class="sentence-missing">English translation will be added.</div>')+'</div></div><button class="secondary sentence-audio" type="button" data-word="'+x.dari+'">🔊 Listen to the full sentence</button></article><div class="sentence-task"><b>Try it yourself</b><p>Make a new Dari sentence using <strong>'+w[0]+'</strong> ('+w[2]+').</p></div>';
+   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>Learn how to use each word naturally. Read, listen, understand, then make your own sentence.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="sentence-learning-card"><div class="sentence-count">SENTENCE '+(idx+1)+' OF '+total+'</div><div class="sentence-target"><span class="sentence-target-label">TARGET WORD</span><strong>'+(imageFor[w[0]]||'💬')+' '+w[0]+'</strong><span>'+w[2]+'</span></div><div class="sentence-field"><span class="word-field-label">DARI SENTENCE · جمله دری</span><div class="sentence-dari fa" lang="fa">'+x.dari+'</div></div><div class="sentence-detail-grid"><div class="sentence-detail"><span class="word-field-label">PRONUNCIATION · تلفظ</span>'+(x.roman?'<div class="sentence-roman roman">'+x.roman+'</div>':'<div class="sentence-missing">Pronunciation guide will be added.</div>')+'</div><div class="sentence-detail"><span class="word-field-label">ENGLISH TRANSLATION · ترجمه انگلیسی</span>'+(x.en?'<div class="sentence-english">'+x.en+'</div>':'<div class="sentence-missing">English translation will be added.</div>')+'</div></div><button class="secondary sentence-audio" type="button" data-word="'+x.dari+'">🔊 Listen to the full sentence</button><button class="sentence-next" type="button">'+(idx<total-1?'Next sentence →':'Finish sentences & continue →')+'</button></article><div class="sentence-task"><b>Try it yourself</b><p>Make a new Dari sentence using <strong>'+w[0]+'</strong> ('+w[2]+').</p></div>';
   }
   if(s===2){
    const full=i===0?unitOneReading.dari:u.read,fullEn=i===0?unitOneReading.en:u.readEn;
@@ -633,11 +638,12 @@ function renderUnit(i){
   }
   const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
   const stepPrev=s>0&&idx>0?'<button type="button" class="secondary item-prev">← Previous</button>':'';
-  const stepNext=s>0&&s<8?'<button type="button" class="item-next">'+(idx<total-1?'Next →':(s===8?'Submit answer':'Complete section & continue →'))+'</button>':'';
+  const stepNext=s>0&&s<8&&s!==1?'<button type="button" class="item-next">'+(idx<total-1?'Next →':(s===8?'Submit answer':'Complete section & continue →'))+'</button>':'';
   panel.innerHTML=body+'<div class="stage-actions">'+previous+stepPrev+stepNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';
   const romanToggle=panel.querySelector('.stage-roman-toggle');
   if(romanToggle){romanToggle.checked=showRoman.checked;panel.querySelectorAll('.roman').forEach(x=>x.classList.toggle('hidden',!romanToggle.checked));romanToggle.addEventListener('change',()=>{showRoman.checked=romanToggle.checked;document.querySelectorAll('.roman').forEach(x=>x.classList.toggle('hidden',!romanToggle.checked));});}
 
+  panel.querySelector('.sentence-next')?.addEventListener('click',()=>{if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{if(!st.done.includes(1))st.done.push(1);st.current=2;st.itemIndex=0;saveStages();drawStage()}});
   panel.querySelector('.word-prev')?.addEventListener('click',()=>{st.wordIndex=Math.max(0,st.wordIndex-1);saveStages();drawStage()});
 
   panel.querySelector('.next-unit-unlock')?.addEventListener('click',()=>{renderUnitMenu();if(i<units.length-1){el.hidden=true;const nextIndex=i+1;let next=document.getElementById('unit-'+(nextIndex+1));if(!next){renderUnit(nextIndex);next=document.getElementById('unit-'+(nextIndex+1));}if(next){unitList.hidden=false;next.hidden=false;next.scrollIntoView({behavior:'smooth',block:'start'});}}else{document.getElementById('exam').hidden=false;document.getElementById('exam').scrollIntoView({behavior:'smooth',block:'start'});}});
