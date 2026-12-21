@@ -9,17 +9,42 @@
 <meta name="copyright" content="© 2026 Mustafa Mehri">
 <title>Learn Dari — by Mustafa Mehri</title>
 <link rel="stylesheet" href="styles.css?v=3">
-<script src="data.js?v=3" defer></script><script src="app.js?v=3" defer></script>
+<style>
+.entry-main{min-height:calc(100vh - 190px);display:grid;place-items:center;padding-top:34px;padding-bottom:34px}
+.entry-card{width:min(100%,760px);padding:clamp(28px,5vw,52px);text-align:center;background:linear-gradient(135deg,#fff0f6,#fff 68%,#fdf1f6);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.entry-card h1{margin:0 0 10px;color:var(--pink-dark);font-size:clamp(25px,4vw,36px);letter-spacing:-.8px}
+.entry-card p{max-width:530px;margin:0 auto 23px;color:var(--muted)}
+.entry-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.entry-secondary{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--pink-dark);font-weight:750}
+@media(max-width:650px){.entry-main{min-height:calc(100vh - 220px)}.header-inner{justify-content:center}.main-nav{justify-content:center}.entry-actions>*{width:100%}}
+</style>
 </head>
 <body>
-<header class="site-header"><div class="header-inner"><a class="brand" href="./"><span class="brand-mark">د</span><span>Learn Dari<div class="creator-mini">Created by Mustafa Mehri · ساخته و طراحی: مصطفی مهری</div></span></a><nav class="main-nav" aria-label="Main navigation"><a href="dashboard.html">Dashboard</a><a href="#overview" id="nav-overview">Book overview</a><button id="nav-units">Units</button><a id="nav-test" href="book-1-a1.html#exam">Book test</a><a id="nav-main" href="./">Main website</a></nav></div></header>
-<main>
-<section id="home-view" class="view">
-<div class="hero"><div class="eyebrow">AFGHAN DARI · LANGUAGE & LITERACY</div><h1>Learn Dari.<br>Connect with Afghanistan.</h1><p>A structured learning space for English-speaking beginners, Afghan learners and the diaspora. Study Dari script, pronunciation, vocabulary, reading, writing and culture step by step.</p><div class="hero-actions"><a class="btn" href="dashboard.html">Open Learning Dashboard →</a><a class="btn secondary" href="#books">Explore the books ↓</a><a class="btn secondary" href="book-1-a1.html">Open classic Book 1 page</a></div></div>
-<div class="section-heading" id="books"><div><div class="eyebrow">YOUR LEARNING PATH</div><h2>Choose your book</h2></div></div><div class="book-grid" id="book-cards"></div>
-<section class="about-credits"><h3>About & Credits · درباره و اعتبار</h3><p>The curriculum alignment, website design, development and completion of Learn Dari are by <strong>Mustafa Mehri (مصطفی مهری)</strong>.</p><p class="owner-line">Owner · Creator · Designer · Developer · Curriculum Compiler</p></section>
-</section>
-<section id="course-view" class="view" hidden><div id="course-heading" class="course-title"></div><div id="unit-content"></div></section>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">د</span><span>Learn Dari<div class="creator-mini">Created by Mustafa Mehri · ساخته و طراحی: مصطفی مهری</div></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="dashboard.html#courses">Book overview</a>
+      <a href="book-1-a1.html?unit=1&stage=0">Units</a>
+      <a href="book-1-a1.html#exam">Book test</a>
+      <a href="index.html" aria-current="page">Main website</a>
+    </nav>
+  </div>
+</header>
+<main class="entry-main">
+  <section class="entry-card" aria-labelledby="entry-title">
+    <div class="eyebrow">YOUR LEARNING SPACE</div>
+    <h1 id="entry-title">Welcome to Learn Dari</h1>
+    <p>Continue your Afghan Dari learning journey from the dashboard, where your books, lessons and progress are brought together.</p>
+    <div class="entry-actions">
+      <a class="btn" href="dashboard.html">Enter Learning Dashboard →</a>
+      <a class="entry-secondary" href="book-1-a1.html">Open classic Book 1 page</a>
+    </div>
+  </section>
 </main>
-<footer class="site-footer"><p><strong>Learn Dari · Dari Book 1 (A1) & Book 0 (Pre-A1)</strong> — Created, designed, developed, and completed by Mustafa Mehri (مصطفی مهری). © 2026 Mustafa Mehri.</p><p dir="rtl">این وب‌سایت توسط مصطفی مهری طراحی، ساخته و تکمیل شده است. © ۱۴۰۴ / ۲۰۲۶</p><p>Return to <a href="./"><strong>Learn Dari homepage</strong></a></p></footer>
-</body></html>
+<footer class="site-footer">
+  <p><strong>Learn Dari</strong> · Created, designed and developed by Mustafa Mehri (مصطفی مهری). © 2026 Mustafa Mehri.</p>
+</footer>
+</body>
+</html>
