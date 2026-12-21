@@ -446,6 +446,14 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
  #unitList .guided-unit .sentence-roman{font-size:11px}
 }
 
+
+/* Reliable, visible word navigation controls */
+#unitList .guided-unit .word-navigation{position:relative;z-index:20;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#unitList .guided-unit .word-navigation .word-next,
+#unitList .guided-unit .word-navigation .word-prev{display:inline-flex!important;align-items:center;justify-content:center;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative;z-index:21;min-height:42px!important;touch-action:manipulation;cursor:pointer!important}
+#unitList .guided-unit .word-navigation .word-next:disabled{opacity:1!important;filter:none!important}
+#unitList .guided-unit .word-learning-card .word-audio{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;cursor:pointer;touch-action:manipulation;pointer-events:auto}
+
 </style>
 </head>
 <body>
@@ -630,7 +638,7 @@ function renderUnit(i){
   if(romanToggle){romanToggle.checked=showRoman.checked;panel.querySelectorAll('.roman').forEach(x=>x.classList.toggle('hidden',!romanToggle.checked));romanToggle.addEventListener('change',()=>{showRoman.checked=romanToggle.checked;document.querySelectorAll('.roman').forEach(x=>x.classList.toggle('hidden',!romanToggle.checked));});}
   panel.querySelectorAll('[data-word]').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word)));
   panel.querySelector('.word-prev')?.addEventListener('click',()=>{st.wordIndex=Math.max(0,st.wordIndex-1);saveStages();drawStage()});
-  panel.onclick=(event)=>{const nextButton=event.target.closest('.word-next');if(!nextButton)return;event.preventDefault();if(st.wordIndex<u.v.length-1){st.wordIndex=Number(st.wordIndex||0)+1;saveStages();drawStage();}else{if(!st.done.includes(0))st.done.push(0);st.current=1;st.wordIndex=0;st.itemIndex=0;saveStages();drawStage();}};
+  const wordNextButton=panel.querySelector('.word-next');if(wordNextButton){wordNextButton.disabled=false;wordNextButton.removeAttribute('disabled');wordNextButton.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();const currentWordIndex=Number(st.wordIndex)||0;if(currentWordIndex<u.v.length-1){st.wordIndex=currentWordIndex+1;saveStages();drawStage();}else{if(!st.done.includes(0))st.done.push(0);st.current=1;st.wordIndex=0;st.itemIndex=0;saveStages();drawStage();}});}
   panel.querySelector('.next-unit-unlock')?.addEventListener('click',()=>{renderUnitMenu();if(i<units.length-1){el.hidden=true;const nextIndex=i+1;let next=document.getElementById('unit-'+(nextIndex+1));if(!next){renderUnit(nextIndex);next=document.getElementById('unit-'+(nextIndex+1));}if(next){unitList.hidden=false;next.hidden=false;next.scrollIntoView({behavior:'smooth',block:'start'});}}else{document.getElementById('exam').hidden=false;document.getElementById('exam').scrollIntoView({behavior:'smooth',block:'start'});}});
   panel.querySelector('.stage-prev')?.addEventListener('click',()=>{st.current=Math.max(0,st.current-1);st.itemIndex=0;saveStages();drawStage()});
   panel.querySelector('.item-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage()});
@@ -666,7 +674,7 @@ const beginUnits=document.getElementById('beginUnits');
 // The button uses startUnits() directly so the transition remains available even if later lesson setup fails.
 try{if(localStorage.getItem(guideKey)==='yes'){document.getElementById('overview').hidden=true;document.getElementById('book-guide').hidden=true;beginUnits.closest('.card').hidden=true;unitsSection.hidden=false;unitList.hidden=true;}}catch(e){}
 
-function say(t){if(!('speechSynthesis'in window)){alert('Speech playback is not supported by this browser.');return}speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(t);s.lang='fa-AF';s.rate=.82;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase()==='fa-af')||voices.find(x=>x.lang.toLowerCase().startsWith('fa'));if(v)s.voice=v;speechSynthesis.speak(s)}
+function say(t){if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){alert('Audio playback is not supported in this browser. Try opening the lesson in Chrome or Safari.');return}const synth=window.speechSynthesis;synth.cancel();const utterance=new SpeechSynthesisUtterance(String(t||''));utterance.lang='fa-IR';utterance.rate=.78;utterance.pitch=1;const voices=synth.getVoices();const voice=voices.find(v=>/^fa(-|$)/i.test(v.lang))||voices.find(v=>/^prs(-|$)/i.test(v.lang))||voices.find(v=>/^ps(-|$)/i.test(v.lang))||voices.find(v=>/^ar(-|$)/i.test(v.lang));if(voice)utterance.voice=voice;utterance.onerror=function(){alert('This device could not play the Dari/Persian voice. The browser may not have a compatible voice installed.');};synth.speak(utterance);}
 document.querySelectorAll('[data-word]').forEach(b=>b.addEventListener('click',()=>say(b.dataset.word)));
 const showRoman=document.getElementById('showRoman');
 function setRomanVisibility(){document.querySelectorAll('.roman').forEach(el=>el.classList.toggle('hidden',!showRoman.checked));}
