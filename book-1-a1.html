@@ -104,6 +104,85 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .guided-unit .stage-panel .word-progress{max-width:680px;margin:15px auto 20px}
 @media(max-width:850px){.guided-unit .stage-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:520px){.guided-unit .stage-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.guided-unit .stage-tab{min-height:58px;font-size:10px;padding:7px 4px}.guided-unit .stage-actions{display:grid;grid-template-columns:1fr 1fr}.guided-unit .stage-actions button{width:100%;min-width:0}.guided-unit .stage-actions .stage-prev{grid-column:1/-1;margin:0}.guided-unit .stage-panel{min-height:350px;padding:15px}.guided-unit .stage-panel .single-word-card{min-height:285px;padding:18px}}
+
+/* Keep the selected unit stage and its navigation together in one viewport */
+#unitList:not([hidden]){width:100%}
+#unitList .guided-unit:not([hidden]){
+ height:calc(100svh - 112px);
+ min-height:0;
+ box-sizing:border-box;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ padding:clamp(8px,1.3vw,16px);
+}
+#unitList .guided-unit .unit-head{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding-bottom:7px}
+#unitList .guided-unit .unit-head h2{font-size:clamp(17px,2vw,23px);margin:2px 0}
+#unitList .guided-unit .unit-head p{font-size:11px;margin:2px 0}
+#unitList .guided-unit .unit-progress{flex:0 0 auto;margin:6px 0}
+#unitList .guided-unit .stage-tabs{flex:0 0 auto;padding:6px 0;gap:5px}
+#unitList .guided-unit .stage-tab{min-height:48px;padding:5px 3px;font-size:11px;gap:2px}
+#unitList .guided-unit .stage-tab span:first-child{font-size:15px}
+#unitList .guided-unit .stage-tab b{font-size:9px}
+#unitList .guided-unit .stage-panel{
+ flex:1 1 auto;
+ min-height:0;
+ height:auto;
+ overflow:hidden;
+ padding:clamp(9px,1.5vw,17px);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+#unitList .guided-unit .stage-panel>h3{font-size:clamp(17px,2vw,22px);margin:0 0 3px}
+#unitList .guided-unit .stage-panel>p{font-size:12px;line-height:1.3;margin:0 auto 6px}
+#unitList .guided-unit .stage-panel .single-word-card{
+ min-height:0;
+ max-height:calc(100% - 55px);
+ overflow:hidden;
+ margin:7px auto;
+ padding:clamp(9px,1.3vw,16px);
+ gap:4px;
+}
+#unitList .guided-unit .single-word-art{width:48px;height:48px;font-size:28px;margin:0 0 4px}
+#unitList .guided-unit .single-word-dari{font-size:clamp(27px,4vw,40px)}
+#unitList .guided-unit .sentence-dari{font-size:clamp(21px,3vw,30px);margin:4px 0}
+#unitList .guided-unit .stage-actions{flex:0 0 auto;margin:5px auto 0;padding-top:5px;gap:7px}
+#unitList .guided-unit .stage-actions button{min-width:120px;min-height:36px;padding:7px 10px}
+#unitList .guided-unit .word-progress{margin:5px auto 7px}
+#unitList .guided-unit .word-navigation{margin:5px auto 0}
+#unitList .guided-unit .word-reminder{margin:5px auto 0;padding:6px 9px}
+@media(max-width:850px){
+ #unitList .guided-unit:not([hidden]){height:calc(100svh - 100px);padding:8px}
+ #unitList .guided-unit .stage-tabs{grid-template-columns:repeat(9,minmax(0,1fr))}
+ #unitList .guided-unit .stage-tab{min-height:42px;font-size:9px}
+ #unitList .guided-unit .stage-tab span:first-child{font-size:13px}
+}
+@media(max-width:600px){
+ #unitList .guided-unit:not([hidden]){height:calc(100svh - 105px);padding:7px}
+ #unitList .guided-unit .unit-head{gap:7px;flex-wrap:wrap}
+ #unitList .guided-unit .unit-head h2{font-size:16px}
+ #unitList .guided-unit .unit-head .stage-status{font-size:10px}
+ #unitList .guided-unit .stage-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px 0}
+ #unitList .guided-unit .stage-tab{min-height:37px;font-size:9px;flex-direction:row;gap:3px;padding:3px 2px}
+ #unitList .guided-unit .stage-tab span:first-child{font-size:12px}
+ #unitList .guided-unit .stage-tab b{display:none}
+ #unitList .guided-unit .stage-panel{padding:8px}
+ #unitList .guided-unit .stage-panel .single-word-card{padding:8px;margin:5px auto}
+ #unitList .guided-unit .single-word-art{width:38px;height:38px;font-size:23px}
+ #unitList .guided-unit .stage-actions{display:flex;flex-wrap:wrap}
+ #unitList .guided-unit .stage-actions button{width:auto;min-width:0;flex:1}
+ #unitList .guided-unit .stage-actions .stage-prev{margin:0}
+ #unitList .guided-unit .word-navigation button{min-width:0}
+}
+@media(max-height:650px){
+ #unitList .guided-unit:not([hidden]){height:calc(100svh - 90px)}
+ #unitList .guided-unit .stage-tab{min-height:34px}
+ #unitList .guided-unit .stage-panel{padding:6px}
+ #unitList .guided-unit .stage-panel .single-word-card{margin:3px auto;padding:6px}
+ #unitList .guided-unit .stage-actions{margin-top:3px}
+}
+
 </style>
 </head>
 <body>
