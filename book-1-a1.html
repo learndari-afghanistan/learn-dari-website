@@ -1486,6 +1486,49 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
  #unitList .guided-unit .stage-actions{margin-top:4px!important}
 }
 
+
+/* Sections 7–9: compact, centered lesson cards with grouped interactive controls. */
+#unitList .guided-unit .stage-panel:has(.compact-lesson-stage){box-sizing:border-box!important;min-height:0!important;height:auto!important;padding:8px 12px 10px!important;overflow:visible!important}
+#unitList .guided-unit .compact-lesson-stage{width:100%!important;max-width:760px!important;margin:0 auto!important}
+#unitList .guided-unit .compact-lesson-stage>h3{margin:0 0 5px!important;font-size:1.12rem!important;line-height:1.2!important}
+#unitList .guided-unit .compact-stage-card{box-sizing:border-box!important;width:100%!important;max-width:720px!important;margin:0 auto!important;padding:14px 16px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;min-height:0!important;height:auto!important}
+#unitList .guided-unit .compact-counter{align-self:center!important;font-size:.82rem!important;font-weight:700!important;color:#a33d73!important;background:#fbeaf2!important;border-radius:20px!important;padding:5px 11px!important;text-align:center!important}
+#unitList .guided-unit .compact-stage-card h4{margin:1px 0!important;font-size:1.05rem!important;line-height:1.3!important;text-align:center!important}
+#unitList .guided-unit .compact-label{font-size:.82rem!important;color:#a33d73!important;font-weight:700!important;text-align:center!important}
+#unitList .guided-unit .compact-language-block,#unitList .guided-unit .compact-sample{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;margin:0!important;padding:5px 8px!important;border-radius:12px!important;background:rgba(251,234,242,.48)!important}
+#unitList .guided-unit .compact-language-block p,#unitList .guided-unit .compact-sample p{margin:0!important;line-height:1.35!important}
+#unitList .guided-unit .compact-language-block .fa,#unitList .guided-unit .compact-sample .fa{font-size:1.25rem!important}
+#unitList .guided-unit .compact-english{font-size:.88rem!important}
+#unitList .guided-unit .compact-note{font-size:.8rem!important;text-align:center!important;margin:0!important}
+#unitList .guided-unit .compact-btn{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;height:auto!important;min-width:120px!important;width:auto!important;max-width:100%!important;padding:7px 12px!important;margin:0!important;border-radius:9px!important;font-size:.83rem!important;line-height:1.15!important;white-space:normal!important;flex:0 1 auto!important}
+#unitList .guided-unit .compact-primary{background:#b84d83!important;color:#fff!important;border:1px solid #b84d83!important}
+#unitList .guided-unit .compact-btn:disabled{opacity:.45!important;cursor:not-allowed!important}
+#unitList .guided-unit .compact-controls{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important;width:100%!important;margin:3px auto 0!important}
+#unitList .guided-unit .compact-feedback{display:block!important;min-height:16px!important;margin:0!important;padding:0!important;text-align:center!important;font-size:.84rem!important;line-height:1.25!important}
+#unitList .guided-unit .compact-feedback:empty{display:none!important}
+#unitList .guided-unit .speaking-listen,#unitList .guided-unit .speaking-practiced{align-self:center!important}
+#unitList .guided-unit .compact-choice-list{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;width:100%!important;max-width:560px!important;margin:2px auto!important}
+#unitList .guided-unit .compact-choice{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:40px!important;height:auto!important;padding:8px 12px!important;margin:0!important;border-radius:10px!important;font-size:.92rem!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#unitList .guided-unit .compact-choice.is-correct{background:#e2f4ed!important;border:1px solid #77b99e!important;color:#176447!important}
+#unitList .guided-unit .compact-choice.is-wrong{background:#fde8ee!important;border:1px solid #e5a0b6!important;color:#a52e56!important}
+#unitList .guided-unit .exam-answer.is-selected{background:#fbeaf2!important;border:1px solid #c86a98!important;color:#87305e!important}
+#unitList .guided-unit .exam-result-score{font-size:2.5rem!important;font-weight:800!important;color:#b84d83!important;line-height:1.1!important;text-align:center!important;margin:4px 0!important}
+#unitList .guided-unit .exam-result-card p{text-align:center!important;margin:2px 0!important}
+#unitList .guided-unit .stage-panel:has(.compact-lesson-stage) .stage-actions{display:none!important}
+@media(max-width:700px){
+ #unitList .guided-unit .stage-panel:has(.compact-lesson-stage){padding:6px 8px 9px!important}
+ #unitList .guided-unit .compact-stage-card{padding:11px 10px!important;gap:6px!important}
+ #unitList .guided-unit .compact-controls{gap:6px!important}
+ #unitList .guided-unit .compact-controls .compact-btn{flex:1 1 125px!important;min-width:0!important}
+ #unitList .guided-unit .compact-choice{min-height:42px!important}
+}
+@media(min-width:701px) and (max-height:850px){
+ #unitList .guided-unit .stage-panel:has(.compact-lesson-stage){padding-top:4px!important;padding-bottom:5px!important}
+ #unitList .guided-unit .compact-stage-card{padding:10px 14px!important;gap:5px!important}
+ #unitList .guided-unit .compact-language-block,#unitList .guided-unit .compact-sample{padding:4px 7px!important}
+ #unitList .guided-unit .compact-language-block .fa,#unitList .guided-unit .compact-sample .fa{font-size:1.15rem!important}
+}
+
 </style>
 </head>
 <body>
@@ -1629,7 +1672,7 @@ const imageFor={
 'کمک':'🆘','فهمیدن':'💡','نمی‌فهمم':'❔','آهسته':'🐢','صحبت کردن':'🗣️','دوباره':'🔁'
 };
 function saveStages(){try{localStorage.setItem(stageKey,JSON.stringify(stageData))}catch(e){}}
-function stateFor(i){if(!stageData[i]||typeof stageData[i]!=='object')stageData[i]={current:0,done:[],examPassed:false,wordIndex:0,itemIndex:0};const st=stageData[i];if(!Number.isInteger(st.current)||st.current<0||st.current>8)st.current=0;if(!Array.isArray(st.done))st.done=[];st.done=st.done.filter(n=>Number.isInteger(n)&&n>=0&&n<=8);if(typeof st.examPassed!=='boolean')st.examPassed=false;if(!Array.isArray(st.readingPracticeAnswers))st.readingPracticeAnswers=[];if(!Array.isArray(st.practiceAnswers))st.practiceAnswers=[];if(!Array.isArray(st.listeningAnswers))st.listeningAnswers=[];if(!st.writingAnswers||typeof st.writingAnswers!=='object')st.writingAnswers={};if(!Number.isInteger(st.wordIndex)||st.wordIndex<0)st.wordIndex=0;if(!Number.isInteger(st.itemIndex)||st.itemIndex<0)st.itemIndex=0;return st}
+function stateFor(i){if(!stageData[i]||typeof stageData[i]!=='object')stageData[i]={current:0,done:[],examPassed:false,wordIndex:0,itemIndex:0};const st=stageData[i];if(!Number.isInteger(st.current)||st.current<0||st.current>8)st.current=0;if(!Array.isArray(st.done))st.done=[];st.done=st.done.filter(n=>Number.isInteger(n)&&n>=0&&n<=8);if(typeof st.examPassed!=='boolean')st.examPassed=false;if(!Array.isArray(st.readingPracticeAnswers))st.readingPracticeAnswers=[];if(!Array.isArray(st.practiceAnswers))st.practiceAnswers=[];if(!Array.isArray(st.speakingPracticed))st.speakingPracticed=[];if(!Array.isArray(st.practiceSelections))st.practiceSelections=[];if(!Array.isArray(st.examAnswers))st.examAnswers=[];if(typeof st.examSubmitted!=='boolean')st.examSubmitted=false;if(!Array.isArray(st.listeningAnswers))st.listeningAnswers=[];if(!st.writingAnswers||typeof st.writingAnswers!=='object')st.writingAnswers={};if(!Number.isInteger(st.wordIndex)||st.wordIndex<0)st.wordIndex=0;if(!Number.isInteger(st.itemIndex)||st.itemIndex<0)st.itemIndex=0;return st}
 function sentenceFor(i,w){const ex=i===0?unitOneExamples[w[0]]:null;return ex?ex:{dari:exampleSentences[w[0]]||('من '+w[0]+' را یاد می‌گیرم.'),roman:'',en:''}}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function readingParts(u){const words=u.read.split(/(?<=[.!؟])\s+/).filter(Boolean);return words.length>1?words:[u.read]}
@@ -1714,33 +1757,54 @@ function renderUnit(i){
    body='<h3>Listening · شنیدن</h3><p>Listen first, then identify what you heard. Audio uses the existing MP3 recording when available and browser speech as a fallback.</p><div class="single-word-card"><div class="single-word-art">🎧</div><span class="pill">Listening item '+(idx+1)+' of '+total+'</span><h3>'+a.name+'</h3><p>'+a.meaning+'</p><button class="secondary listening-play" type="button" data-word="'+escapeHtml(a.text)+'" data-audio="'+a.file+'">🔊 Listen</button><div class="listening-answer-options">'+(i===0&&idx<u.v.length?Array.from(new Set([a.name,...u.v.filter(w=>w[0]!==a.name).slice(0,2).map(w=>w[0])])).map(o=>'<button class="secondary listening-choice" type="button" data-choice="'+escapeHtml(o)+'" data-correct="'+escapeHtml(a.name)+'">'+escapeHtml(o)+'</button>').join(''):'')+'</div><p class="answer listening-feedback" aria-live="polite"></p></div>';
   }  if(s===6){
    items=i===0?[
-    {prompt:'Describe your house.',dari:'خانهٔ من بزرگ است.',latin:'Khāna-ye man bozorg ast.',en:'My house is big.'},
-    {prompt:'Introduce a family member.',dari:'مادرِ من مهربان است.',latin:'Mādar-e man mehrabān ast.',en:'My mother is kind.'},
-    {prompt:'Talk about your school.',dari:'مکتبِ ما نزدیک است.',latin:'Maktab-e mā nazdik ast.',en:'Our school is near.'},
-    {prompt:'Say what you drink.',dari:'من آب و چای می‌نوشم.',latin:'Man āb wa chāy menūsham.',en:'I drink water and tea.'}
-   ]:u.speak.map(d=>({prompt:d[0],dari:d[1],latin:d[2],en:d[3]}));
+    {prompt:'Introduce your house · خانهٔ خود را معرفی کنید',dari:'خانهٔ من کلان است.',latin:'Khāna-ye man kalān ast.',en:'My house is big.',sample:'خانهٔ من کلان است. در خانه کتاب و قلم دارم.',sampleLatin:'Khāna-ye man kalān ast. Dar khāna ketāb wa qalam dāram.',sampleEn:'My house is big. I have a book and a pen at home.'},
+    {prompt:'Talk about your family · دربارهٔ خانواده صحبت کنید',dari:'مادر و پدر من خوب هستند.',latin:'Mādar wa pedar-e man khub hastand.',en:'My mother and father are well.',sample:'مادر من خوب است. پدر من هم خوب است.',sampleLatin:'Mādar-e man khub ast. Pedar-e man ham khub ast.',sampleEn:'My mother is well. My father is well too.'},
+    {prompt:'Describe your school · مکتب خود را توصیف کنید',dari:'مکتب من خوب است.',latin:'Maktab-e man khub ast.',en:'My school is good.',sample:'مکتب من خوب است. استاد و شاگرد در مکتب هستند.',sampleLatin:'Maktab-e man khub ast. Ostād wa shāgerd dar maktab hastand.',sampleEn:'My school is good. The teacher and student are at school.'},
+    {prompt:'What do you eat and drink? · چه می‌خورید و چه می‌نوشید؟',dari:'من نان و غذا می‌خورم.',latin:'Man nān wa ghazā mekhāram.',en:'I eat bread and food.',sample:'من نان و غذا می‌خورم. آب و چای می‌نوشم.',sampleLatin:'Man nān wa ghazā mekhāram. Āb wa chāy menūsham.',sampleEn:'I eat bread and food. I drink water and tea.'}
+   ]:u.speak.map(d=>({prompt:d[0],dari:d[1],latin:d[2],en:d[3],sample:d[1],sampleLatin:d[2],sampleEn:d[3]}));
    total=items.length;idx=Math.min(idx,total-1);const d=items[idx];
-   body='<h3>Speaking · گفتن</h3><p>Read the prompt, say your answer aloud, then listen to the model pronunciation.</p><div class="single-word-card"><span class="pill">Speaking prompt '+(idx+1)+' of '+total+'</span><h3>'+d.prompt+'</h3><p class="fa reading-text" lang="fa" dir="rtl">'+d.dari+'</p><p class="pron roman" lang="en" dir="ltr">'+d.latin+'</p><p lang="en" dir="ltr">'+d.en+'</p><button class="secondary" type="button" data-word="'+escapeHtml(d.dari)+'">🔊 Listen to model</button><p class="small muted">Now repeat the sentence without looking at the pronunciation.</p></div>';
+   if(!Array.isArray(st.speakingPracticed))st.speakingPracticed=[];
+   body='<section class="compact-lesson-stage speaking-stage"><h3>Speaking · گفتن</h3><div class="single-word-card compact-stage-card"><div class="compact-counter">Prompt '+(idx+1)+' of '+total+' · پرسش '+(idx+1)+' از '+total+'</div><h4 class="speaking-prompt">'+d.prompt+'</h4><div class="compact-language-block"><p class="fa reading-text" lang="fa" dir="rtl">'+d.dari+'</p><p class="pron roman" lang="en" dir="ltr">'+d.latin+'</p><p class="compact-english" lang="en" dir="ltr">'+d.en+'</p></div><div class="compact-sample"><span class="compact-label">Sample answer · پاسخ نمونه</span><p class="fa reading-text" lang="fa" dir="rtl">'+d.sample+'</p><p class="pron roman" lang="en" dir="ltr">'+d.sampleLatin+'</p><p class="compact-english" lang="en" dir="ltr">'+d.sampleEn+'</p><button class="secondary compact-btn speaking-listen" type="button" data-word="'+escapeHtml(d.sample)+'">🔊 Listen to sample answer</button></div><p class="compact-note">Say your own answer aloud, then mark it as practiced.</p><button type="button" class="secondary compact-btn speaking-practiced" '+(st.speakingPracticed[idx]?'disabled':'')+'>'+(st.speakingPracticed[idx]?'✓ I practiced this':'I practiced this · تمرین کردم')+'</button><div class="compact-feedback speaking-feedback" aria-live="polite">'+(st.speakingPracticed[idx]?'✓ Prompt completed.':'')+'</div><div class="compact-controls"><button type="button" class="secondary compact-btn speaking-prev" '+(idx===0?'disabled':'')+'>← Previous prompt</button><button type="button" class="secondary compact-btn speaking-next" '+(idx===total-1?'disabled':'')+'>Next prompt →</button></div><button type="button" class="compact-btn compact-primary speaking-finish" '+(st.speakingPracticed.length<total||items.some((x,j)=>!st.speakingPracticed[j])?'disabled':'')+'>Finish Speaking / Continue to Practice →</button></div></section>';
   }  if(s===7){
    items=i===0?[
-    {q:'Fill in the blank: من ___ می‌نوشم.',options:['آب','کتاب','مکتب'],answer:'آب'},
-    {q:'Choose the correct word order.',options:['من آب می‌نوشم.','آب من می‌نوشم.','می‌نوشم من آب.'],answer:'من آب می‌نوشم.'},
-    {q:'Match «نان» with its meaning.',options:['Bread','Tea','Pen'],answer:'Bread'},
-    {q:'Which word means “teacher”?',options:['استاد','شاگرد','دوست'],answer:'استاد'}
-   ]:[{q:'What does '+u.v[0][0]+' mean?',options:[u.v[0][2],u.v[1][2],u.v[2][2]],answer:u.v[0][2]}];
+    {kind:'Fill in the blank · جای خالی را پُر کنید',q:'من ___ می‌نوشم.',options:['آب','کتاب','مکتب'],answer:'آب',explain:'✓ درست است: من آب می‌نوشم.'},
+    {kind:'Word order · ترتیب واژه‌ها',q:'Choose the correct sentence order.',options:['من آب می‌نوشم.','آب من می‌نوشم.','می‌نوشم من آب.'],answer:'من آب می‌نوشم.',explain:'✓ درست است: من آب می‌نوشم.'},
+    {kind:'Matching · وصل کردن معنی',q:'What does «نان» mean?',options:['Bread','Tea','Pen'],answer:'Bread',explain:'نان means Bread · نان یعنی Bread.'},
+    {kind:'Multiple choice · چهارگزینه‌ای',q:'Which Dari word means “teacher”?',options:['استاد','شاگرد','دوست'],answer:'استاد',explain:'استاد means Teacher · استاد یعنی آموزگار.'},
+    {kind:'Choose the meaning · معنی درست را انتخاب کنید',q:'What does «خانه» mean?',options:['House','School','Book'],answer:'House',explain:'خانه means House · خانه یعنی منزل.'}
+   ]:[
+    {kind:'Vocabulary · واژگان',q:'What does «'+u.v[0][0]+'» mean?',options:[u.v[0][2],u.v[1][2],u.v[2][2]],answer:u.v[0][2],explain:'Correct meaning: '+u.v[0][2]+'.'}
+   ];
    total=items.length;idx=Math.min(idx,total-1);const q=items[idx];
-   body='<h3>Practice · تمرین</h3><p>Mixed review: complete the sentence, recognize word order and match Dari words to their meanings.</p><div class="single-word-card"><span class="pill">Practice '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<button class="secondary practice-choice" type="button" data-choice="'+escapeHtml(o)+'" data-correct="'+escapeHtml(q.answer)+'">'+escapeHtml(o)+'</button>').join('')+'<p class="answer practice-feedback" aria-live="polite"></p></div>';
+   if(!Array.isArray(st.practiceAnswers))st.practiceAnswers=[];
+   if(!Array.isArray(st.practiceSelections))st.practiceSelections=[];
+   body='<section class="compact-lesson-stage practice-stage"><h3>Practice · تمرین</h3><div class="single-word-card compact-stage-card"><div class="compact-counter">Exercise '+(idx+1)+' of '+total+' · تمرین '+(idx+1)+' از '+total+'</div><span class="compact-label">'+q.kind+'</span><h4 class="practice-question">'+q.q+'</h4><div class="compact-choice-list">'+q.options.map(o=>'<button type="button" class="secondary compact-choice practice-answer '+(st.practiceAnswers[idx]&&o===q.answer?'is-correct':'')+' '+(st.practiceSelections[idx]===o&&o!==q.answer?'is-wrong':'')+'" data-choice="'+escapeHtml(o)+'" data-correct="'+escapeHtml(q.answer)+'" '+(st.practiceAnswers[idx]?'disabled':'')+'>'+escapeHtml(o)+'</button>').join('')+'</div><p class="compact-feedback practice-feedback" aria-live="polite">'+(st.practiceAnswers[idx]?'✓ '+q.explain:st.practiceSelections[idx]?'✕ Not quite. Try another answer.':'Choose the correct answer.')+'</p><div class="compact-controls"><button type="button" class="secondary compact-btn practice-prev" '+(idx===0?'disabled':'')+'>← Previous Exercise</button>'+(idx<total-1?'<button type="button" class="secondary compact-btn practice-next" '+(!st.practiceAnswers[idx]?'disabled':'')+'>Next Exercise →</button>':'')+'</div><button type="button" class="compact-btn compact-primary practice-finish" '+(st.practiceAnswers.length<total||items.some((x,j)=>!st.practiceAnswers[j])?'disabled':'')+'>Finish Practice / Continue to Lesson Exam →</button></div></section>';
   }  if(s===8){
-   total=examItems.length;idx=Math.min(idx,total-1);
-   if(st.examPassed)body='<h3>Lesson Exam · امتحان درس</h3><div class="single-word-card"><div class="single-word-art">🏆</div><span class="pill">Lesson passed</span><h3>Well done!</h3><p>Your score: '+(st.examScore||0)+' / '+total+'</p><p>You have completed all nine stages of this lesson.</p><button type="button" class="next-unit-unlock">'+(i<units.length-1?'Unlock Unit '+(i+2)+' →':'Book 1 completed · Congratulations!')+'</button></div>';
-   else{const q=examItems[idx];body='<h3>Lesson Exam · امتحان درس</h3><p>Answer each question individually. Pass mark: 70%.</p><div class="single-word-card"><span class="pill">Question '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'exam'+idx+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'<p class="answer lesson-exam-feedback" aria-live="polite"></p></div>'}
+   const lessonExam=i===0?[
+    {q:'What does «خانه» mean?',options:['House','Book','School'],answer:'House'},
+    {q:'Complete the sentence: من ___ می‌نوشم.',options:['آب','قلم','مکتب'],answer:'آب'},
+    {q:'Which Dari word means “Mother”?',options:['پدر','مادر','استاد'],answer:'مادر'},
+    {q:'Choose the correct meaning of «مکتب».',options:['School','City','Night'],answer:'School'},
+    {q:'Which word means “Big”?',options:['خوب','شب','کلان'],answer:'کلان'},
+    {q:'Read «من آب می‌نوشم.» What does it mean?',options:['I drink water.','I eat bread.','I read a book.'],answer:'I drink water.'},
+    {q:'Listen to the word, then choose its meaning.',options:['Bread','Tea','Pen'],answer:'Bread',audioText:'نان'}
+   ]:examItems;
+   total=lessonExam.length;idx=Math.min(idx,total-1);
+   if(!Array.isArray(st.examAnswers))st.examAnswers=[];
+   if(st.examSubmitted){
+    const score=Number(st.examScore)||0;const percent=Math.round(score/total*100);const passed=percent>=70;
+    body='<section class="compact-lesson-stage exam-stage"><h3>Lesson Exam · امتحان درس</h3><div class="single-word-card compact-stage-card exam-result-card"><div class="compact-counter">Exam result · نتیجهٔ امتحان</div><div class="exam-result-score">'+percent+'%</div><h4>'+(passed?'✓ Passed · کامیاب شدید':'✕ Not passed · کامیاب نشدید')+'</h4><p>You answered '+score+' of '+total+' questions correctly.</p><p>'+(passed?'Excellent work! Section 9 is complete and the next unit is unlocked.':'You need at least 70% to pass. Review the lesson and try again.')+'</p><div class="compact-controls"><button type="button" class="secondary compact-btn exam-retake">Retake Exam</button>'+(passed&&i<units.length-1?'<button type="button" class="compact-btn compact-primary next-unit-unlock">Unlock Unit '+(i+2)+' →</button>':'')+'</div></div></section>';
+   }else{
+    const q=lessonExam[idx];const selected=st.examAnswers[idx]||'';
+    body='<section class="compact-lesson-stage exam-stage"><h3>Lesson Exam · امتحان درس</h3><div class="single-word-card compact-stage-card"><div class="compact-counter">Question '+(idx+1)+' of '+total+' · سؤال '+(idx+1)+' از '+total+'</div><h4 class="exam-question">'+q.q+'</h4>'+(q.audioText?'<button type="button" class="secondary compact-btn exam-listen" data-word="'+escapeHtml(q.audioText)+'">🔊 Listen to the word</button>':'')+'<div class="compact-choice-list exam-choice-list">'+q.options.map(o=>'<button type="button" class="secondary compact-choice exam-answer '+(selected===o?'is-selected':'')+'" data-choice="'+escapeHtml(o)+'">'+escapeHtml(o)+'</button>').join('')+'</div><p class="compact-feedback exam-feedback" aria-live="polite">'+(selected?'Answer selected.':'Select one answer.')+'</p><div class="compact-controls"><button type="button" class="secondary compact-btn exam-prev" '+(idx===0?'disabled':'')+'>← Previous question</button>'+(idx<total-1?'<button type="button" class="secondary compact-btn exam-next">Next question →</button>':'<button type="button" class="compact-btn compact-primary exam-submit">Submit Exam ✓</button>')+'</div></div></section>';
+   }
   }
-  const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
-  const stepPrev=s>0&&s!==1&&idx>0?'<button type="button" class="secondary item-prev">'+(s===2?'← Previous sentence':s===4?'← Previous word':'← Previous')+'</button>':'';
-  const stepNext=s>0&&s!==1&&s!==2&&!(s===4&&idx===total-1)&&!(s===3&&idx===total-1&&st.done.includes(3))&&!(s===4&&st.done.includes(4))&&(s<8||(s===8&&!st.examPassed))?'<button type="button" class="item-next" '+((s===3&&st.readingPracticeAnswers[idx]!==true)||(s===4&&!(Array.isArray(st.writingChecked)&&st.writingChecked[idx]===true))||(s===5&&st.listeningAnswers[idx]!==true)||(s===7&&st.practiceAnswers[idx]!==true)?'disabled':'')+'>'+(s===3?(idx<total-1?'Next Exercise →':'Complete Reading Practice ✓'):s===4?'Next word →':s===8?(idx<total-1?'Next question →':'Submit exam →'):idx<total-1?'Next →':'Complete section & continue →')+'</button>':'';
+  const previous=s>0&&s<6?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
+  const stepPrev=s>0&&s<6&&s!==1&&idx>0?'<button type="button" class="secondary item-prev">'+(s===2?'← Previous sentence':s===4?'← Previous word':'← Previous')+'</button>':'';
+  const stepNext=s>0&&s<6&&s!==1&&s!==2&&!(s===4&&idx===total-1)&&!(s===3&&idx===total-1&&st.done.includes(3))&&!(s===4&&st.done.includes(4))?'<button type="button" class="item-next" '+((s===3&&st.readingPracticeAnswers[idx]!==true)||(s===4&&!(Array.isArray(st.writingChecked)&&st.writingChecked[idx]===true))||(s===5&&st.listeningAnswers[idx]!==true)?'disabled':'')+'>'+(s===3?(idx<total-1?'Next Exercise →':'Complete Reading Practice ✓'):s===4?'Next word →':idx<total-1?'Next →':'Complete section & continue →')+'</button>':'';
   el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';el.querySelectorAll('.stage-tab').forEach((btn,j)=>{btn.classList.toggle('finished',st.done.includes(j));if(st.done.includes(j)&&!btn.querySelector('b'))btn.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');});
   const writingAllChecked=s===4&&Array.from({length:8},(_,j)=>Array.isArray(st.writingChecked)&&st.writingChecked[j]===true).every(Boolean);
-  const sectionNext=(s===2||s===3&&st.done.includes(3)||s===4&&writingAllChecked)?'<button type="button" class="stage-next">'+(s===3?'Finish Section 4 / Continue to Writing →':s===4?'Finish Section 5 / Continue to Listening →':'Next section →')+'</button>':'';
+  const sectionNext=s<6&&(s===2||s===3&&st.done.includes(3)||s===4&&writingAllChecked)?'<button type="button" class="stage-next">'+(s===3?'Finish Section 4 / Continue to Writing →':s===4?'Finish Section 5 / Continue to Listening →':'Next section →')+'</button>':'';
   panel.innerHTML=body+'<div class="stage-actions'+(s===3?' reading-practice-actions':'')+'">'+previous+stepPrev+stepNext+sectionNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';if(s===4){const answerActions=panel.querySelector('.writing-answer-actions');const sectionActions=panel.querySelector('.stage-actions');[sectionActions?.querySelector('.item-prev'),sectionActions?.querySelector('.item-next')].forEach(button=>{if(button&&answerActions)answerActions.appendChild(button);});}panel.dataset.stageIndex=String(s);if(s===2&&!panel.querySelector('.unified-reading-card')){panel.innerHTML='<article class="single-word-card unified-reading-card"><h3>خوانش متن · Reading Text</h3><p>The reading passage could not be displayed. Please reload this lesson.</p></article>';console.error('Reading Text stage rendered without its unified card.');}
   const writingFields=panel.querySelectorAll('.writing-field');
   if(writingFields.length&&s===4){
@@ -1831,10 +1895,11 @@ function renderUnit(i){
   panel.querySelector('.word-prev')?.addEventListener('click',()=>{st.wordIndex=Math.max(0,st.wordIndex-1);saveStages();drawStage()});
 
   panel.querySelector('.next-unit-unlock')?.addEventListener('click',()=>{renderUnitMenu();if(i<units.length-1){el.hidden=true;const nextIndex=i+1;let next=document.getElementById('unit-'+(nextIndex+1));if(!next){renderUnit(nextIndex);next=document.getElementById('unit-'+(nextIndex+1));}if(next){unitList.hidden=false;next.hidden=false;next.scrollIntoView({behavior:'smooth',block:'start'});}}else{document.getElementById('exam').hidden=false;document.getElementById('exam').scrollIntoView({behavior:'smooth',block:'start'});}});
-  panel.querySelector('.stage-prev')?.addEventListener('click',()=>{st.current=Math.max(0,st.current-1);st.itemIndex=0;saveStages();drawStage()});
-  panel.querySelector('.stage-next')?.addEventListener('click',()=>{if(s===4){const complete=Array.from({length:8},(_,j)=>Array.isArray(st.writingChecked)&&st.writingChecked[j]===true).every(Boolean);if(!complete)return;if(!st.done.includes(4))st.done.push(4);}if(!st.done.includes(s))return;st.current=Math.min(8,s+1);st.itemIndex=0;saveStages();drawStage()});
-  panel.querySelector('.item-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage()});
+  panel.querySelector('.stage-prev')?.addEventListener('click',()=>{if(s>=6)return;st.current=Math.max(0,st.current-1);st.itemIndex=0;saveStages();drawStage()});
+  panel.querySelector('.stage-next')?.addEventListener('click',()=>{if(s>=6)return;if(s===4){const complete=Array.from({length:8},(_,j)=>Array.isArray(st.writingChecked)&&st.writingChecked[j]===true).every(Boolean);if(!complete)return;if(!st.done.includes(4))st.done.push(4);}if(!st.done.includes(s))return;st.current=Math.min(8,s+1);st.itemIndex=0;saveStages();drawStage()});
+  panel.querySelector('.item-prev')?.addEventListener('click',()=>{if(s>=6)return;st.itemIndex=Math.max(0,idx-1);saveStages();drawStage()});
   panel.querySelector('.item-next')?.addEventListener('click',()=>{
+   if(s>=6)return;
    if(s===3&&st.readingPracticeAnswers[idx]!==true){const feedback=panel.querySelector('.unit1-reading-feedback');if(feedback)feedback.textContent='Choose the correct answer before continuing.';return;}
    if(s===4&&(!Array.isArray(st.writingChecked)||st.writingChecked[idx]!==true)){const feedback=panel.querySelector('.writing-feedback');if(feedback)feedback.textContent='Check your writing and correct every answer before continuing.';return;}
    if(s===5&&st.listeningAnswers[idx]!==true){const feedback=panel.querySelector('.listening-feedback');if(feedback)feedback.textContent='Listen and choose an answer before continuing.';return;}
@@ -1844,6 +1909,29 @@ function renderUnit(i){
    }
    if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{if(!st.done.includes(s))st.done.push(s);st.current=Math.min(8,s+1);st.itemIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}
   });
+
+  if(s===6){
+   panel.querySelector('.speaking-listen')?.addEventListener('click',event=>say(event.currentTarget.dataset.word,event.currentTarget));
+   panel.querySelector('.speaking-practiced')?.addEventListener('click',()=>{st.speakingPracticed[idx]=true;saveStages();drawStage();});
+   panel.querySelector('.speaking-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage();});
+   panel.querySelector('.speaking-next')?.addEventListener('click',()=>{if(!st.speakingPracticed[idx])return;st.itemIndex=Math.min(total-1,idx+1);saveStages();drawStage();});
+   panel.querySelector('.speaking-finish')?.addEventListener('click',()=>{if(items.some((x,j)=>!st.speakingPracticed[j]))return;if(!st.done.includes(6))st.done.push(6);st.current=7;st.itemIndex=0;saveStages();drawStage();});
+  }
+  if(s===7){
+   panel.querySelectorAll('.practice-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.practice-feedback'),buttons=[...panel.querySelectorAll('.practice-answer')],correct=btn.dataset.choice===btn.dataset.correct;st.practiceSelections[idx]=btn.dataset.choice;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.choice===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.practiceAnswers[idx]=true;buttons.forEach(option=>option.disabled=true);feedback.textContent='✓ Correct! '+items[idx].explain;}else{st.practiceAnswers[idx]=false;btn.classList.add('is-wrong');feedback.textContent='✕ Not quite. Try again.';}saveStages();}));
+   panel.querySelector('.practice-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage();});
+   panel.querySelector('.practice-next')?.addEventListener('click',()=>{if(!st.practiceAnswers[idx])return;st.itemIndex=Math.min(total-1,idx+1);saveStages();drawStage();});
+   panel.querySelector('.practice-finish')?.addEventListener('click',()=>{if(items.some((x,j)=>!st.practiceAnswers[j]))return;if(!st.done.includes(7))st.done.push(7);st.current=8;st.itemIndex=0;st.examAnswers=[];st.examSubmitted=false;st.examScore=0;saveStages();drawStage();});
+  }
+  if(s===8){
+   panel.querySelectorAll('.exam-answer').forEach(btn=>btn.addEventListener('click',()=>{st.examAnswers[idx]=btn.dataset.choice;saveStages();drawStage();}));
+   panel.querySelector('.exam-listen')?.addEventListener('click',event=>say(event.currentTarget.dataset.word,event.currentTarget));
+   panel.querySelector('.exam-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage();});
+   panel.querySelector('.exam-next')?.addEventListener('click',()=>{st.itemIndex=Math.min(total-1,idx+1);saveStages();drawStage();});
+   panel.querySelector('.exam-submit')?.addEventListener('click',()=>{if(lessonExam.some((q,j)=>!st.examAnswers[j])){const feedback=panel.querySelector('.exam-feedback');if(feedback)feedback.textContent='Please answer every question before submitting.';return;}const score=lessonExam.reduce((sum,q,j)=>sum+(st.examAnswers[j]===q.answer?1:0),0);const percent=Math.round(score/total*100);st.examScore=score;st.examSubmitted=true;if(percent>=70){st.examPassed=true;if(!st.done.includes(8))st.done.push(8);}else{st.examPassed=false;st.done=st.done.filter(n=>n!==8);}saveStages();drawStage();if(percent>=70)renderUnitMenu();});
+   panel.querySelector('.exam-retake')?.addEventListener('click',()=>{st.examAnswers=[];st.examScore=0;st.examSubmitted=false;st.examPassed=false;st.done=st.done.filter(n=>n!==8);st.itemIndex=0;saveStages();drawStage();});
+  }
+
   panel.querySelectorAll('.exam-listen').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word,btn)));
   panel.querySelectorAll('.exam-option input').forEach(input=>input.addEventListener('change',()=>{const feedback=panel.querySelector('.lesson-exam-feedback');if(feedback)feedback.textContent='Answer selected. Press '+(idx<total-1?'Next question':'Submit exam')+' to continue.';}));
   if(s===5){const listenButton=panel.querySelector('.listening-play');if(listenButton)listenButton.addEventListener('click',()=>{if(i!==0||idx>=u.v.length){st.listeningAnswers[idx]=true;saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;const feedback=panel.querySelector('.listening-feedback');if(feedback)feedback.textContent='✓ Listening completed.';}});}
