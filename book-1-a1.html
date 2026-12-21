@@ -622,7 +622,7 @@ function renderUnit(i){
    items.push({name:'Reading passage',file:'audio/book1/unit'+String(i+1).padStart(2,'0')+'/reading.mp3'});
    total=items.length;idx=Math.min(idx,total-1);const a=items[idx];
    const listeningText=idx===items.length-1?u.read:a.name;
-   body='<h3>Listening · شنیدن</h3><p>Listen to the Dari word or passage. Playback uses the voice available in your browser; a native Afghan Dari recording can be added later.</p><div class="single-word-card"><div class="single-word-art">🎧</div><span class="pill">Listening item '+(idx+1)+' of '+total+'</span><h3>'+a.name+'</h3><button class="secondary listening-play" type="button" data-word="'+listeningText+'">🔊 Play listening audio</button><p class="small muted">If no voice is available, check your device's speech and language settings.</p></div>';
+   body='<h3>Listening · شنیدن</h3><p>Listen to the Dari word or passage. Playback uses the voice available in your browser; a native Afghan Dari recording can be added later.</p><div class="single-word-card"><div class="single-word-art">🎧</div><span class="pill">Listening item '+(idx+1)+' of '+total+'</span><h3>'+a.name+'</h3><button class="secondary listening-play" type="button" data-word="'+listeningText+'">🔊 Play listening audio</button><p class="small muted">If no voice is available, check your device speech and language settings.</p></div>';
   }
   if(s===6){
    items=u.speak;total=items.length;idx=Math.min(idx,total-1);const d=items[idx];
