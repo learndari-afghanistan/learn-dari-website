@@ -978,6 +978,53 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
  background:transparent!important;border:0!important;padding:0!important;
 }
 
+
+/* Interactive exercise states for Sections 4–9; preserve the Learn Dari rose palette. */
+#unitList .guided-unit .reading-practice-instruction{
+ max-width:760px;width:100%;margin:8px auto 16px;padding:0 12px;
+ text-align:center;white-space:normal;overflow:visible;overflow-wrap:anywhere;
+}
+#unitList .guided-unit .reading-practice-card{
+ display:block!important;width:100%!important;max-width:780px!important;min-height:0!important;
+ height:auto!important;margin:0 auto!important;padding:clamp(16px,3vw,26px)!important;
+ text-align:center!important;overflow:visible!important;
+}
+#unitList .guided-unit .reading-practice-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;
+}
+#unitList .guided-unit .reading-practice-question{
+ max-width:100%;margin:10px auto 18px;line-height:1.55;overflow-wrap:anywhere;
+}
+#unitList .guided-unit .reading-practice-options{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin:12px auto;
+}
+#unitList .guided-unit .reading-practice-options button{
+ width:100%;min-width:0;min-height:48px;padding:10px 12px;white-space:normal;
+ overflow-wrap:anywhere;font-size:16px;
+}
+#unitList .guided-unit .unit1-reading-answer.is-correct,
+#unitList .guided-unit .practice-choice.is-correct,
+#unitList .guided-unit .listening-choice.is-correct{
+ background:#e5f5e9!important;color:#205d35!important;border:1px solid #8bc99a!important;
+}
+#unitList .guided-unit .unit1-reading-answer.is-wrong,
+#unitList .guided-unit .practice-choice.is-wrong,
+#unitList .guided-unit .listening-choice.is-wrong{
+ background:#fde8ee!important;color:#9e294d!important;border:1px solid #e8a0b5!important;
+}
+#unitList .guided-unit .unit1-reading-answer:disabled,
+#unitList .guided-unit .practice-choice:disabled,
+#unitList .guided-unit .listening-choice:disabled{opacity:1!important;cursor:default!important}
+#unitList .guided-unit .item-next:disabled{opacity:.42!important;cursor:not-allowed!important}
+#unitList .guided-unit .writing-feedback{min-height:22px}
+@media(max-width:700px){
+ #unitList .guided-unit .reading-practice-instruction{padding:0 4px;text-align:left}
+ #unitList .guided-unit .reading-practice-card{padding:14px!important}
+ #unitList .guided-unit .reading-practice-options{grid-template-columns:1fr;gap:8px}
+ #unitList .guided-unit .reading-practice-options button{min-height:46px}
+ #unitList .guided-unit .reading-practice-heading{align-items:flex-start}
+}
+
 </style>
 </head>
 <body>
@@ -1121,7 +1168,7 @@ const imageFor={
 'کمک':'🆘','فهمیدن':'💡','نمی‌فهمم':'❔','آهسته':'🐢','صحبت کردن':'🗣️','دوباره':'🔁'
 };
 function saveStages(){try{localStorage.setItem(stageKey,JSON.stringify(stageData))}catch(e){}}
-function stateFor(i){if(!stageData[i]||typeof stageData[i]!=='object')stageData[i]={current:0,done:[],examPassed:false,wordIndex:0,itemIndex:0};const st=stageData[i];if(!Number.isInteger(st.current)||st.current<0||st.current>8)st.current=0;if(!Array.isArray(st.done))st.done=[];st.done=st.done.filter(n=>Number.isInteger(n)&&n>=0&&n<=8);if(typeof st.examPassed!=='boolean')st.examPassed=false;if(!Number.isInteger(st.wordIndex)||st.wordIndex<0)st.wordIndex=0;if(!Number.isInteger(st.itemIndex)||st.itemIndex<0)st.itemIndex=0;return st}
+function stateFor(i){if(!stageData[i]||typeof stageData[i]!=='object')stageData[i]={current:0,done:[],examPassed:false,wordIndex:0,itemIndex:0};const st=stageData[i];if(!Number.isInteger(st.current)||st.current<0||st.current>8)st.current=0;if(!Array.isArray(st.done))st.done=[];st.done=st.done.filter(n=>Number.isInteger(n)&&n>=0&&n<=8);if(typeof st.examPassed!=='boolean')st.examPassed=false;if(!Array.isArray(st.readingPracticeAnswers))st.readingPracticeAnswers=[];if(!Array.isArray(st.practiceAnswers))st.practiceAnswers=[];if(!Array.isArray(st.listeningAnswers))st.listeningAnswers=[];if(!st.writingAnswers||typeof st.writingAnswers!=='object')st.writingAnswers={};if(!Number.isInteger(st.wordIndex)||st.wordIndex<0)st.wordIndex=0;if(!Number.isInteger(st.itemIndex)||st.itemIndex<0)st.itemIndex=0;return st}
 function sentenceFor(i,w){const ex=i===0?unitOneExamples[w[0]]:null;return ex?ex:{dari:exampleSentences[w[0]]||('من '+w[0]+' را یاد می‌گیرم.'),roman:'',en:''}}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function readingParts(u){const words=u.read.split(/(?<=[.!؟])\s+/).filter(Boolean);return words.length>1?words:[u.read]}
@@ -1191,8 +1238,8 @@ function renderUnit(i){
     {q:'Find the target word «مادر» in this sentence.',options:['مادرِ من مهربان است.','من آب می‌نوشم.','این کتاب خوب است.'],answer:'مادرِ من مهربان است.'},
     {q:'True or false: «کلان» means “big”.',options:['True','False'],answer:'True'}
    ]:[{q:'Choose the correct word.',options:u.v.slice(0,3).map(w=>w[0]),answer:u.v[0][0]}];
-   total=items.length;idx=Math.min(idx,total-1);const q=items[idx];
-   body='<h3>Reading Practice · تمرین خواندن</h3><p>Read carefully, then choose the correct answer. Use only words and supporting words introduced in this unit.</p><div class="single-word-card"><span class="pill">Exercise '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+(q.audioText?'<button type="button" class="secondary exam-listen" data-word="'+q.audioText+'">🔊 Listen to question word</button>':'')+q.options.map(o=>'<button type="button" class="secondary unit1-reading-answer" data-answer="'+escapeHtml(o)+'" data-correct="'+escapeHtml(q.answer)+'">'+escapeHtml(o)+'</button>').join('')+'<p class="answer unit1-reading-feedback" aria-live="polite"></p><p class="small muted">Read the sentence aloud after answering.</p></div>';
+   total=items.length;idx=Math.min(idx,total-1);const q=items[idx],solved=st.readingPracticeAnswers[idx]===true;
+   body='<h3>Reading Practice · تمرین خواندن</h3><p class="reading-practice-instruction">Read carefully, then choose the correct answer. Use only words and supporting words introduced in this unit.</p><div class="single-word-card reading-practice-card"><div class="reading-practice-heading"><span class="pill">Exercise '+(idx+1)+' of '+total+'</span><span class="small muted">Unit 1 · A1</span></div><h3 class="reading-practice-question">'+q.q+'</h3>'+(q.audioText?'<button type="button" class="secondary exam-listen" data-word="'+q.audioText+'">🔊 Listen to question word</button>':'')+'<div class="reading-practice-options">'+q.options.map(o=>'<button type="button" class="secondary unit1-reading-answer'+(solved&&o===q.answer?' is-correct':'')+'" data-answer="'+escapeHtml(o)+'" data-correct="'+escapeHtml(q.answer)+'" '+(solved?'disabled':'')+'>'+escapeHtml(o)+'</button>').join('')+'</div><p class="answer unit1-reading-feedback" aria-live="polite">'+(solved?'✓ Correct! Exercise completed.':'')+'</p><p class="small muted">'+(solved?'You can continue to the next exercise.':'Choose an answer. You may try again if it is incorrect.')+'</p></div>';
   }  if(s===4){
    items=i===0?[
     {title:'Trace and copy the target words',prompt:'Write each word from right to left. Keep the letters connected where appropriate: خانه، کتاب، قلم، آب، نان، غذا، چای.'},
@@ -1200,7 +1247,7 @@ function renderUnit(i){
     {title:'Copy a complete sentence',prompt:'Copy carefully: خانهٔ من بزرگ است. Then write one new sentence using a Unit 1 word.'}
    ]:[{title:'Write the lesson words',prompt:u.write}];
    total=items.length;idx=Math.min(idx,total-1);
-   body='<h3>Writing · نوشتن</h3><p>Write Dari from right to left. Start at the right side, keep letters connected where required, and leave clear spaces between words.</p><div class="single-word-card"><span class="pill">Writing task '+(idx+1)+' of '+total+'</span><h3>'+items[idx].title+'</h3><p>'+items[idx].prompt+'</p><textarea class="dari-writing-area" dir="rtl" lang="fa" rows="6" placeholder="اینجا به زبان دری بنویسید…"></textarea><p class="small muted">Your writing is saved in this browser for this lesson.</p></div>';
+   body='<h3>Writing · نوشتن</h3><p>Write Dari from right to left. Start at the right side, keep letters connected where required, and leave clear spaces between words.</p><div class="single-word-card"><span class="pill">Writing task '+(idx+1)+' of '+total+'</span><h3>'+items[idx].title+'</h3><p>'+items[idx].prompt+'</p><textarea class="dari-writing-area" dir="rtl" lang="fa" rows="6" placeholder="اینجا به زبان دری بنویسید…"></textarea><p class="answer writing-feedback" aria-live="polite"></p><p class="small muted">Your writing is saved in this browser for this lesson. Add your writing before continuing.</p></div>';
   }  if(s===5){
    items=i===0?u.v.map((w,j)=>({name:w[0],meaning:w[2],file:'audio/book1/unit01/word-'+String(j+1).padStart(2,'0')+'.mp3',text:w[0]})).concat([{name:'Full Unit 1 reading passage',meaning:'Listen to all seven sentences.',file:'audio/book1/unit01/reading.mp3',text:unitOneReading.dari}]):u.v.map((w,j)=>({name:w[0],meaning:w[2],file:'',text:w[0]}));
    total=items.length;idx=Math.min(idx,total-1);const a=items[idx];
@@ -1230,15 +1277,15 @@ function renderUnit(i){
   }
   const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
   const stepPrev=s>0&&s!==1&&idx>0?'<button type="button" class="secondary item-prev">'+(s===2?'← Previous sentence':'← Previous')+'</button>':'';
-  const stepNext=s>0&&s<8&&s!==1&&s!==2?'<button type="button" class="item-next">'+(idx<total-1?(s===2?'Next sentence →':'Next →'):(s===2?'Finish reading & continue →':'Complete section & continue →'))+'</button>':'';
+  const stepNext=s>0&&s!==1&&s!==2&&(s<8||(s===8&&!st.examPassed))?'<button type="button" class="item-next" '+((s===3&&st.readingPracticeAnswers[idx]!==true)||(s===4&&!String((st.writingAnswers||{})[String(s)+':'+String(idx)]||'').trim())||(s===5&&st.listeningAnswers[idx]!==true)||(s===7&&st.practiceAnswers[idx]!==true)?'disabled':'')+'>'+(s===3?(idx<total-1?'Next Exercise →':'Complete Reading Practice ✓'):s===8?(idx<total-1?'Next question →':'Submit exam →'):idx<total-1?'Next →':'Complete section & continue →')+'</button>':'';
   el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';el.querySelectorAll('.stage-tab').forEach((btn,j)=>{btn.classList.toggle('finished',st.done.includes(j));if(st.done.includes(j)&&!btn.querySelector('b'))btn.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');});
-  const sectionNext=s===2?'<button type="button" class="stage-next" '+(st.done.includes(2)?'':'disabled')+'>Next section →</button>':'';
+  const sectionNext=(s===2||s===3&&st.done.includes(3))?'<button type="button" class="stage-next">'+(s===3?'Continue to Writing →':'Next section →')+'</button>':'';
   panel.innerHTML=body+'<div class="stage-actions">'+previous+stepPrev+stepNext+sectionNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';panel.dataset.stageIndex=String(s);if(s===2&&!panel.querySelector('.unified-reading-card')){panel.innerHTML='<article class="single-word-card unified-reading-card"><h3>خوانش متن · Reading Text</h3><p>The reading passage could not be displayed. Please reload this lesson.</p></article>';console.error('Reading Text stage rendered without its unified card.');}
   const writingArea=panel.querySelector('textarea');
   if(writingArea){
    const writingKey=String(s)+':'+String(idx);
    writingArea.value=(st.writingAnswers&&st.writingAnswers[writingKey])||'';
-   writingArea.addEventListener('input',()=>{if(!st.writingAnswers)st.writingAnswers={};st.writingAnswers[writingKey]=writingArea.value;saveStages();});
+   writingArea.addEventListener('input',()=>{if(!st.writingAnswers)st.writingAnswers={};st.writingAnswers[writingKey]=writingArea.value;saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=!writingArea.value.trim();const note=panel.querySelector('.writing-feedback');if(note)note.textContent=writingArea.value.trim()?'Writing saved. You can continue when ready.':'';});
   }
   const romanToggle=panel.querySelector('.stage-roman-toggle');
   if(romanToggle){
@@ -1301,19 +1348,25 @@ function renderUnit(i){
 
   panel.querySelector('.next-unit-unlock')?.addEventListener('click',()=>{renderUnitMenu();if(i<units.length-1){el.hidden=true;const nextIndex=i+1;let next=document.getElementById('unit-'+(nextIndex+1));if(!next){renderUnit(nextIndex);next=document.getElementById('unit-'+(nextIndex+1));}if(next){unitList.hidden=false;next.hidden=false;next.scrollIntoView({behavior:'smooth',block:'start'});}}else{document.getElementById('exam').hidden=false;document.getElementById('exam').scrollIntoView({behavior:'smooth',block:'start'});}});
   panel.querySelector('.stage-prev')?.addEventListener('click',()=>{st.current=Math.max(0,st.current-1);st.itemIndex=0;saveStages();drawStage()});
-  panel.querySelector('.stage-next')?.addEventListener('click',()=>{if(!st.done.includes(2))return;st.current=3;st.itemIndex=0;saveStages();drawStage()});
+  panel.querySelector('.stage-next')?.addEventListener('click',()=>{if(!st.done.includes(s))return;st.current=Math.min(8,s+1);st.itemIndex=0;saveStages();drawStage()});
   panel.querySelector('.item-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage()});
   panel.querySelector('.item-next')?.addEventListener('click',()=>{
+   if(s===3&&st.readingPracticeAnswers[idx]!==true){const feedback=panel.querySelector('.unit1-reading-feedback');if(feedback)feedback.textContent='Choose the correct answer before continuing.';return;}
+   if(s===4){const area=panel.querySelector('.dari-writing-area');if(!area||!area.value.trim()){const feedback=panel.querySelector('.writing-feedback');if(feedback)feedback.textContent='Please write at least one answer before continuing.';return;}}
+   if(s===5&&st.listeningAnswers[idx]!==true){const feedback=panel.querySelector('.listening-feedback');if(feedback)feedback.textContent='Listen and choose an answer before continuing.';return;}
+   if(s===7&&st.practiceAnswers[idx]!==true){const feedback=panel.querySelector('.practice-feedback');if(feedback)feedback.textContent='Choose the correct answer before continuing.';return;}
    if(s===8){const picked=panel.querySelector('input[name="unit'+i+'exam'+idx+'"]:checked');const feedback=panel.querySelector('.lesson-exam-feedback');if(!picked){feedback.textContent='Choose an answer before continuing.';return}if(picked.value===examItems[idx].answer)st.examScore=(st.examScore||0)+1;
     if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{const n=st.examScore||0;if(n>=Math.ceil(total*.7)){st.examPassed=true;if(!st.done.includes(8))st.done.push(8);feedback.textContent='Passed! Your score: '+n+'/'+total+'. This lesson is complete.';saveStages();drawStage();renderUnitMenu()}else{feedback.textContent='You scored '+n+'/'+total+'. You need at least 70%. Restart the exam to try again.';st.examScore=0;st.itemIndex=0;saveStages();drawStage();}}return;
    }
    if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{if(!st.done.includes(s))st.done.push(s);st.current=Math.min(8,s+1);st.itemIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}
   });
   panel.querySelectorAll('.exam-listen').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word,btn)));
-  panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback');feedback.textContent=btn.dataset.answer===btn.dataset.correct?'✓ Correct!':'Not quite. Read the prompt again and try once more.';}));
-  panel.querySelectorAll('.listening-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.listening-feedback');feedback.textContent=btn.dataset.choice===btn.dataset.correct?'✓ Correct!':'Listen again, then choose the word you heard.';}));
+  panel.querySelectorAll('.exam-option input').forEach(input=>input.addEventListener('change',()=>{const feedback=panel.querySelector('.lesson-exam-feedback');if(feedback)feedback.textContent='Answer selected. Press '+(idx<total-1?'Next question':'Submit exam')+' to continue.';}));
+  if(s===5){const listenButton=panel.querySelector('.listening-play');if(listenButton)listenButton.addEventListener('click',()=>{if(i!==0||idx>=u.v.length){st.listeningAnswers[idx]=true;saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;const feedback=panel.querySelector('.listening-feedback');if(feedback)feedback.textContent='✓ Listening completed.';}});}
+  panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback'),buttons=[...panel.querySelectorAll('.unit1-reading-answer')],correct=btn.dataset.answer===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.answer===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.readingPracticeAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;option.classList.add('is-correct');});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';if(idx===total-1){if(!st.done.includes(3))st.done.push(3);saveStages();el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';const tab=el.querySelector('.stage-tab[data-stage="3"]');if(tab){tab.classList.add('finished');if(!tab.querySelector('b'))tab.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');}const actions=panel.querySelector('.stage-actions');if(actions&&!actions.querySelector('.stage-next')){const next=document.createElement('button');next.type='button';next.className='stage-next';next.textContent='Continue to Writing →';next.addEventListener('click',()=>{st.current=4;st.itemIndex=0;saveStages();drawStage();});actions.appendChild(next);}}else{saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}}else{btn.classList.add('is-wrong');feedback.textContent='✕ Try again. تلاش دوباره کنید.';}}));
+  panel.querySelectorAll('.listening-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.listening-feedback'),buttons=[...panel.querySelectorAll('.listening-choice')],correct=btn.dataset.choice===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.choice===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.listeningAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;option.classList.add('is-correct');});feedback.textContent='✓ Correct! آفرین، شنیدید و درست انتخاب کردید.';saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}else{btn.classList.add('is-wrong');feedback.textContent='✕ Listen again, then try once more.';}}));
   panel.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===(i===0?'صبح بخیر':u.correct)?'Correct.':'Try again after reviewing the reading text.'}));
-  panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.practice-feedback').textContent=btn.dataset.choice===btn.dataset.correct?'✓ Correct!':'Not quite. Review the question and try again.'}));
+  panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.practice-feedback'),buttons=[...panel.querySelectorAll('.practice-choice')],correct=btn.dataset.choice===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.choice===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.practiceAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;option.classList.add('is-correct');});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}else{btn.classList.add('is-wrong');feedback.textContent='✕ Not quite. Review the question and try again.';}}));
   panel.querySelectorAll('.grammar-practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.grammar-practice-feedback').textContent=btn.dataset.choice===u.correct?'Correct! “شما” is the polite form of “you”.':'Not quite. The polite form is “شما”.'}));
   }catch(error){
    console.error('Lesson stage render failed', {unit:i+1,stage:s,error});
