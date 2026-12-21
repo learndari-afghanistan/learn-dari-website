@@ -1,37 +1,25 @@
-Learn Dari 🌍
+# Learn Dari 🌸
 
-Learn Afghan Dari — From Beginner to Advanced
+**Learn Dari — Afghan Dari literacy and language learning**
 
-Learn Dari is an educational platform designed to help people around the world learn Afghan Dari (دری), one of the main languages of Afghanistan.
+## Ownership and credits
+- **Owner:** Mustafa Mehri (مصطفی مهری)
+- **Creator:** Mustafa Mehri (مصطفی مهری)
+- **Designer:** Mustafa Mehri (مصطفی مهری)
+- **Developer:** Mustafa Mehri (مصطفی مهری)
+- **Curriculum Compiler:** Mustafa Mehri (مصطفی مهری)
 
-🎯 Our Mission
+The curriculum alignment, website design, development, and completion are credited to Mustafa Mehri.
 
-Our mission is to make learning Afghan Dari accessible, simple, and enjoyable for everyone.
+## Books
+- **Book 0 — Dari Literacy & Pre-A1 (Grade 1):** preparation lessons, alphabet groups, letter-keyword lessons, thematic reading and Afghan cultural notes. Three sample lessons demonstrate all nine learning sections.
+- **Book 1 — Dari A1:** Unit 1 with 20 vocabulary items, sentence examples, the seven-line reading passage, reading practice, writing, listening, speaking, practice and a five-question lesson exam.
 
-📚 What We Offer
+## Technology
+Static HTML5, CSS3 and vanilla JavaScript. Learning progress is stored locally in the learner's browser using `localStorage`. Pronunciation playback uses the browser Web Speech API; available voices vary by device and browser. The interface is responsive and does not require a front-end framework.
 
-* Structured Dari courses (A1, A2, and beyond)
-* Essential vocabulary and expressions
-* Grammar lessons
-* Pronunciation practice
-* Interactive quizzes and exercises
-* Afghan culture and everyday conversations
+## Run locally
+Open `index.html` in a modern browser. For best compatibility with browser speech features, serve the folder using a simple local HTTP server.
 
-🌐 Our Audience
-
-* International Dari learners
-* Afghan diaspora
-* Students and language enthusiasts
-* Anyone interested in Afghan culture and language
-
-🚀 Our Vision
-
-To build a comprehensive international platform for learning Afghan Dari.
-
-💡 Future Development
-
-We plan to introduce audio lessons, user accounts, progress tracking, and an AI-powered Dari tutor.
-
-⸻
-
-Learn Dari — Connect with Afghanistan through language.
+## Copyright
+Learn Dari · Dari Book 1 (A1) & Book 0 (Pre-A1) — Created, designed, developed, and completed by Mustafa Mehri. © 2026 Mustafa Mehri. All rights reserved.
