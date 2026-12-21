@@ -286,6 +286,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  #unitList .guided-unit .stage-panel textarea{font-size:16px;min-height:65px}
 }
 
+
+/* Ensure Dari words and pronunciation controls remain visible in the active lesson */
+#unitList .guided-unit .stage-panel{overflow-y:auto!important;overflow-x:hidden!important;justify-content:flex-start!important}
+#unitList .guided-unit .stage-panel .single-word-card{flex:0 0 auto;min-height:180px;max-height:none!important;overflow:visible!important;margin:8px auto;padding:clamp(14px,2vw,24px)!important}
+#unitList .guided-unit .single-word-dari{display:block!important;visibility:visible!important;opacity:1!important;font-size:clamp(34px,6vw,52px)!important;line-height:1.65!important;color:#123f35!important;min-height:1.65em}
+#unitList .guided-unit .single-word-roman{display:inline-block!important;visibility:visible;opacity:1}
+#unitList .guided-unit .single-word-roman.hidden,#unitList .guided-unit .roman.hidden{display:none!important}
+#unitList .guided-unit .stage-pron-toggle{display:inline-flex;align-items:center;gap:7px;margin:4px 0 7px;padding:6px 10px;border:1px solid #d5e5da;border-radius:9px;background:#eef7f1;color:#244b39;font-size:12px;font-weight:700}
+#unitList .guided-unit .stage-pron-toggle input{width:17px;height:17px;margin:0;accent-color:#087f75}
+@media(max-width:600px){#unitList .guided-unit .stage-panel{overflow-y:auto!important}#unitList .guided-unit .stage-panel .single-word-card{min-height:165px;padding:12px!important}#unitList .guided-unit .single-word-dari{font-size:clamp(32px,9vw,44px)!important}}
 </style>
 </head>
 <body>
@@ -420,13 +430,13 @@ function renderUnit(i){
   let body='';
   if(s===0){
    const wi=Math.max(0,Math.min(st.wordIndex,u.v.length-1)),w=u.v[wi];
-   body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>Learn each word before moving to the next one. You do not need to scroll through a long vocabulary list.</p></div><span class="pill">Word '+(wi+1)+' of '+u.v.length+'</span></div><div class="word-progress"><span style="width:'+((wi+1)/u.v.length*100)+'%"></span></div><article class="single-word-card"><div class="single-word-art">'+(imageFor[w[0]]||'📘')+'</div><div class="single-word-dari fa" lang="fa">'+w[0]+'</div><div class="single-word-roman roman">'+w[1]+'</div><div class="single-word-meaning">'+w[2]+'</div><button class="secondary word-audio" type="button" data-word="'+w[0]+'">🔊 Listen to word</button></article><div class="word-navigation">'+(wi>0?'<button type="button" class="secondary word-prev">← Previous word</button>':'<span></span>')+'<button type="button" class="word-next">'+(wi===u.v.length-1?'Finish Words & unlock next section':'Next word →')+'</button></div><p class="word-reminder">📌 <b>Remember:</b> Complete all '+u.v.length+' words in this section. Only then will “Words in Sentences” become available.</p>';
+   body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>Learn each word before moving to the next one.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label></div><span class="pill">Word '+(wi+1)+' of '+u.v.length+'</span></div><div class="word-progress"><span style="width:'+((wi+1)/u.v.length*100)+'%"></span></div><article class="single-word-card"><div class="single-word-art">'+(imageFor[w[0]]||'📘')+'</div><div class="single-word-dari fa" lang="fa">'+w[0]+'</div><div class="single-word-roman roman">'+w[1]+'</div><div class="single-word-meaning">'+w[2]+'</div><button class="secondary word-audio" type="button" data-word="'+w[0]+'">🔊 Listen to word</button></article><div class="word-navigation">'+(wi>0?'<button type="button" class="secondary word-prev">← Previous word</button>':'<span></span>')+'<button type="button" class="word-next">'+(wi===u.v.length-1?'Finish Words & unlock next section':'Next word →')+'</button></div><p class="word-reminder">📌 <b>Remember:</b> Complete all '+u.v.length+' words in this section. Only then will “Words in Sentences” become available.</p>';
   }
   let items=[],idx=Math.max(0,st.itemIndex||0),total=1;
   if(s===1){
    items=u.v.map(w=>sentenceFor(i,w));
    total=items.length;idx=Math.min(idx,total-1);const x=items[idx],w=u.v[idx];
-   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>One word, one example sentence. Read the sentence, understand its meaning, and say it aloud before continuing.</p><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><div class="single-word-card"><span class="sentence-count">Example '+(idx+1)+' of '+total+'</span><div class="sentence-focus">'+(imageFor[w[0]]||'💬')+' <span>'+w[0]+'</span> <span>·</span> <span>'+w[2]+'</span></div><div class="sentence-dari fa" lang="fa">'+x.dari+'</div>'+(x.roman?'<div class="single-word-roman roman">'+x.roman+'</div>':'')+(x.en?'<div class="sentence-translation"><b>English meaning</b><br>'+x.en+'</div>':'<div class="sentence-translation">Read the sentence carefully. Focus on how <b>'+w[0]+'</b> is used in context.</div>')+'<button class="secondary" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button></div>';
+   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>One word, one example sentence. Read the sentence, understand its meaning, and say it aloud before continuing.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><div class="single-word-card"><span class="sentence-count">Example '+(idx+1)+' of '+total+'</span><div class="sentence-focus">'+(imageFor[w[0]]||'💬')+' <span>'+w[0]+'</span> <span>·</span> <span>'+w[2]+'</span></div><div class="sentence-dari fa" lang="fa">'+x.dari+'</div>'+(x.roman?'<div class="single-word-roman roman">'+x.roman+'</div>':'')+(x.en?'<div class="sentence-translation"><b>English meaning</b><br>'+x.en+'</div>':'<div class="sentence-translation">Read the sentence carefully. Focus on how <b>'+w[0]+'</b> is used in context.</div>')+'<button class="secondary" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button></div>';
   }
   if(s===2){
    const full=i===0?unitOneReading.dari:u.read,fullEn=i===0?unitOneReading.en:u.readEn;
@@ -466,6 +476,8 @@ function renderUnit(i){
   const stepPrev=s>0&&idx>0?'<button type="button" class="secondary item-prev">← Previous</button>':'';
   const stepNext=s>0&&s<8?'<button type="button" class="item-next">'+(idx<total-1?'Next →':(s===8?'Submit answer':'Complete section & continue →'))+'</button>':'';
   panel.innerHTML=body+'<div class="stage-actions">'+previous+stepPrev+stepNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';
+  const romanToggle=panel.querySelector('.stage-roman-toggle');
+  if(romanToggle){romanToggle.checked=showRoman.checked;panel.querySelectorAll('.roman').forEach(x=>x.classList.toggle('hidden',!romanToggle.checked));romanToggle.addEventListener('change',()=>{showRoman.checked=romanToggle.checked;document.querySelectorAll('.roman').forEach(x=>x.classList.toggle('hidden',!romanToggle.checked));});}
   panel.querySelectorAll('[data-word]').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word)));
   panel.querySelector('.word-prev')?.addEventListener('click',()=>{st.wordIndex=Math.max(0,st.wordIndex-1);saveStages();drawStage()});
   panel.querySelector('.word-next')?.addEventListener('click',()=>{if(st.wordIndex<u.v.length-1){st.wordIndex++;saveStages();drawStage()}else{if(!st.done.includes(0))st.done.push(0);st.current=1;st.wordIndex=0;st.itemIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}});
