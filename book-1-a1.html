@@ -41,6 +41,22 @@ main{max-width:1180px;padding-top:30px}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e6b95e;outline-offset:2px}
 @media(max-width:700px){header{position:sticky;gap:8px}nav{width:100%;overflow:auto;flex-wrap:nowrap;padding-bottom:3px}nav a{white-space:nowrap}.hero{padding:24px}.unit{padding:15px}.stage-panel{padding:16px}.stage-tabs{margin-right:-4px}.stage-tab{font-size:11px;padding:9px 10px}.stage-actions{gap:8px}.stage-actions button{width:100%}}
 
+
+/* Focused one-word-at-a-time vocabulary lesson */
+.words-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.words-heading p{margin:5px 0 0;font-size:13px}
+.word-progress{height:7px;background:#edf2ef;border-radius:20px;overflow:hidden;margin:15px 0 18px}
+.word-progress span{display:block;height:100%;background:linear-gradient(90deg,#087f75,#56b8a5);border-radius:20px;transition:width .2s}
+.single-word-card{min-height:clamp(270px,42vh,390px);max-width:620px;margin:0 auto;background:linear-gradient(145deg,#fff,#f8fbf9);border:1px solid #e1ebe5;border-radius:18px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 28px #173a3509}
+.single-word-art{width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,#e9f5ef,#f8f3e5);display:grid;place-items:center;font-size:43px;margin-bottom:12px}
+.single-word-dari{font-size:clamp(34px,6vw,48px);line-height:1.5;color:#087f75;text-align:center}
+.single-word-roman{font-size:17px;margin:7px 0;color:#9a6a16}
+.single-word-meaning{font-size:18px;font-weight:750;margin:4px 0 18px}
+.word-navigation{max-width:620px;margin:15px auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.word-navigation button{min-width:145px}
+.word-reminder{max-width:620px;margin:13px auto 0;padding:11px 14px;border:1px solid #e8dfc7;background:#fbf8ef;border-radius:10px;font-size:12px;color:#78663e}
+@media(max-width:700px){.single-word-card{min-height:290px;padding:18px}.word-navigation button{min-width:0;flex:1}.words-heading{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -105,7 +121,7 @@ const imageFor={
 'کمک':'🆘','فهمیدن':'💡','نمی‌فهمم':'❔','آهسته':'🐢','صحبت کردن':'🗣️','دوباره':'🔁'
 };
 function saveStages(){try{localStorage.setItem(stageKey,JSON.stringify(stageData))}catch(e){}}
-function stateFor(i){if(!stageData[i])stageData[i]={current:0,done:[],examPassed:false};return stageData[i]}
+function stateFor(i){if(!stageData[i])stageData[i]={current:0,done:[],examPassed:false,wordIndex:0};if(typeof stageData[i].wordIndex!=='number')stageData[i].wordIndex=0;return stageData[i]}
 function sentenceFor(i,w){const ex=i===0?unitOneExamples[w[0]]:null;return ex?ex:{dari:exampleSentences[w[0]]||('این '+w[0]+' است.'),roman:'',en:''}}
 function readingParts(u){const words=u.read.split(/(?<=[.!؟])\s+/).filter(Boolean);return words.length>1?words:[u.read]}
 function renderUnit(i){
@@ -124,7 +140,10 @@ function renderUnit(i){
   el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';
   el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';
   let body='';
-  if(s===0)body='<h3>Words · واژه‌ها</h3><p>Learn the Dari form, pronunciation and English meaning. Focus on the words only in this section.</p><div class="vocab-grid">'+wordCards+'</div>';
+  if(s===0){
+   const wi=Math.max(0,Math.min(st.wordIndex,u.v.length-1)),w=u.v[wi];
+   body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>Learn each word before moving to the next one. You do not need to scroll through a long vocabulary list.</p></div><span class="pill">Word '+(wi+1)+' of '+u.v.length+'</span></div><div class="word-progress"><span style="width:'+((wi+1)/u.v.length*100)+'%"></span></div><article class="single-word-card"><div class="single-word-art">'+(imageFor[w[0]]||'📘')+'</div><div class="single-word-dari fa" lang="fa">'+w[0]+'</div><div class="single-word-roman roman">'+w[1]+'</div><div class="single-word-meaning">'+w[2]+'</div><button class="secondary word-audio" type="button" data-word="'+w[0]+'">🔊 Listen to word</button></article><div class="word-navigation">'+(wi>0?'<button type="button" class="secondary word-prev">← Previous word</button>':'<span></span>')+'<button type="button" class="word-next">'+(wi===u.v.length-1?'Finish Words & unlock next section':'Next word →')+'</button></div><p class="word-reminder">📌 <b>Remember:</b> Complete all '+u.v.length+' words in this section. Only then will “Words in Sentences” become available.</p>';
+  }
   if(s===1)body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>See how every new word works in a natural sentence. Read each Dari sentence and its meaning.</p><div class="example-grid">'+examples+'</div>';
   if(s===2)body='<h3>Reading Text · متن خواندن</h3><p class="fa reading-text" lang="fa">'+(i===0?unitOneReading.dari:u.read)+'</p><p><b>English translation:</b> '+(i===0?unitOneReading.en:u.readEn)+'</p><button class="secondary" type="button" data-word="'+(i===0?unitOneReading.dari:u.read)+'">Listen to reading text</button>';
   if(s===3)body='<h3>Reading Practice · تمرین خواندن</h3><p>Read the passage in small parts. Complete each part before moving on.</p>'+parts+'<div class="task"><b>Comprehension check</b><p>'+u.task+'</p>'+u.opts.map(o=>'<button class="secondary read-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer read-feedback"></p></div>';
@@ -134,9 +153,11 @@ function renderUnit(i){
   if(s===7)body='<h3>Practice · تمرین</h3><div class="task"><b>Quick vocabulary check</b><p>What does <span class="fa" lang="fa">'+u.v[0][0]+'</span> mean?</p>'+[u.v[0][2],u.v[1][2],u.v[2][2]].map(o=>'<button class="secondary practice-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer practice-feedback"></p><hr><b>Make your own sentence</b><p>Write one sentence using a word from this lesson, then say it aloud.</p><textarea rows="3" placeholder="Write your Dari sentence..."></textarea></div>';
   if(s===8)body='<h3>Lesson Exam · امتحان درس</h3><p>Five questions check your vocabulary from this lesson. You need at least 4 correct answers (80%) to pass and complete the lesson.</p><div class="lesson-exam" data-exam-unit="'+i+'">'+examItems.map((q,j)=>'<div class="exam-item" data-q="'+j+'"><b>'+(j+1)+'. '+q.q+'</b>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'q'+j+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'</div>').join('')+'<button type="button" class="submit-lesson-exam">Submit lesson exam</button><p class="answer lesson-exam-feedback" aria-live="polite"></p></div>';
   const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
-  const next=s<8?'<button type="button" class="stage-next">Complete section & continue →</button>':'';
+  const next=s>0&&s<8?'<button type="button" class="stage-next">Complete section & continue →</button>':'';
   panel.innerHTML=body+'<div class="stage-actions">'+previous+next+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';
   panel.querySelectorAll('[data-word]').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word)));
+  panel.querySelector('.word-prev')?.addEventListener('click',()=>{st.wordIndex=Math.max(0,st.wordIndex-1);saveStages();drawStage()});
+  panel.querySelector('.word-next')?.addEventListener('click',()=>{if(st.wordIndex<u.v.length-1){st.wordIndex++;saveStages();drawStage()}else{if(!st.done.includes(0))st.done.push(0);st.current=1;st.wordIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}});
   panel.querySelector('.stage-prev')?.addEventListener('click',()=>{st.current=Math.max(0,st.current-1);saveStages();drawStage()});
   panel.querySelector('.stage-next')?.addEventListener('click',()=>{if(!st.done.includes(s))st.done.push(s);st.current=Math.min(8,s+1);saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})});
   panel.querySelector('.read-choice')?.parentElement.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===u.correct?'Correct. You can continue.':'Try again after reviewing the lesson.'}));
