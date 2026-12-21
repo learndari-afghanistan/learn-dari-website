@@ -661,9 +661,10 @@ function renderUnit(i){
    body='<h3>Speaking · صحبت کردن</h3><p>Practise one dialogue line at a time. Say it aloud, then move to the next speaker.</p><div class="single-word-card"><span class="pill">Dialogue line '+(idx+1)+' of '+total+'</span><h3>Speaker '+d[0]+'</h3><p class="fa reading-text" lang="fa">'+d[1]+'</p><p class="pron roman">'+d[2]+'</p><p>'+d[3]+'</p><button class="secondary" type="button" data-word="'+d[1]+'">🔊 Listen</button></div>';
   }
   if(s===7){
-   items=[{kind:'quiz'},{kind:'writing'}];total=items.length;idx=Math.min(idx,total-1);
-   if(idx===0)body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice 1 of 2</span><h3>Vocabulary check</h3><p>What does <span class="fa" lang="fa">'+u.v[0][0]+'</span> mean?</p>'+[u.v[0][2],u.v[1][2],u.v[2][2]].map(o=>'<button class="secondary practice-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer practice-feedback"></p></div>';
-   else body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice 2 of 2</span><h3>Make your own sentence</h3><p>Write one sentence using a word from this lesson, then say it aloud.</p><textarea rows="4" placeholder="Write your Dari sentence..."></textarea></div>';
+   items=i===0?[{kind:'quiz'},{kind:'grammar'},{kind:'writing'}]:[{kind:'quiz'},{kind:'writing'}];total=items.length;idx=Math.min(idx,total-1);
+   if(idx===0)body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice 1 of '+total+'</span><h3>Vocabulary check</h3><p>What does <span class="fa" lang="fa">'+u.v[0][0]+'</span> mean?</p>'+[u.v[0][2],u.v[1][2],u.v[2][2]].map(o=>'<button class="secondary practice-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer practice-feedback"></p></div>';
+   else if(i===0&&idx===1)body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice 2 of '+total+'</span><h3>Grammar focus · دستور زبان</h3><p>'+u.grammar+'</p><p><b>Question:</b> Which word is the polite form of “you”?</p>'+u.opts.map(o=>'<button class="secondary grammar-practice-choice" type="button" data-choice="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'<p class="answer grammar-practice-feedback"></p></div>';
+   else body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice '+(idx+1)+' of '+total+'</span><h3>Make your own sentence</h3><p>Write one sentence using a word from this lesson, then say it aloud.</p><textarea rows="4" placeholder="Write your Dari sentence..."></textarea></div>';
   }
   if(s===8){
    total=examItems.length;idx=Math.min(idx,total-1);
@@ -697,6 +698,7 @@ function renderUnit(i){
   });
   panel.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===(i===0?'صبح بخیر':u.correct)?'Correct.':'Try again after reviewing the reading text.'}));
   panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.practice-feedback').textContent=btn.dataset.choice===u.v[0][2]?'Correct!':'Not quite. Review the Words section and try again.'}));
+  panel.querySelectorAll('.grammar-practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.grammar-practice-feedback').textContent=btn.dataset.choice===u.correct?'Correct! “شما” is the polite form of “you”.':'Not quite. The polite form is “شما”.'}));
  }
  el.querySelector('.back-unit-menu')?.addEventListener('click',showUnitMenu);
 el.querySelectorAll('.stage-tab').forEach(btn=>btn.addEventListener('click',()=>{const target=Number(btn.dataset.stage);if(target===st.current||st.done.includes(target)){st.current=target;st.itemIndex=0;saveStages();drawStage();}}));
