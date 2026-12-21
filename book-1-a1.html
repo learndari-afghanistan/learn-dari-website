@@ -480,7 +480,7 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 <p>Audio recordings are not included yet. The listening section has dedicated spaces for the Afghan Dari recordings that will be added later.</p>
 <p class="small">Tip: read the Dari script aloud slowly, then repeat it at a natural speed.</p></article>
 </section>
-<div id="beginUnitsCard" class="card" style="margin-top:16px;text-align:center"><h2>Your learning path is ready</h2><p>Complete this book guide first. Then open the unit list and begin with Unit 1.</p><button id="beginUnits" type="button" onclick="startUnits()">I have finished the book guide · Open units →</button></div>
+<div id="beginUnitsCard" class="card" style="margin-top:16px;text-align:center"><h2>Your learning path is ready</h2><p>Complete this book guide first. Then open the unit list and begin with Unit 1.</p><button id="beginUnits" type="button">I have finished the book guide · Open units →</button></div>
 <section id="units" hidden><div class="eyebrow">Course contents</div><h2>Twenty units · بیست درس</h2><p>Use the play buttons to hear available device speech. Read the English meaning and pronunciation beside each Dari word.</p>
 <div class="pron-control"><label><input id="showRoman" type="checkbox" checked> Show pronunciation in English letters</label><span class="small muted">Turn this off to hide Romanized pronunciation.</span></div><div id="unitUnlockList" class="unit-menu-grid"></div>
 </section>
@@ -669,7 +669,7 @@ const unitUnlockList=document.getElementById('unitUnlockList');
 const unitsSection=document.getElementById('units');
 function highestUnlockedUnit(){let n=0;for(let i=0;i<units.length-1;i++){if(stateFor(i).examPassed)n=i+1;else break;}return n;}
 function showUnitMenu(){document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);unitList.hidden=true;unitsSection.hidden=false;renderUnitMenu();unitsSection.scrollIntoView({behavior:'smooth',block:'start'});}
-function startUnits(){try{localStorage.setItem(guideKey,'yes')}catch(e){}document.getElementById('overview').hidden=true;document.getElementById('book-guide').hidden=true;document.getElementById('beginUnitsCard').hidden=true;unitsSection.hidden=false;unitList.hidden=true;renderUnitMenu();unitsSection.scrollIntoView({behavior:'smooth',block:'start'});}
+function startUnits(){\n const overview=document.getElementById('overview'),guide=document.getElementById('book-guide'),card=document.getElementById('beginUnitsCard');\n try{localStorage.setItem(guideKey,'yes')}catch(e){}\n if(overview)overview.hidden=true;\n if(guide)guide.hidden=true;\n if(card)card.hidden=true;\n unitsSection.hidden=false;unitList.hidden=true;\n renderUnitMenu();\n unitsSection.scrollIntoView({behavior:'smooth',block:'start'});\n}\nconst beginUnitsButton=document.getElementById('beginUnits');\nif(beginUnitsButton){beginUnitsButton.addEventListener('click',event=>{event.preventDefault();try{startUnits()}catch(error){console.error('Could not open units:',error);beginUnitsButton.textContent='Please refresh and try again';}});}
 function openUnit(i){unitsSection.hidden=true;unitList.hidden=false;document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);let el=document.getElementById('unit-'+(i+1));if(!el){renderUnit(i);el=document.getElementById('unit-'+(i+1));}if(el){el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'});}}
 function renderUnitMenu(){
  const unlocked=highestUnlockedUnit();
