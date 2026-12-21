@@ -16,7 +16,7 @@ The curriculum alignment, website design, development, and completion are credit
 - **Book 1 — Dari A1:** Unit 1 with 20 vocabulary items, sentence examples, the seven-line reading passage, reading practice, writing, listening, speaking, practice and a five-question lesson exam.
 
 ## Technology
-Static HTML5, CSS3 and vanilla JavaScript. Learning progress is stored locally in the learner's browser using `localStorage`. Pronunciation playback uses the browser Web Speech API; available voices vary by device and browser. The interface is responsive and does not require a front-end framework.
+Static HTML5, CSS3 and vanilla JavaScript. Learning progress is stored locally in the learner's browser using `localStorage`. Pronunciation playback uses available MP3 recordings when present and falls back to the browser Web Speech API; available voices vary by device and browser. The interface is responsive and does not require a front-end framework.
 
 ## Run locally
 Open `index.html` in a modern browser. For best compatibility with browser speech features, serve the folder using a simple local HTTP server.
