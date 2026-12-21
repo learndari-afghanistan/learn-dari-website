@@ -1041,8 +1041,10 @@ function renderUnit(i){
  {q:"What does قلم mean?",options:["Pen","Water","Bread"],answer:"Pen"},
  {q:"Which Dari word means “Mother”?",options:["پدر","مادر","خواهر"],answer:"مادر"},
  {q:"What does مکتب mean?",options:["City","School","Teacher"],answer:"School"},
- {q:"Which word means “Big”?",options:["خوب","شب","کلان"],answer:"کلان"}
-]:u.v.slice(0,5).map((w,j)=>({q:'What does “'+w[0]+'” mean?',options:[w[2],u.v[(j+1)%u.v.length][2],u.v[(j+2)%u.v.length][2]],answer:w[2]}));
+ {q:"Which word means “Big”?",options:["خوب","شب","کلان"],answer:"کلان"},
+ {q:"Read «من آب می‌نوشم.» What does it mean?",options:["I drink water.","I eat bread.","I read a book."],answer:"I drink water."},
+ {q:"Listen to the word, then choose its meaning.",options:["Bread","Tea","Pen"],answer:"Bread",audioText:"نان"}
+ ]:u.v.slice(0,5).map((w,j)=>({q:'What does “'+w[0]+'” mean?',options:[w[2],u.v[(j+1)%u.v.length][2],u.v[(j+2)%u.v.length][2]],answer:w[2]}));
  el.innerHTML='<div class="unit-head"><button type="button" class="secondary back-unit-menu">← All units</button><div><span class="pill">Unit '+(i+1)+' · A1</span><h2>'+u.title+'</h2><p>'+u.goal+'</p></div><div class="stage-status">'+st.done.length+'/9 sections completed</div></div><div class="progress unit-progress"><span style="width:'+(st.done.length/9*100)+'%"></span></div><div class="stage-tabs" aria-label="Lesson stages">'+stageNames.map((n,j)=>'<button type="button" class="stage-tab '+(j===current?'active':'')+' '+(st.done.includes(j)?'finished':'')+'" data-stage="'+j+'" '+(j!==current?'disabled':'')+' aria-current="'+(j===current?'step':'false')+'"><span>'+stageIcons[j]+'</span><span>'+(j+1)+'. '+n+'</span>'+(st.done.includes(j)?'<b>✓ Completed</b>':'')+'</button>').join('')+'</div><div class="stage-sections">'+stageNames.map((name,j)=>'<div class="stage-panel" id="stage-panel-'+i+'-'+j+'" data-stage-container="'+j+'" aria-live="polite" tabindex="0" '+(j===current?'':'hidden')+'></div>').join('')+'</div>';
  unitList.appendChild(el);
  function drawStage(){
@@ -1094,7 +1096,7 @@ function renderUnit(i){
     {q:'True or false: «کلان» means “big”.',options:['True','False'],answer:'True'}
    ]:[{q:'Choose the correct word.',options:u.v.slice(0,3).map(w=>w[0]),answer:u.v[0][0]}];
    total=items.length;idx=Math.min(idx,total-1);const q=items[idx];
-   body='<h3>Reading Practice · تمرین خواندن</h3><p>Read carefully, then choose the correct answer. Use only words and supporting words introduced in this unit.</p><div class="single-word-card"><span class="pill">Exercise '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<button type="button" class="secondary unit1-reading-answer" data-answer="'+escapeHtml(o)+'" data-correct="'+escapeHtml(q.answer)+'">'+escapeHtml(o)+'</button>').join('')+'<p class="answer unit1-reading-feedback" aria-live="polite"></p><p class="small muted">Read the sentence aloud after answering.</p></div>';
+   body='<h3>Reading Practice · تمرین خواندن</h3><p>Read carefully, then choose the correct answer. Use only words and supporting words introduced in this unit.</p><div class="single-word-card"><span class="pill">Exercise '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+(q.audioText?'<button type="button" class="secondary exam-listen" data-word="'+q.audioText+'">🔊 Listen to question word</button>':'')+q.options.map(o=>'<button type="button" class="secondary unit1-reading-answer" data-answer="'+escapeHtml(o)+'" data-correct="'+escapeHtml(q.answer)+'">'+escapeHtml(o)+'</button>').join('')+'<p class="answer unit1-reading-feedback" aria-live="polite"></p><p class="small muted">Read the sentence aloud after answering.</p></div>';
   }  if(s===4){
    items=i===0?[
     {title:'Trace and copy the target words',prompt:'Write each word from right to left. Keep the letters connected where appropriate: خانه، کتاب، قلم، آب، نان، غذا، چای.'},
@@ -1128,7 +1130,7 @@ function renderUnit(i){
   }  if(s===8){
    total=examItems.length;idx=Math.min(idx,total-1);
    if(st.examPassed)body='<h3>Lesson Exam · امتحان درس</h3><div class="single-word-card"><div class="single-word-art">🏆</div><span class="pill">Lesson passed</span><h3>Well done!</h3><p>Your score: '+(st.examScore||0)+' / '+total+'</p><p>You have completed all nine stages of this lesson.</p><button type="button" class="next-unit-unlock">'+(i<units.length-1?'Unlock Unit '+(i+2)+' →':'Book 1 completed · Congratulations!')+'</button></div>';
-   else{const q=examItems[idx];body='<h3>Lesson Exam · امتحان درس</h3><p>Answer each question individually. You need at least 4 out of 5 correct to pass.</p><div class="single-word-card"><span class="pill">Question '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'exam'+idx+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'<p class="answer lesson-exam-feedback" aria-live="polite"></p></div>'}
+   else{const q=examItems[idx];body='<h3>Lesson Exam · امتحان درس</h3><p>Answer each question individually. Pass mark: 70%.</p><div class="single-word-card"><span class="pill">Question '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'exam'+idx+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'<p class="answer lesson-exam-feedback" aria-live="polite"></p></div>'}
   }
   const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
   const stepPrev=s>0&&s!==1&&idx>0?'<button type="button" class="secondary item-prev">'+(s===2?'← Previous sentence':'← Previous')+'</button>':'';
@@ -1207,10 +1209,11 @@ function renderUnit(i){
   panel.querySelector('.item-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage()});
   panel.querySelector('.item-next')?.addEventListener('click',()=>{
    if(s===8){const picked=panel.querySelector('input[name="unit'+i+'exam'+idx+'"]:checked');const feedback=panel.querySelector('.lesson-exam-feedback');if(!picked){feedback.textContent='Choose an answer before continuing.';return}if(picked.value===examItems[idx].answer)st.examScore=(st.examScore||0)+1;
-    if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{const n=st.examScore||0;if(n>=Math.ceil(total*.7)){st.examPassed=true;if(!st.done.includes(8))st.done.push(8);feedback.textContent='Passed! Your score: '+n+'/5. This lesson is complete.';saveStages();drawStage();renderUnitMenu()}else{feedback.textContent='You scored '+n+'/5. You need at least 70%. Restart the exam to try again.';st.examScore=0;st.itemIndex=0;saveStages();drawStage();}}return;
+    if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{const n=st.examScore||0;if(n>=Math.ceil(total*.7)){st.examPassed=true;if(!st.done.includes(8))st.done.push(8);feedback.textContent='Passed! Your score: '+n+'/'+total+'. This lesson is complete.';saveStages();drawStage();renderUnitMenu()}else{feedback.textContent='You scored '+n+'/'+total+'. You need at least 70%. Restart the exam to try again.';st.examScore=0;st.itemIndex=0;saveStages();drawStage();}}return;
    }
    if(idx<total-1){st.itemIndex=idx+1;saveStages();drawStage()}else{if(!st.done.includes(s))st.done.push(s);st.current=Math.min(8,s+1);st.itemIndex=0;saveStages();drawStage();panel.scrollIntoView({behavior:'smooth',block:'nearest'})}
   });
+  panel.querySelectorAll('.exam-listen').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word,btn)));
   panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback');feedback.textContent=btn.dataset.answer===btn.dataset.correct?'✓ Correct!':'Not quite. Read the prompt again and try once more.';}));
   panel.querySelectorAll('.listening-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.listening-feedback');feedback.textContent=btn.dataset.choice===btn.dataset.correct?'✓ Correct!':'Listen again, then choose the word you heard.';}));
   panel.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===(i===0?'صبح بخیر':u.correct)?'Correct.':'Try again after reviewing the reading text.'}));
