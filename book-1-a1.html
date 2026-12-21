@@ -460,6 +460,20 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 #unitList .guided-unit .sentence-next{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;margin:12px auto 0;background:#d94691;color:#fff;border:0;border-radius:10px;font-weight:800;cursor:pointer;touch-action:manipulation;position:relative;z-index:5}
 #unitList .guided-unit .sentence-learning-card{display:flex;flex-direction:column;align-items:center;gap:8px}
 #unitList .guided-unit .sentence-next:focus-visible{outline:3px solid #f3a6cd;outline-offset:3px}
+
+/* Sentence lesson card: visual cue, highlighted target word and clear translation */
+#unitList .guided-unit .sentence-learning-card{width:min(100%,900px);max-height:100%;overflow:auto;box-sizing:border-box;padding:clamp(12px,2vw,22px);gap:10px;border:2px solid #f3b4d2;border-radius:22px;background:linear-gradient(145deg,#fff,#fff0f7);box-shadow:0 12px 28px #a52e6812}
+#unitList .guided-unit .sentence-visual{width:clamp(64px,9vw,108px);height:clamp(64px,9vw,108px);display:grid;place-items:center;margin:0 auto;border-radius:20px;background:#ffe4f0;font-size:clamp(42px,6vw,66px)}
+#unitList .guided-unit .sentence-target{width:min(100%,600px);margin:0 auto;gap:12px;padding:10px 16px;background:#ffe5f0;border:1px solid #f3c5d9;border-radius:14px}
+#unitList .guided-unit .sentence-target strong{font-size:clamp(24px,3vw,34px);color:#98285f}
+#unitList .guided-unit .sentence-field{width:100%;padding:8px 10px 2px;box-sizing:border-box}
+#unitList .guided-unit .sentence-dari{font-size:clamp(28px,4vw,43px);line-height:1.75;color:#24152f}
+#unitList .guided-unit .sentence-highlight{color:#d52d88}
+#unitList .guided-unit .sentence-pronunciation{width:min(100%,650px);margin:0 auto;text-align:center;padding:9px 14px;background:#fff7fb;border:1px solid #f0cada;border-radius:13px}
+#unitList .guided-unit .sentence-pronunciation .sentence-roman{font-size:clamp(17px,2vw,22px);font-weight:750;color:#392536;padding:5px;overflow-wrap:anywhere}
+#unitList .guided-unit .sentence-translation{width:min(100%,650px);box-sizing:border-box;margin:0 auto;padding:10px 14px;text-align:center;background:#ffe5f0;border-radius:13px;color:#392536;font-size:clamp(17px,2vw,21px)}
+#unitList .guided-unit .sentence-translation .sentence-english{font-size:clamp(19px,2.2vw,24px);color:#392536;padding:5px}
+@media(max-width:600px){#unitList .guided-unit .sentence-learning-card{gap:7px;padding:10px}#unitList .guided-unit .sentence-visual{width:58px;height:58px;font-size:38px}#unitList .guided-unit .sentence-dari{font-size:clamp(25px,7vw,34px)}#unitList .guided-unit .sentence-target{padding:7px 10px}}
 </style>
 </head>
 <body>
@@ -552,26 +566,26 @@ units[2].v[3]=['قاره','Qaara','Continent'];units[6].v[16]=['سپیده‌د�
 
 const exampleSentences={"سلام":"سلام، دوست من!","سلام علیکم":"سلام علیکم، حال شما چطور است؟","وعلیکم سلام":"وعلیکم سلام، خوش آمدید!","تشکر":"تشکر از کمک شما.","لطفاً":"لطفاً آهسته صحبت کنید.","ببخشید":"ببخشید، یک سؤال دارم.","خداحافظ":"خداحافظ، به امید دیدار!","اسم":"اسم من احمد است.","نام":"نام شما چیست؟","من":"من محصل هستم.","افغانستان":"افغانستان کشور زیبایی است.","هستم":"من از کابل هستم.","محصل":"من محصل هستم.","خوش شدم":"از دیدن شما خوش شدم.","کشور":"افغانستان کشور من است.","شهر":"کابل یک شهر بزرگ است.","قریه":"کاکایم در قریه زندگی می‌کند.","کابل":"من در کابل زندگی می‌کنم.","دری":"من به دری صحبت می‌کنم.","زبان":"دری زبان من است.","یک":"من یک کتاب دارم.","دو":"من دو قلم دارم.","سه":"سه کتاب روی میز است.","چهار":"چهار چوکی در اتاق است.","پنج":"پنج نفر در صنف هستند.","شش":"شش شاگرد در صنف هستند.","هفت":"ساعت هفت بیدار می‌شوم.","هشت":"ساعت هشت به مکتب می‌روم.","نه":"نه کتاب در الماری است.","ده":"ده محصل در صنف هستند.","سن":"سن شما چند است؟","چند":"چند کتاب دارید؟","خانواده":"خانوادهٔ من در کابل زندگی می‌کند.","مادر":"مادر من مهربان است.","پدر":"پدر من معلم است.","برادر":"برادر من محصل است.","خواهر":"خواهر من کتاب می‌خواند.","طفل":"طفل در خانه بازی می‌کند.","دوست":"دوست من دری صحبت می‌کند.","همسایه":"همسایهٔ ما بسیار مهربان است.","خانه":"خانهٔ ما بزرگ است.","اتاق":"اتاق من روشن است.","دروازه":"دروازهٔ خانه بسته است.","کلکین":"کلکین اتاق باز است.","میز":"کتاب روی میز است.","چوکی":"من روی چوکی می‌نشینم.","کتاب":"این کتاب من است.","آشپزخانه":"مادر در آشپزخانه غذا آماده می‌کند.","امروز":"امروز هوا خوب است.","دیروز":"دیروز به بازار رفتم.","فردا":"فردا به مکتب می‌روم.","روز":"امروز روز جمعه است.","هفته":"یک هفته هفت روز دارد.","ساعت":"ساعت چند است؟","دوشنبه":"دوشنبه روز کاری است.","جمعه":"جمعه روز رخصتی است.","آب":"من آب می‌نوشم.","نان":"من نان تازه می‌خورم.","چای":"صبح چای می‌نوشم.","غذا":"غذا آماده است.","برنج":"امروز برنج می‌خوریم.","سیب":"من یک سیب می‌خورم.","کچالو":"کچالو در غذا استفاده می‌شود.","شیر":"طفل شیر می‌نوشد.","بازار":"من به بازار می‌روم.","دکان":"این دکان نزدیک خانه است.","قیمت":"قیمت این کتاب چند است؟","پول":"پول در جیب من است.","ارزان":"این قلم ارزان است.","گران":"آن ساعت گران است.","می‌خواهم":"من یک کتاب می‌خواهم.","کمک":"لطفاً به من کمک کنید.","فهمیدن":"فهمیدن یک زبان تمرین می‌خواهد.","نمی‌فهمم":"ببخشید، من این جمله را نمی‌فهمم.","آهسته":"لطفاً آهسته صحبت کنید.","صحبت کردن":"من دوست دارم دری صحبت کنم.","دوباره":"لطفاً جمله را دوباره بگویید."};
 const unitOneExamples={
-"خانه":{dari:"خانهٔ ما بزرگ است.",roman:"Khāna-ye mā kalān ast.",en:"Our house is big."},
+"خانه":{dari:"خانهٔ من کلان است.",roman:"Khāna-ye man kalān ast.",en:"My house is big."},
 "کتاب":{dari:"این کتاب من است.",roman:"In ketāb-e man ast.",en:"This is my book."},
 "قلم":{dari:"این قلم آبی است.",roman:"In qalam ābi ast.",en:"This pen is blue."},
 "آب":{dari:"من آب می‌نوشم.",roman:"Man āb menūsham.",en:"I drink water."},
 "نان":{dari:"من نان می‌خورم.",roman:"Man nān mekhōram.",en:"I eat bread."},
 "غذا":{dari:"غذا آماده است.",roman:"Ghazā āmāda ast.",en:"The food is ready."},
-"چای":{dari:"مادر چای آماده می‌کند.",roman:"Mādar chāy āmāda mekona.",en:"Mother prepares tea."},
-"دوست":{dari:"دوست من مهربان است.",roman:"Dust-e man mehrabān ast.",en:"My friend is kind."},
-"مادر":{dari:"مادر من در خانه است.",roman:"Mādar-e man dar khāna ast.",en:"My mother is at home."},
-"پدر":{dari:"پدر من به شهر می‌رود.",roman:"Pedar-e man ba shahr merawad.",en:"My father goes to the city."},
-"برادر":{dari:"برادر من شاگرد است.",roman:"Barādar-e man shāgerd ast.",en:"My brother is a student."},
+"چای":{dari:"من چای می‌نوشم.",roman:"Man chāy menūsham.",en:"I drink tea."},
+"دوست":{dari:"او دوست من است.",roman:"U dust-e man ast.",en:"He/She is my friend."},
+"مادر":{dari:"مادر من مهربان است.",roman:"Mādar-e man mehrabān ast.",en:"My mother is kind."},
+"پدر":{dari:"پدر من این‌جا است.",roman:"Pedar-e man injā ast.",en:"My father is here."},
+"برادر":{dari:"برادر من جوان است.",roman:"Barādar-e man jawān ast.",en:"My brother is young."},
 "خواهر":{dari:"خواهر من کتاب می‌خواند.",roman:"Khwāhar-e man ketāb mekhānad.",en:"My sister reads a book."},
 "استاد":{dari:"استاد در مکتب است.",roman:"Ostād dar maktab ast.",en:"The teacher is at school."},
 "شاگرد":{dari:"شاگرد کتاب دارد.",roman:"Shāgerd ketāb dārad.",en:"The student has a book."},
-"مکتب":{dari:"مکتب ما نزدیک خانه است.",roman:"Maktab-e mā nazdik-e khāna ast.",en:"Our school is near the house."},
-"شهر":{dari:"شهر ما کلان است.",roman:"Shahr-e mā kalān ast.",en:"Our city is big."},
+"مکتب":{dari:"مکتب ما نزدیک است.",roman:"Maktab-e mā nazdik ast.",en:"Our school is near."},
+"شهر":{dari:"شهر ما زیبا است.",roman:"Shahr-e mā zebā ast.",en:"Our city is beautiful."},
 "روز":{dari:"امروز روز خوبی است.",roman:"Emroz roz-e khubi ast.",en:"Today is a good day."},
 "شب":{dari:"شب آرام است.",roman:"Shab ārām ast.",en:"The night is quiet."},
-"خوب":{dari:"حال من خوب است.",roman:"Hāl-e man khub ast.",en:"I am well."},
-"کلان":{dari:"این خانه کلان است.",roman:"In khāna kalān ast.",en:"This house is big."}
+"خوب":{dari:"این کتاب خوب است.",roman:"In ketāb khub ast.",en:"This book is good."},
+"کلان":{dari:"خانهٔ ما کلان است.",roman:"Khāna-ye mā kalān ast.",en:"Our house is big."}
 };
 const unitOneReading={
 dariParts:["صبح بخیر! امروز هوا خوب است.","من دوستم را می‌بینم و می‌گویم: سلام، دوست عزیز!","سلام علیکم، حال شما چطور است؟","دوستم جواب می‌دهد: وعلیکم سلام، خوب هستم، تشکر.","من می‌گویم: ببخشید، می‌توانم یک سؤال بپرسم؟","او می‌گوید: بلی، لطفاً بپرسید.","در پایان می‌گویم: بسیار تشکر، خداحافظ، به امید دیدار!"],
@@ -633,7 +647,8 @@ function renderUnit(i){
   if(s===1){
    items=u.v.map(w=>sentenceFor(i,w));
    total=items.length;idx=Math.min(idx,total-1);const x=items[idx],w=u.v[idx];
-   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>Learn how to use each word naturally. Read, listen, understand, then make your own sentence.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="sentence-learning-card"><div class="sentence-count">SENTENCE '+(idx+1)+' OF '+total+'</div><div class="sentence-target"><span class="sentence-target-label">TARGET WORD</span><strong>'+(imageFor[w[0]]||'💬')+' '+w[0]+'</strong><span>'+w[2]+'</span></div><div class="sentence-field"><span class="word-field-label">DARI SENTENCE · جمله دری</span><div class="sentence-dari fa" lang="fa">'+x.dari+'</div></div><div class="sentence-detail-grid"><div class="sentence-detail"><span class="word-field-label">PRONUNCIATION · تلفظ</span>'+(x.roman?'<div class="sentence-roman roman">'+x.roman+'</div>':'<div class="sentence-missing">Pronunciation guide will be added.</div>')+'</div><div class="sentence-detail"><span class="word-field-label">ENGLISH TRANSLATION · ترجمه انگلیسی</span>'+(x.en?'<div class="sentence-english">'+x.en+'</div>':'<div class="sentence-missing">English translation will be added.</div>')+'</div></div><button class="secondary sentence-audio" type="button" data-word="'+x.dari+'">🔊 Listen to the full sentence</button><button class="sentence-next" type="button">'+(idx<total-1?'Next sentence →':'Finish sentences & continue →')+'</button></article><div class="sentence-task"><b>Try it yourself</b><p>Make a new Dari sentence using <strong>'+w[0]+'</strong> ('+w[2]+').</p></div>';
+   const highlightedSentence=x.dari.replace(w[0],'<strong class="sentence-highlight">'+w[0]+'</strong>');
+   body='<h3>Words in Sentences · واژه‌ها در جمله</h3><p>See the word, read it in a sentence, listen and understand its meaning.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label><div class="word-progress"><span style="width:'+((idx+1)/total*100)+'%"></span></div><article class="sentence-learning-card"><div class="sentence-count">WORD '+(idx+1)+' OF '+total+'</div><div class="sentence-visual" aria-hidden="true">'+(imageFor[w[0]]||'💬')+'</div><div class="sentence-target"><span class="sentence-target-label">TARGET WORD</span><strong>'+w[0]+'</strong><span>'+w[2]+'</span></div><div class="sentence-field"><span class="word-field-label">DARI SENTENCE · جمله دری</span><div class="sentence-dari fa" lang="fa">'+highlightedSentence+'</div></div><div class="sentence-pronunciation"><span class="word-field-label">SENTENCE PRONUNCIATION · تلفظ جمله</span><div class="sentence-roman roman">'+x.roman+'</div></div><div class="sentence-translation"><span class="word-field-label">ENGLISH TRANSLATION · ترجمه انگلیسی</span><div class="sentence-english">'+x.en+'</div></div><button class="secondary sentence-audio" type="button" data-word="'+x.dari+'">🔊 Listen to sentence</button><button class="sentence-next" type="button">'+(idx<total-1?'Next word →':'Finish sentences & continue →')+'</button></article>';
   }
   if(s===2){
    const full=i===0?unitOneReading.dari:u.read,fullEn=i===0?unitOneReading.en:u.readEn;
