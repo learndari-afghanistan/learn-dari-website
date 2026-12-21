@@ -108,6 +108,7 @@ function init(){
  progress();updateContinueLinks();calendar();activity();starredWords();taskSetup();courses();filters();profile();mobileMenu();language();
  $("#starredToggle").addEventListener("click",()=>{$("#starredEditor").hidden=!$("#starredEditor").hidden});
  $("#closeStarred").addEventListener("click",()=>{$("#starredEditor").hidden=true});
+ $("#studyStarred").addEventListener("click",event=>{const selected=safeRead(STAR_KEY,[]);if(!selected.length){event.preventDefault();$("#starredEditor").hidden=false;$("#starredEditor").scrollIntoView({behavior:"smooth",block:"nearest"});}});
  $("#restartFlashcards").addEventListener("click",()=>{location.href="book-1-a1.html?unit=1&stage=0&restart=1"});
 }
 document.addEventListener("DOMContentLoaded",init);
