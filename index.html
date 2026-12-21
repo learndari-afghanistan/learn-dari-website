@@ -6,14 +6,35 @@
 <title>Learn Dari | Afghan Dari for Everyone</title>
 <style>
 :root{--ink:#172b36;--muted:#5d7078;--teal:#087f75;--mint:#e9f5f1;--gold:#e9b75b;--paper:#fbfcfa;--line:#e3ebe7;--white:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--paper);color:var(--ink)}header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px max(5vw,18px);background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.brand{font-size:22px;font-weight:850;color:var(--teal);white-space:nowrap}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{font-size:14px;color:var(--ink);text-decoration:none;font-weight:650}a:hover{color:var(--teal)}.hero{padding:70px max(7vw,22px);background:linear-gradient(120deg,#e7f5ef,#f8f4e8);display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}.eyebrow{color:var(--teal);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}h1{font-size:clamp(38px,5vw,62px);line-height:1.1;margin:12px 0}h2{font-size:clamp(26px,3vw,34px);margin:0 0 8px}h3{margin:8px 0}.muted,p{color:var(--muted)}.hero-art,.card,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}.hero-art{text-align:center;box-shadow:0 15px 40px #1b51451a}.dari{font-size:62px;color:var(--teal);direction:rtl}.btn,button{background:var(--teal);color:white;border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.btn{display:inline-block;text-decoration:none}.btn.secondary,button.secondary{background:var(--mint);color:var(--teal)}button:focus,input:focus,select:focus{outline:3px solid #e9b75b}.section{padding:50px max(7vw,22px);scroll-margin-top:80px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.card{padding:20px}.tag{display:inline-block;background:var(--mint);color:var(--teal);padding:3px 10px;border-radius:30px;font-size:12px;font-weight:800}.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}.lesson{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.phrase{font-size:23px;direction:rtl;text-align:right;color:var(--teal);font-weight:750}.pron{font-weight:700;color:#9a6a16}.meaning{font-weight:650}.item{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:10px;align-items:center}.item .fa{font-size:20px;direction:rtl;text-align:right}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select,input{padding:12px;border:1px solid #cbd8d2;border-radius:9px;font:inherit;background:white}.toolbar input{flex:1;min-width:190px}.quiz{background:#f0f6f3;border-radius:16px;padding:22px;margin:20px 0}.option{display:block;width:100%;text-align:left;margin:8px 0;background:white;color:var(--ink);border:1px solid #cbd8d2}.feedback{font-weight:750;min-height:26px}.dialogue{display:grid;gap:10px}.bubble{padding:12px 15px;border-radius:13px;background:#eef6f2;max-width:85%}.bubble.right{margin-left:auto;background:#f8f0df}.small{font-size:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.progress{height:9px;background:#e3ebe7;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);width:0}footer{padding:30px;text-align:center;background:#172b36;color:#e5efeb}footer p{color:#d5e1dc}@media(max-width:760px){header{align-items:flex-start;flex-direction:column}nav{gap:10px}.hero{grid-template-columns:1fr;padding-top:45px}.cards,.lesson-grid,.two{grid-template-columns:1fr}.item{grid-template-columns:1fr 1fr}.item button{justify-self:start}}
+
+/* Version 3: learner progress and flashcards */
+.progress-dashboard{background:#eaf4ef;border:1px solid #d5e6dc;border-radius:16px;padding:20px;margin:20px 0}
+.progress-dashboard .progress{height:12px;background:#d7e5dd}
+.progress-dashboard .progress span{transition:width .25s ease}
+.lesson-status{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.lesson-status button{font-size:13px;padding:8px 12px}
+.lesson-status .done-label{font-size:13px;color:var(--teal);font-weight:750}
+.flashcard{max-width:620px;margin:18px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center;min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.flashcard .flash-dari{font-size:38px;direction:rtl;color:var(--teal);font-weight:800}
+.flashcard .flash-answer{font-size:19px;font-weight:750}
+.flash-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
 </style>
 </head>
 <body>
-<header><div class="brand">Learn Dari 🌍</div><nav><a href="#courses">Courses</a><a href="#vocabulary">Vocabulary</a><a href="#grammar">Grammar</a><a href="#practice">Practice</a><a href="#culture">Culture</a></nav></header>
+<header><div class="brand">Learn Dari 🌍</div><nav><a href="#courses">Courses</a><a href="#vocabulary">Vocabulary</a><a href="#grammar">Grammar</a><a href="#practice">Practice</a><a href="#my-progress">My progress</a><a href="#culture">Culture</a></nav></header>
 <main>
 <section class="hero"><div><div class="eyebrow">Afghan Dari • Learn step by step</div><h1>Connect with Afghanistan through language.</h1><p>Learn Afghan Dari with structured beginner lessons, everyday expressions, English translations, pronunciation written in English letters, and interactive practice.</p><a class="btn" href="#courses">Start learning</a></div><div class="hero-art"><div class="dari">سلام، خوش آمدید</div><h2>Welcome to Learn Dari</h2><p>From your first words to everyday conversations.</p><span class="tag">A1 · A2 · Practice</span></div></section>
 <section class="section" id="courses"><div class="eyebrow">Learning paths</div><h2>Structured courses</h2><p>Choose a level and work through the lessons in order.</p><div class="cards"><article class="card"><span class="tag">Beginner · A1</span><h3>First steps</h3><p>Alphabet and sounds, greetings, introductions, numbers, family, common objects and simple sentences.</p><a class="btn" href="#a1">Open A1 lessons</a></article><article class="card"><span class="tag">Elementary · A2</span><h3>Everyday Dari</h3><p>Daily routines, shopping, directions, food, time, health, past and future plans.</p><a class="btn" href="#a2">Open A2 lessons</a></article><article class="card"><span class="tag">Practice</span><h3>Check your progress</h3><p>Vocabulary checks, sentence building and a mixed-level quiz with instant feedback.</p><a class="btn" href="#practice">Start practice</a></article></div></section>
-<section class="section" id="a1"><div class="eyebrow">Level A1</div><h2>Beginner course</h2><p>Learn these core topics. Each item includes Dari script, an English-letter pronunciation guide, and its English meaning.</p><div class="lesson-grid">
+
+<section class="section" id="my-progress">
+<div class="eyebrow">Your learning journey</div><h2>My learning progress</h2>
+<p>Your completed lessons are saved in this browser on this device.</p>
+<div class="progress-dashboard">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong id="progressText">0 of 8 lessons completed</strong><strong id="progressPercent">0%</strong></div>
+<div class="progress" style="margin-top:12px"><span id="overallProgress"></span></div>
+<p class="small" id="progressMessage">Complete a lesson and your progress will appear here.</p>
+<button class="secondary" id="resetProgress" type="button">Reset progress</button>
+</div></section>\n<section class="section" id="a1"><div class="eyebrow">Level A1</div><h2>Beginner course</h2><p>Learn these core topics. Each item includes Dari script, an English-letter pronunciation guide, and its English meaning.</p><div class="lesson-grid">
 <article class="lesson"><span class="tag">Lesson 1</span><h3>Greetings and polite expressions</h3><div class="phrase">سلام</div><div class="pron">Salaam</div><div class="meaning">Hello</div><hr><div class="phrase">صبح بخیر</div><div class="pron">Sobh bekhair</div><div class="meaning">Good morning</div><hr><div class="phrase">شب بخیر</div><div class="pron">Shab bekhair</div><div class="meaning">Good night</div><hr><div class="phrase">تشکر</div><div class="pron">Tashakor</div><div class="meaning">Thank you</div><hr><div class="phrase">لطفاً</div><div class="pron">Lotfan</div><div class="meaning">Please</div><hr><div class="phrase">خداحافظ</div><div class="pron">Khoda hafez</div><div class="meaning">Goodbye</div></article>
 <article class="lesson"><span class="tag">Lesson 2</span><h3>Introducing yourself</h3><div class="phrase">اسم من ... است.</div><div class="pron">Esm-e man ... ast.</div><div class="meaning">My name is ...</div><hr><div class="phrase">نام شما چیست؟</div><div class="pron">Naam-e shoma chist?</div><div class="meaning">What is your name?</div><hr><div class="phrase">من از افغانستان هستم.</div><div class="pron">Man az Afghanistan hastam.</div><div class="meaning">I am from Afghanistan.</div><hr><div class="phrase">خوش شدم.</div><div class="pron">Khosh shodam.</div><div class="meaning">Nice to meet you.</div><hr><div class="phrase">من محصل هستم.</div><div class="pron">Man mohasel hastam.</div><div class="meaning">I am a student.</div></article>
 <article class="lesson"><span class="tag">Lesson 3</span><h3>Numbers 1–10</h3><div class="phrase">یک، دو، سه، چهار، پنج</div><div class="pron">Yak, do, se, chahaar, panj</div><div class="meaning">One, two, three, four, five</div><hr><div class="phrase">شش، هفت، هشت، نه، ده</div><div class="pron">Shash, haft, hasht, noh, dah</div><div class="meaning">Six, seven, eight, nine, ten</div></article>
@@ -57,5 +78,55 @@ function speak(text){if(!('speechSynthesis'in window)){alert('Speech playback is
 const questions=[['What does سلام mean?',['Goodbye','Hello','Thank you'],'Hello'],['How do you say “Water”?',['آب','نان','چای'],'آب'],['What does مادر mean?',['Father','Sister','Mother'],'Mother'],['What is the meaning of فردا?',['Yesterday','Tomorrow','Today'],'Tomorrow'],['What does کتاب mean?',['Book','Pen','Table'],'Book'],['How do you say “Thank you”?',['لطفاً','تشکر','خداحافظ'],'تشکر'],['What does بازار mean?',['School','Market','Hospital'],'Market'],['What does دوست mean?',['Friend','Teacher','Child'],'Friend'],['What is the meaning of خوب?',['Bad','Small','Good / Well'],'Good / Well'],['How do you say “Where”?',['چرا','کجا','چه'],'کجا'],['What does نان mean?',['Bread','Rice','Milk'],'Bread'],['What does دیروز mean?',['Tomorrow','Now','Yesterday'],'Yesterday']];
 let qi=0,score=0,answered=false;function showQ(){const q=questions[qi];document.getElementById('qnum').textContent='Question '+(qi+1)+' of '+questions.length;document.getElementById('question').textContent=q[0];document.getElementById('feedback').textContent='';document.getElementById('score').textContent='Score: '+score;document.getElementById('bar').style.width=(qi/questions.length*100)+'%';document.getElementById('options').innerHTML=q[1].map(o=>'<button class="option">'+o+'</button>').join('');answered=false;document.querySelectorAll('.option').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=b.textContent===q[2];if(ok)score++;document.getElementById('feedback').textContent=ok?'Correct! Well done.':'Not quite. Correct answer: '+q[2];document.getElementById('score').textContent='Score: '+score;document.querySelectorAll('.option').forEach(x=>x.disabled=true)})}
 document.getElementById('next').onclick=()=>{if(qi<questions.length-1){qi++;showQ()}else{document.getElementById('question').textContent='Quiz complete!';document.getElementById('options').innerHTML='';document.getElementById('feedback').textContent='Your score: '+score+' / '+questions.length;document.getElementById('bar').style.width='100%';document.getElementById('next').textContent='Quiz finished'}};document.getElementById('restart').onclick=()=>{qi=0;score=0;document.getElementById('next').textContent='Next question';showQ()};showQ();
-</script>
+
+/* Lesson completion is stored locally on the learner's device. */
+(function(){
+ const lessonCards=[...document.querySelectorAll('#a1 .lesson,#a2 .lesson')];
+ const storageKey='learndari_completed_lessons_v3';
+ let completed=[];
+ try{completed=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(completed))completed=[]}catch(e){completed=[]}
+ lessonCards.forEach((card,index)=>{
+   const status=document.createElement('div');status.className='lesson-status';
+   const label=document.createElement('span');label.className='done-label';
+   const button=document.createElement('button');button.type='button';button.className='secondary';
+   status.append(label,button);card.appendChild(status);
+   function paint(){const done=completed.includes(index);label.textContent=done?'✓ Lesson completed':'Not completed yet';button.textContent=done?'Mark as not done':'Mark lesson complete';button.setAttribute('aria-pressed',String(done))}
+   button.addEventListener('click',()=>{
+     if(completed.includes(index))completed=completed.filter(x=>x!==index);else completed.push(index);
+     try{localStorage.setItem(storageKey,JSON.stringify(completed))}catch(e){}
+     paint();updateProgress();
+   });paint();
+ });
+ function updateProgress(){
+   const count=completed.filter(x=>Number.isInteger(x)&&x>=0&&x<lessonCards.length).length;
+   const percent=Math.round(count/lessonCards.length*100);
+   document.getElementById('progressText').textContent=count+' of '+lessonCards.length+' lessons completed';
+   document.getElementById('progressPercent').textContent=percent+'%';
+   document.getElementById('overallProgress').style.width=percent+'%';
+   document.getElementById('progressMessage').textContent=count===lessonCards.length?'Excellent work! You have completed all current A1 and A2 lessons.':count===0?'Complete a lesson and your progress will appear here.':'Keep going. A little practice every day adds up.';
+ }
+ updateProgress();
+ document.getElementById('resetProgress').addEventListener('click',()=>{
+   if(!confirm('Reset all lesson completion marks on this device?'))return;
+   completed=[];try{localStorage.removeItem(storageKey)}catch(e){}
+   lessonCards.forEach(card=>{const b=card.querySelector('.lesson-status button');if(b)b.click()});
+   completed=[];try{localStorage.removeItem(storageKey)}catch(e){}
+   lessonCards.forEach(card=>{const s=card.querySelector('.lesson-status');if(s){s.querySelector('.done-label').textContent='Not completed yet';s.querySelector('button').textContent='Mark lesson complete';s.querySelector('button').setAttribute('aria-pressed','false')}});
+   updateProgress();
+ });
+ const cards=[
+  ['سلام','Salaam','Hello'],['تشکر','Tashakor','Thank you'],['لطفاً','Lotfan','Please'],['آب','Aab','Water'],['نان','Naan','Bread'],['دوست','Dost','Friend'],['کتاب','Ketaab','Book'],['بازار','Baazaar','Market'],['فردا','Fardaa','Tomorrow'],['خوب','Khub','Good / Well'],['کجا','Kojaa','Where'],['خانواده','Khaanewada','Family']
+ ];
+ let cardIndex=0,shown=false;
+ function paintCard(){
+  const c=cards[cardIndex];document.getElementById('flashIndex').textContent='Card '+(cardIndex+1)+' of '+cards.length;
+  document.getElementById('flashDari').textContent=c[0];document.getElementById('flashPron').textContent=c[1];
+  document.getElementById('flashMeaning').textContent=c[2];document.getElementById('flashMeaning').hidden=!shown;
+  document.getElementById('revealFlash').textContent=shown?'Hide English meaning':'Show English meaning';
+ }
+ document.getElementById('revealFlash').addEventListener('click',()=>{shown=!shown;paintCard()});
+ document.getElementById('nextFlash').addEventListener('click',()=>{cardIndex=(cardIndex+1)%cards.length;shown=false;paintCard()});
+ paintCard();
+})();
+\n</script>
 </body></html>
