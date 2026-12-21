@@ -506,6 +506,90 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 #unitList .guided-unit .sentence-pronunciation .sentence-roman,#unitList .guided-unit .sentence-translation .sentence-english{font-size:14px}
 #unitList .guided-unit .sentence-navigation button{min-width:0;flex:1}
 }
+
+/* FIX: prevent sentence lesson controls and options from being clipped */
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card){
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  padding:12px!important;
+  box-sizing:border-box!important;
+}
+#unitList .guided-unit .stage-panel:has(.sentence-learning-card) > *{
+  flex:0 0 auto!important;
+}
+#unitList .guided-unit .sentence-learning-card{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:min(100%,820px)!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  margin:0 auto!important;
+  box-sizing:border-box!important;
+  align-items:stretch!important;
+  gap:10px!important;
+}
+#unitList .guided-unit .sentence-topline,
+#unitList .guided-unit .sentence-field,
+#unitList .guided-unit .sentence-info-grid,
+#unitList .guided-unit .sentence-controls{
+  flex:0 0 auto!important;
+  min-height:0!important;
+}
+#unitList .guided-unit .sentence-info-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+#unitList .guided-unit .sentence-controls{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:9px!important;
+  margin-top:4px!important;
+}
+#unitList .guided-unit .sentence-audio{
+  display:inline-flex!important;
+  align-self:center!important;
+  visibility:visible!important;
+  opacity:1!important;
+  min-height:42px!important;
+}
+#unitList .guided-unit .sentence-navigation{
+  display:flex!important;
+  width:100%!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+}
+#unitList .guided-unit .sentence-navigation button{
+  display:inline-flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  flex:1 1 0!important;
+  min-width:0!important;
+  min-height:44px!important;
+  margin:0!important;
+}
+#unitList .guided-unit .sentence-navigation .sentence-prev:disabled{
+  opacity:.45!important;
+}
+@media(max-width:600px){
+  #unitList .guided-unit .stage-panel:has(.sentence-learning-card){padding:9px!important;gap:8px!important}
+  #unitList .guided-unit .sentence-learning-card{padding:10px!important;gap:8px!important}
+  #unitList .guided-unit .sentence-info-grid{grid-template-columns:1fr!important;gap:7px!important}
+  #unitList .guided-unit .sentence-pronunciation,
+  #unitList .guided-unit .sentence-translation{width:100%!important}
+  #unitList .guided-unit .sentence-navigation button{font-size:13px!important;padding:9px 7px!important}
+}
+
 </style>
 </head>
 <body>
