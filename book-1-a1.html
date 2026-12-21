@@ -296,6 +296,51 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #unitList .guided-unit .stage-pron-toggle{display:inline-flex;align-items:center;gap:7px;margin:4px 0 7px;padding:6px 10px;border:1px solid #d5e5da;border-radius:9px;background:#eef7f1;color:#244b39;font-size:12px;font-weight:700}
 #unitList .guided-unit .stage-pron-toggle input{width:17px;height:17px;margin:0;accent-color:#087f75}
 @media(max-width:600px){#unitList .guided-unit .stage-panel{overflow-y:auto!important}#unitList .guided-unit .stage-panel .single-word-card{min-height:165px;padding:12px!important}#unitList .guided-unit .single-word-dari{font-size:clamp(32px,9vw,44px)!important}}
+
+/* Final vocabulary-card layout: all three learning fields stay visible */
+#unitList .guided-unit .stage-panel{overflow-y:auto!important;overflow-x:hidden!important;justify-content:flex-start!important}
+#unitList .guided-unit .stage-panel .word-learning-card{
+ width:min(100%,760px);height:auto;min-height:0;max-height:none!important;
+ flex:0 0 auto;overflow:visible!important;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:12px;padding:clamp(16px,2.4vw,28px)!important;
+}
+#unitList .guided-unit .word-learning-card .word-field-label{
+ display:block;color:#526b5d;font-size:12px;font-weight:800;letter-spacing:.02em;
+ text-transform:uppercase;line-height:1.35;margin-bottom:5px
+}
+#unitList .guided-unit .word-learning-card .single-word-dari{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#123f35!important;font-size:clamp(38px,6vw,58px)!important;
+ line-height:1.55!important;min-height:1.55em;margin:0 auto 5px
+}
+#unitList .guided-unit .word-detail-grid{
+ width:min(100%,620px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px auto
+}
+#unitList .guided-unit .word-detail{
+ min-width:0;padding:13px 15px;border:1px solid #dce9e0;border-radius:13px;
+ background:#f5faf6;text-align:center;display:flex;flex-direction:column;justify-content:center
+}
+#unitList .guided-unit .word-detail .word-field-label{font-size:11px;margin-bottom:8px}
+#unitList .guided-unit .word-detail .single-word-roman{
+ display:inline-block!important;visibility:visible!important;opacity:1!important;
+ color:#76500b!important;background:#fff5df;border:1px solid #e8d5a5;
+ border-radius:9px;padding:8px 10px;margin:0 auto;font-size:clamp(15px,1.8vw,19px);
+ line-height:1.4;font-weight:750;overflow-wrap:anywhere
+}
+#unitList .guided-unit .word-detail .single-word-meaning{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%;margin:0;padding:8px 10px;background:#e8f3ec;border-radius:9px;
+ color:#214b38;font-size:clamp(15px,1.7vw,18px);line-height:1.45;font-weight:750;
+ overflow-wrap:anywhere
+}
+#unitList .guided-unit .word-learning-card .word-audio{min-height:42px;padding:9px 18px}
+#unitList .guided-unit .stage-pron-toggle{cursor:pointer}
+@media(max-width:600px){
+ #unitList .guided-unit .word-detail-grid{grid-template-columns:1fr;gap:8px}
+ #unitList .guided-unit .word-detail{padding:10px 12px}
+ #unitList .guided-unit .word-learning-card{gap:8px;padding:13px!important}
+ #unitList .guided-unit .word-learning-card .single-word-dari{font-size:clamp(38px,11vw,52px)!important}
+}
 </style>
 </head>
 <body>
@@ -430,7 +475,7 @@ function renderUnit(i){
   let body='';
   if(s===0){
    const wi=Math.max(0,Math.min(st.wordIndex,u.v.length-1)),w=u.v[wi];
-   body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>Learn each word before moving to the next one.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label></div><span class="pill">Word '+(wi+1)+' of '+u.v.length+'</span></div><div class="word-progress"><span style="width:'+((wi+1)/u.v.length*100)+'%"></span></div><article class="single-word-card"><div class="single-word-art">'+(imageFor[w[0]]||'📘')+'</div><div class="single-word-dari fa" lang="fa">'+w[0]+'</div><div class="single-word-roman roman">'+w[1]+'</div><div class="single-word-meaning">'+w[2]+'</div><button class="secondary word-audio" type="button" data-word="'+w[0]+'">🔊 Listen to word</button></article><div class="word-navigation">'+(wi>0?'<button type="button" class="secondary word-prev">← Previous word</button>':'<span></span>')+'<button type="button" class="word-next">'+(wi===u.v.length-1?'Finish Words & unlock next section':'Next word →')+'</button></div><p class="word-reminder">📌 <b>Remember:</b> Complete all '+u.v.length+' words in this section. Only then will “Words in Sentences” become available.</p>';
+   body='<div class="words-heading"><div><h3>Words · واژه‌ها</h3><p>Study the Dari word, pronunciation and English meaning.</p><label class="stage-pron-toggle"><input class="stage-roman-toggle" type="checkbox" checked> Show pronunciation</label></div><span class="pill">Word '+(wi+1)+' of '+u.v.length+'</span></div><div class="word-progress"><span style="width:'+((wi+1)/u.v.length*100)+'%"></span></div><article class="single-word-card word-learning-card"><div class="single-word-art">'+(imageFor[w[0]]||'📘')+'</div><div class="word-field-label">Dari word · واژه دری</div><div class="single-word-dari fa" lang="fa">'+w[0]+'</div><div class="word-detail-grid"><div class="word-detail pronunciation-detail"><span class="word-field-label">Pronunciation · تلفظ</span><div class="single-word-roman roman">'+w[1]+'</div></div><div class="word-detail meaning-detail"><span class="word-field-label">English meaning · معنی انگلیسی</span><div class="single-word-meaning">'+w[2]+'</div></div></div><button class="secondary word-audio" type="button" data-word="'+w[0]+'">🔊 Listen to pronunciation</button></article><div class="word-navigation">'+(wi>0?'<button type="button" class="secondary word-prev">← Previous word</button>':'<span></span>')+'<button type="button" class="word-next">'+(wi===u.v.length-1?'Finish Words & unlock next section':'Next word →')+'</button></div><p class="word-reminder">📌 <b>Remember:</b> Complete all '+u.v.length+' words in this section. Only then will “Words in Sentences” become available.</p>';
   }
   let items=[],idx=Math.max(0,st.itemIndex||0),total=1;
   if(s===1){
