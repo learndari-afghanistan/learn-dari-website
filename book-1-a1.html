@@ -1030,6 +1030,159 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 #unitList .guided-unit .stage-next:hover{background:#a33d73!important}
 #unitList .guided-unit .item-next:disabled{background:#e8dce3!important;color:#8b7782!important}
 
+
+/* Section 4: release the fixed-height lesson frame so feedback and controls never collapse or sit under the footer. */
+#unitList .guided-unit.reading-practice-active{
+ height:auto!important;
+ min-height:calc(100svh - 112px)!important;
+ max-height:none!important;
+ overflow:visible!important;
+}
+#unitList .guided-unit.reading-practice-active .stage-sections,
+#unitList .guided-unit.reading-practice-active .stage-panel{
+ min-height:0!important;
+ height:auto!important;
+ max-height:none!important;
+ overflow:visible!important;
+}
+#unitList .guided-unit.reading-practice-active .stage-panel{
+ flex:0 0 auto!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:flex-start!important;
+ gap:8px;
+ padding:clamp(14px,2.4vw,26px)!important;
+}
+#unitList .guided-unit.reading-practice-active .reading-practice-card{
+ flex:0 0 auto!important;
+ width:100%!important;
+ max-width:780px!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+ margin:8px auto 12px!important;
+ padding:clamp(14px,2.4vw,24px)!important;
+}
+#unitList .guided-unit.reading-practice-active .reading-practice-options{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:12px!important;
+ width:100%!important;
+ max-width:680px!important;
+ margin:16px auto!important;
+ align-items:stretch!important;
+}
+#unitList .guided-unit.reading-practice-active .reading-practice-options button{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:52px!important;
+ height:auto!important;
+ padding:12px 16px!important;
+ margin:0!important;
+ text-align:center!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+ flex:0 0 auto!important;
+ cursor:pointer!important;
+}
+#unitList .guided-unit.reading-practice-active .unit1-reading-answer.is-correct{
+ background:#e2f4ec!important;
+ color:#17634f!important;
+ border:1px solid #82c5ae!important;
+}
+#unitList .guided-unit.reading-practice-active .unit1-reading-answer.is-wrong{
+ background:#fde8ee!important;
+ color:#9e294d!important;
+ border:1px solid #e8a0b5!important;
+}
+#unitList .guided-unit.reading-practice-active .stage-actions{
+ display:flex!important;
+ flex:0 0 auto!important;
+ flex-direction:row!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:10px!important;
+ width:100%!important;
+ max-width:780px!important;
+ min-height:60px!important;
+ height:auto!important;
+ overflow:visible!important;
+ margin:12px auto 24px!important;
+ padding:16px 8px 8px!important;
+ border-top:1px solid #eadde5!important;
+}
+#unitList .guided-unit.reading-practice-active .stage-actions button,
+#unitList .guided-unit.reading-practice-active .stage-actions .item-prev,
+#unitList .guided-unit.reading-practice-active .stage-actions .item-next,
+#unitList .guided-unit.reading-practice-active .stage-actions .stage-next{
+ display:inline-flex!important;
+ flex:0 1 auto!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:auto!important;
+ min-width:150px!important;
+ max-width:100%!important;
+ min-height:46px!important;
+ height:auto!important;
+ padding:10px 18px!important;
+ margin:0!important;
+ border-radius:10px!important;
+ text-align:center!important;
+ line-height:1.35!important;
+ white-space:normal!important;
+ overflow:visible!important;
+ cursor:pointer!important;
+ writing-mode:horizontal-tb!important;
+}
+#unitList .guided-unit.reading-practice-active .stage-actions .stage-next{
+ background:#b84d83!important;
+ color:#fff!important;
+}
+#unitList .guided-unit.reading-practice-active .stage-actions .stage-next:hover{
+ background:#a33d73!important;
+}
+#unitList .guided-unit.reading-practice-active .stage-actions button:disabled{
+ opacity:.45!important;
+ cursor:not-allowed!important;
+}
+@media(max-width:700px){
+ #unitList .guided-unit.reading-practice-active{
+  height:auto!important;
+  min-height:calc(100svh - 100px)!important;
+  padding-bottom:18px!important;
+ }
+ #unitList .guided-unit.reading-practice-active .reading-practice-options{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:9px!important;
+  max-width:100%!important;
+ }
+ #unitList .guided-unit.reading-practice-active .reading-practice-options button{
+  width:100%!important;
+  min-height:48px!important;
+ }
+ #unitList .guided-unit.reading-practice-active .stage-actions{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:9px!important;
+  margin:12px auto 28px!important;
+  padding:14px 0 12px!important;
+ }
+ #unitList .guided-unit.reading-practice-active .stage-actions button,
+ #unitList .guided-unit.reading-practice-active .stage-actions .item-prev,
+ #unitList .guided-unit.reading-practice-active .stage-actions .item-next,
+ #unitList .guided-unit.reading-practice-active .stage-actions .stage-next{
+  width:100%!important;
+  min-width:0!important;
+  min-height:48px!important;
+  flex:0 0 auto!important;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -1198,6 +1351,7 @@ function renderUnit(i){
  function drawStage(){
   st.current=Number.isInteger(st.current)?Math.max(0,Math.min(8,st.current)):0;
   const s=st.current;
+  el.classList.toggle('reading-practice-active',s===3);
   el.querySelectorAll('[data-stage-container]').forEach((section,j)=>{section.hidden=j!==s;if(j!==s)section.replaceChildren();});
   const panel=el.querySelector('[data-stage-container="'+s+'"]');
   panel.dataset.stageIndex=String(s);
@@ -1284,7 +1438,7 @@ function renderUnit(i){
   const stepPrev=s>0&&s!==1&&idx>0?'<button type="button" class="secondary item-prev">'+(s===2?'← Previous sentence':'← Previous')+'</button>':'';
   const stepNext=s>0&&s!==1&&s!==2&&!(s===3&&idx===total-1&&st.done.includes(3))&&(s<8||(s===8&&!st.examPassed))?'<button type="button" class="item-next" '+((s===3&&st.readingPracticeAnswers[idx]!==true)||(s===4&&!String((st.writingAnswers||{})[String(s)+':'+String(idx)]||'').trim())||(s===5&&st.listeningAnswers[idx]!==true)||(s===7&&st.practiceAnswers[idx]!==true)?'disabled':'')+'>'+(s===3?(idx<total-1?'Next Exercise →':'Complete Reading Practice ✓'):s===8?(idx<total-1?'Next question →':'Submit exam →'):idx<total-1?'Next →':'Complete section & continue →')+'</button>':'';
   el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';el.querySelectorAll('.stage-tab').forEach((btn,j)=>{btn.classList.toggle('finished',st.done.includes(j));if(st.done.includes(j)&&!btn.querySelector('b'))btn.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');});
-  const sectionNext=(s===2||s===3&&st.done.includes(3))?'<button type="button" class="stage-next">'+(s===3?'Continue to Writing →':'Next section →')+'</button>':'';
+  const sectionNext=(s===2||s===3&&st.done.includes(3))?'<button type="button" class="stage-next">'+(s===3?'Finish Section 4 / Continue to Writing →':'Next section →')+'</button>':'';
   panel.innerHTML=body+'<div class="stage-actions">'+previous+stepPrev+stepNext+sectionNext+(s===8&&st.examPassed?'<span class="pill">Lesson passed ✓</span>':'')+'</div>';panel.dataset.stageIndex=String(s);if(s===2&&!panel.querySelector('.unified-reading-card')){panel.innerHTML='<article class="single-word-card unified-reading-card"><h3>خوانش متن · Reading Text</h3><p>The reading passage could not be displayed. Please reload this lesson.</p></article>';console.error('Reading Text stage rendered without its unified card.');}
   const writingArea=panel.querySelector('textarea');
   if(writingArea){
@@ -1368,7 +1522,7 @@ function renderUnit(i){
   panel.querySelectorAll('.exam-listen').forEach(btn=>btn.addEventListener('click',()=>say(btn.dataset.word,btn)));
   panel.querySelectorAll('.exam-option input').forEach(input=>input.addEventListener('change',()=>{const feedback=panel.querySelector('.lesson-exam-feedback');if(feedback)feedback.textContent='Answer selected. Press '+(idx<total-1?'Next question':'Submit exam')+' to continue.';}));
   if(s===5){const listenButton=panel.querySelector('.listening-play');if(listenButton)listenButton.addEventListener('click',()=>{if(i!==0||idx>=u.v.length){st.listeningAnswers[idx]=true;saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;const feedback=panel.querySelector('.listening-feedback');if(feedback)feedback.textContent='✓ Listening completed.';}});}
-  panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback'),buttons=[...panel.querySelectorAll('.unit1-reading-answer')],correct=btn.dataset.answer===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.answer===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.readingPracticeAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';if(idx===total-1){if(!st.done.includes(3))st.done.push(3);saveStages();el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';const tab=el.querySelector('.stage-tab[data-stage="3"]');if(tab){tab.classList.add('finished');if(!tab.querySelector('b'))tab.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');}const actions=panel.querySelector('.stage-actions');if(actions&&!actions.querySelector('.stage-next')){const next=document.createElement('button');next.type='button';next.className='stage-next';next.textContent='Continue to Writing →';next.addEventListener('click',()=>{st.current=4;st.itemIndex=0;saveStages();drawStage();});actions.appendChild(next);}}else{saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}}else{btn.classList.add('is-wrong');feedback.textContent='✕ Try again. تلاش دوباره کنید.';}}));
+  panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback'),buttons=[...panel.querySelectorAll('.unit1-reading-answer')],correct=btn.dataset.answer===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.answer===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.readingPracticeAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';if(idx===total-1){if(!st.done.includes(3))st.done.push(3);saveStages();el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';const tab=el.querySelector('.stage-tab[data-stage="3"]');if(tab){tab.classList.add('finished');if(!tab.querySelector('b'))tab.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');}const actions=panel.querySelector('.stage-actions');if(actions&&!actions.querySelector('.stage-next')){const next=document.createElement('button');next.type='button';next.className='stage-next';next.textContent='Finish Section 4 / Continue to Writing →';next.addEventListener('click',()=>{st.current=4;st.itemIndex=0;saveStages();drawStage();});actions.appendChild(next);}}else{saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}}else{btn.classList.add('is-wrong');feedback.textContent='✕ Try again. تلاش دوباره کنید.';}}));
   panel.querySelectorAll('.listening-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.listening-feedback'),buttons=[...panel.querySelectorAll('.listening-choice')],correct=btn.dataset.choice===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.choice===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.listeningAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، شنیدید و درست انتخاب کردید.';saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}else{btn.classList.add('is-wrong');feedback.textContent='✕ Listen again, then try once more.';}}));
   panel.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===(i===0?'صبح بخیر':u.correct)?'Correct.':'Try again after reviewing the reading text.'}));
   panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.practice-feedback'),buttons=[...panel.querySelectorAll('.practice-choice')],correct=btn.dataset.choice===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.choice===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.practiceAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}else{btn.classList.add('is-wrong');feedback.textContent='✕ Not quite. Review the question and try again.';}}));
