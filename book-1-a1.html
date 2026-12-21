@@ -180,8 +180,9 @@ function renderUnit(i){
    else body='<h3>Practice · تمرین</h3><div class="single-word-card"><span class="pill">Practice 2 of 2</span><h3>Make your own sentence</h3><p>Write one sentence using a word from this lesson, then say it aloud.</p><textarea rows="4" placeholder="Write your Dari sentence..."></textarea></div>';
   }
   if(s===8){
-   total=examItems.length;idx=Math.min(idx,total-1);const q=examItems[idx];
-   body='<h3>Lesson Exam · امتحان درس</h3><p>Answer each question individually. You need at least 4 out of 5 correct to pass.</p><div class="single-word-card"><span class="pill">Question '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'exam'+idx+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'<p class="answer lesson-exam-feedback" aria-live="polite"></p></div>';
+   total=examItems.length;idx=Math.min(idx,total-1);
+   if(st.examPassed)body='<h3>Lesson Exam · امتحان درس</h3><div class="single-word-card"><div class="single-word-art">🏆</div><span class="pill">Lesson passed</span><h3>Well done!</h3><p>Your score: '+(st.examScore||0)+' / '+total+'</p><p>You have completed all nine stages of this lesson.</p></div>';
+   else{const q=examItems[idx];body='<h3>Lesson Exam · امتحان درس</h3><p>Answer each question individually. You need at least 4 out of 5 correct to pass.</p><div class="single-word-card"><span class="pill">Question '+(idx+1)+' of '+total+'</span><h3>'+q.q+'</h3>'+q.options.map(o=>'<label class="exam-option"><input type="radio" name="unit'+i+'exam'+idx+'" value="'+o.replace(/"/g,'&quot;')+'"> '+o+'</label>').join('')+'<p class="answer lesson-exam-feedback" aria-live="polite"></p></div>'}
   }
   const previous=s>0?'<button type="button" class="secondary stage-prev">← Previous section</button>':'';
   const stepPrev=s>0&&idx>0?'<button type="button" class="secondary item-prev">← Previous</button>':'';
