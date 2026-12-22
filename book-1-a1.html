@@ -2248,6 +2248,13 @@ const unitTwoExamples={
 "کارمند":{dari:"او در یک شرکت کارمند است.",roman:"U dar yak sherkat kārmand ast.",en:"He/She is an employee at a company."},
 "خوش شدم":{dari:"از آشنایی با شما خوش شدم.",roman:"Az āshenāyi bā shomā khosh shodam.",en:"Nice to meet you."}
 };
+const unitTwoSpeaking=[
+{title:"Name & identity · نام و هویت",words:[["اسم","Esm"],["نام","Nām"],["من","Man"],["شما","Shomā"]],chunks:[["اسم من مریم است.","Esm-e man Maryam ast.","My name is Maryam."],["نام شما چیست؟","Nām-e shomā chist?","What is your name?"],["من محصل هستم.","Man mohasel hastam.","I am a student."]]},
+{title:"Pronouns · ضمیرها",words:[["تو","To"],["او","U"],["ما","Mā"],["هستم","Hastam"]],chunks:[["تو دوست من هستی.","To dust-e man hasti.","You are my friend."],["او محصل است.","U mohasel ast.","He/She is a student."],["ما در کابل زندگی می‌کنیم.","Mā dar Kābul zendagi mekonim.","We live in Kabul."]]},
+{title:"Country & city · کشور و شهر",words:[["افغانستان","Afghānestān"],["کشور","Keshwar"],["شهر","Shahr"],["اهل","Ahl"]],chunks:[["افغانستان کشور من است.","Afghānestān keshwar-e man ast.","Afghanistan is my country."],["من اهل کابل هستم.","Man ahl-e Kābul hastam.","I am from Kabul."],["شهر من کابل است.","Shahr-e man Kābul ast.","My city is Kabul."]]},
+{title:"Origin & location · مبدأ و محل",words:[["از","Az"],["کجا","Kojā"],["زندگی","Zendagi"],["زندگی کردن","Zendagi kardan"]],chunks:[["شما از کجا هستید؟","Shomā az kojā hastid?","Where are you from?"],["شما کجا زندگی می‌کنید؟","Shomā kojā zendagi mekonid?","Where do you live?"],["من در کابل زندگی می‌کنم.","Man dar Kābul zendagi mekonam.","I live in Kabul."]]},
+{title:"Study & work · تحصیل و کار",words:[["هستید","Hastid"],["محصل","Mohasel"],["کارمند","Kārmand"],["خوش شدم","Khosh shodam"]],chunks:[["آیا شما محصل هستید؟","Āyā shomā mohasel hastid?","Are you a student?"],["او کارمند است.","U kārmand ast.","He/She is an employee."],["از آشنایی با شما خوش شدم.","Az āshenāyi bā shomā khosh shodam.","Nice to meet you."]]}
+];
 const unitOneReading={
 dariParts:["خانهٔ ما بزرگ است و موترِ پدر کلان است.","مادرِ من مهربان است و غذا آماده است.","برادرِ من جوان است و خواهرِ من کتاب می‌خواند.","دوستِ من شاگردِ خوب است و کتاب و قلمِ آبی دارد.","مکتبِ ما نزدیک است و استاد در مکتب است.","امروز روزِ خوبی است؛ من نان می‌خورم و آب و چای می‌نوشم.","شب آرام است و شهرِ ما زیبا است."],
 enParts:["Our house is big and my father’s car is big.","My mother is kind and the food is ready.","My brother is young and my sister reads a book.","My friend is a good student and has a book and a blue pen.","Our school is near and the teacher is at school.","Today is a good day; I eat bread and drink water and tea.","The night is quiet and our city is beautiful."],
@@ -2348,6 +2355,12 @@ function renderUnit(i){
     {q:'What does «شب» mean?',options:['Day','Night','School'],answer:'Night'},
     {q:'Find the target word «مادر» in this sentence.',options:['مادرِ من مهربان است.','من آب می‌نوشم.','این کتاب خوب است.'],answer:'مادرِ من مهربان است.'},
     {q:'True or false: «کلان» means “big”.',options:['True','False'],answer:'True'}
+   ]:i===1?[
+    {q:"Which phrase means “My name is Maryam”?",options:["اسم من مریم است.","من اهل کابل هستم.","شما کجا هستید؟"],answer:"اسم من مریم است."},
+    {q:"What does «اهل کابل» tell us?",options:["Where someone is from","Someone’s age","Someone’s job"],answer:"Where someone is from"},
+    {q:"Choose the polite word for “you”.",options:["تو","شما","او"],answer:"شما"},
+    {q:"Complete: من از افغانستان ____.",options:["هستم","هستید","هست"],answer:"هستم"},
+    {q:"Which question asks “Where do you live?”",options:["شما کجا زندگی می‌کنید؟","نام شما چیست؟","شما محصل هستید؟"],answer:"شما کجا زندگی می‌کنید؟"}
    ]:Array.from({length:5},(_,j)=>{const w=u.v[j*4],a=u.v[(j*4+1)%20],b=u.v[(j*4+2)%20];return{q:'What does «'+w[0]+'» mean?',options:[w[2],a[2],b[2]],answer:w[2]}});
    total=items.length;idx=Math.min(idx,total-1);const q=items[idx],solved=st.readingPracticeAnswers[idx]===true;
    body='<h3>Reading Practice · تمرین خواندن</h3><p class="reading-practice-instruction">Read carefully, then choose the correct answer. Use only words and supporting words introduced in this unit.</p><div class="single-word-card reading-practice-card"><div class="reading-practice-heading"><span class="pill">Exercise '+(idx+1)+' of '+total+'</span><span class="small muted">Unit '+(i+1)+' · A1</span></div><h3 class="reading-practice-question">'+q.q+'</h3>'+(q.audioText?'<button type="button" class="secondary exam-listen" data-word="'+q.audioText+'">🔊 Listen to question word</button>':'')+'<div class="reading-practice-options">'+q.options.map(o=>'<button type="button" class="secondary unit1-reading-answer'+(solved&&o===q.answer?' is-correct':'')+'" data-answer="'+escapeHtml(o)+'" data-correct="'+escapeHtml(q.answer)+'" '+(solved?'disabled':'')+'>'+escapeHtml(o)+'</button>').join('')+'</div><p class="answer unit1-reading-feedback" aria-live="polite">'+(solved?'✓ Correct! Exercise completed.':'')+'</p><p class="small muted">'+(solved?'You can continue to the next exercise.':'Choose an answer. You may try again if it is incorrect.')+'</p></div>';
@@ -2373,7 +2386,7 @@ function renderUnit(i){
     {title:'Family · خانواده',words:[['مادر','Mādar'],['پدر','Pedar'],['برادر','Barādar'],['خواهر','Khwāhar']],chunks:[['مادرِ من مهربان است.','Mādar-e man mehrabān ast.','My mother is kind.'],['پدرِ من این‌جا است.','Pedar-e man injā ast.','My father is here.'],['برادرِ من جوان است و خواهرِ من کتاب می‌خواند.','Barādar-e man jawān ast wa khwāhar-e man ketāb mekhānad.','My brother is young and my sister reads a book.']]},
     {title:'School & city · مکتب و شهر',words:[['استاد','Ostād'],['شاگرد','Shāgerd'],['مکتب','Maktab'],['شهر','Shahr']],chunks:[['استاد در مکتب است.','Ostād dar maktab ast.','The teacher is at school.'],['شاگرد کتاب دارد.','Shāgerd ketāb dārad.','The student has a book.'],['مکتبِ ما نزدیک است و شهرِ ما زیبا است.','Maktab-e mā nazdik ast wa shahr-e mā zebā ast.','Our school is near and our city is beautiful.']]},
     {title:'Day, night & adjectives · روز، شب و صفت‌ها',words:[['روز','Roz'],['شب','Shab'],['خوب','Khub'],['کلان','Kalān']],chunks:[['امروز روزِ خوبی است.','Emroz roz-e khubi ast.','Today is a good day.'],['شب آرام است.','Shab ārām ast.','The night is quiet.'],['این کتاب خوب است و این موتر کلان است.','In ketāb khub ast wa in motor kalān ast.','This book is good and this car is big.']]}
-   ]:Array.from({length:5},(_,g)=>{const group=u.v.slice(g*4,g*4+4);return{title:'Vocabulary group '+(g+1)+' · واژه‌های گروه '+(g+1),words:group.map(w=>[w[0],w[1]]),chunks:group.map(w=>{const x=sentenceFor(i,w);return[x.dari,x.roman,x.en]})}});
+   ]:i===1?unitTwoSpeaking:Array.from({length:5},(_,g)=>{const group=u.v.slice(g*4,g*4+4);return{title:'Vocabulary group '+(g+1)+' · واژه‌های گروه '+(g+1),words:group.map(w=>[w[0],w[1]]),chunks:group.map(w=>{const x=sentenceFor(i,w);return[x.dari,x.roman,x.en]})}});
    total=items.length;idx=Math.max(0,Math.min(Number(idx)||0,total-1));const d=items[idx];
    if(!Array.isArray(st.speakingPracticed))st.speakingPracticed=[];
    const chunkMarkup=d.chunks.map((chunk,j)=>'<div class="guided-model-chunk"><p class="guided-model-dari" lang="fa" dir="rtl">'+chunk[0]+'</p><p class="guided-model-latin" dir="ltr">'+chunk[1]+'</p><p class="guided-model-en" dir="ltr">'+chunk[2]+'</p><button type="button" class="secondary compact-btn guided-chunk-listen" data-word="'+escapeHtml(chunk[0])+'" data-roman="'+escapeHtml(chunk[1])+'">🔊 Listen</button></div>').join('');
@@ -2386,6 +2399,12 @@ function renderUnit(i){
     {kind:'Matching · وصل کردن معنی',q:'What does «نان» mean?',options:['Bread','Tea','Pen'],answer:'Bread',explain:'نان means Bread · نان یعنی Bread.'},
     {kind:'Multiple choice · چهارگزینه‌ای',q:'Which Dari word means “teacher”?',options:['استاد','شاگرد','دوست'],answer:'استاد',explain:'استاد means Teacher · استاد یعنی آموزگار.'},
     {kind:'Choose the meaning · معنی درست را انتخاب کنید',q:'What does «خانه» mean?',options:['House','School','Book'],answer:'House',explain:'خانه means House · خانه یعنی منزل.'}
+   ]:i===1?[
+    {kind:"Complete the sentence · جمله را کامل کنید",q:"اسم من مریم ____.",options:["است","هستم","هستید"],answer:"است",explain:"اسم من مریم است. · My name is Maryam."},
+    {kind:"Choose the pronoun · ضمیر درست",q:"Which word means polite “you”?",options:["شما","تو","او"],answer:"شما",explain:"شما is the polite form of “you”."},
+    {kind:"Choose the origin · مبدأ را انتخاب کنید",q:"من ___ افغانستان هستم.",options:["از","در","با"],answer:"از",explain:"من از افغانستان هستم. · I am from Afghanistan."},
+    {kind:"Question meaning · معنی پرسش",q:"What does «شما اهل کجا هستید؟» mean?",options:["Where are you from?","What is your name?","Are you a student?"],answer:"Where are you from?",explain:"شما اهل کجا هستید؟ asks where someone is from."},
+    {kind:"Choose the correct phrase · عبارت درست",q:"How do you say “I am a student”?",options:["من محصل هستم.","او کارمند است.","نام شما چیست؟"],answer:"من محصل هستم.",explain:"من محصل هستم. · I am a student."}
    ]:Array.from({length:5},(_,j)=>{const w=u.v[j*4],a=u.v[(j*4+1)%20],b=u.v[(j*4+2)%20];return{kind:'Vocabulary · واژگان',q:'What does «'+w[0]+'» mean?',options:[w[2],a[2],b[2]],answer:w[2],explain:'Correct meaning: '+w[2]+'.'}});
    total=items.length;idx=Math.min(idx,total-1);const q=items[idx];
    if(!Array.isArray(st.practiceAnswers))st.practiceAnswers=[];
@@ -2400,6 +2419,14 @@ function renderUnit(i){
     {q:'Which word means “Big”?',options:['خوب','شب','کلان'],answer:'کلان'},
     {q:'Read «من آب می‌نوشم.» What does it mean?',options:['I drink water.','I eat bread.','I read a book.'],answer:'I drink water.'},
     {q:'Listen to the word, then choose its meaning.',options:['Bread','Tea','Pen'],answer:'Bread',audioText:'نان'}
+   ]:i===1?[
+    {q:"What does «نام» mean?",options:["Name","Country","City"],answer:"Name"},
+    {q:"Which word is the polite form of “you”?",options:["شما","تو","او"],answer:"شما"},
+    {q:"Complete: من از افغانستان ____.",options:["هستم","هستید","هست"],answer:"هستم"},
+    {q:"What does «محصل» mean?",options:["Student","Employee","Teacher"],answer:"Student"},
+    {q:"Translate: شما اهل کجا هستید؟",options:["Where are you from?","What is your name?","Where do you live?"],answer:"Where are you from?"},
+    {q:"Which sentence means “We live in Kabul”?",options:["ما در کابل زندگی می‌کنیم.","من محصل هستم.","او کارمند است."],answer:"ما در کابل زندگی می‌کنیم."},
+    {q:"Listen to the word, then choose its meaning.",options:["Nice to meet you","Country","Employee"],answer:"Nice to meet you",audioText:"خوش شدم"}
    ]:Array.from({length:7},(_,j)=>{const w=u.v[j*2],a=u.v[(j*2+1)%20],b=u.v[(j*2+2)%20];return{q:'What does «'+w[0]+'» mean?',options:[w[2],a[2],b[2]],answer:w[2],audioText:j===6?w[0]:undefined}});
    total=lessonExam.length;idx=Math.min(idx,total-1);
    if(!Array.isArray(st.examAnswers))st.examAnswers=[];
