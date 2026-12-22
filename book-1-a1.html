@@ -1972,14 +1972,13 @@ function renderUnit(i){
    const showOptions=()=>{st.listeningListened[idx]=true;saveStages();const options=panel.querySelector('.listening-answer-options');if(options)options.hidden=false;const show=panel.querySelector('.listening-show-options');if(show)show.hidden=true;};
    panel.querySelector('.listening-show-options')?.addEventListener('click',showOptions);
    listenButton?.addEventListener('click',()=>{
-    showOptions();
     const word=listenButton.dataset.word||'';
     const path=listenButton.dataset.audio||'';
     if(listenButton.dataset.playing==='1')return;
     listenButton.dataset.playing='1';
     const initial='🔊 Replay / پخش دوباره';
     let finished=false, fallbackStarted=false, audio=null, timer=null;
-    const finish=()=>{finished=true;listenButton.dataset.playing='0';listenButton.textContent=initial;};
+    const finish=()=>{finished=true;listenButton.dataset.playing='0';listenButton.textContent=initial;showOptions();};
     const speakFallback=()=>{
      if(fallbackStarted||finished)return;fallbackStarted=true;if(timer)clearTimeout(timer);
      if(audio){audio.pause();audio.removeAttribute('src');}
@@ -1987,7 +1986,7 @@ function renderUnit(i){
      try{const synth=window.speechSynthesis;synth.cancel();const utterance=new SpeechSynthesisUtterance(word);utterance.lang='fa-IR';utterance.rate=.82;utterance.onstart=()=>{listenButton.textContent='🔊 Playing / در حال پخش…';};utterance.onend=finish;utterance.onerror=finish;listenButton.textContent='🔊 Playing / در حال پخش…';synth.speak(utterance);}catch(e){finish();}
     };
     if(path&&typeof Audio!=='undefined'){
-     try{audio=new Audio(path);audio.preload='auto';audio.addEventListener('ended',finish,{once:true});audio.addEventListener('error',speakFallback,{once:true});timer=setTimeout(speakFallback,1800);const promise=audio.play();if(promise&&typeof promise.catch==='function')promise.catch(speakFallback);else listenButton.textContent='🔊 Playing / در حال پخش…';listenButton.textContent='🔊 Playing / در حال پخش…';}
+     try{audio=new Audio(path);audio.preload='auto';audio.addEventListener('ended',finish,{once:true});audio.addEventListener('error',speakFallback,{once:true});timer=setTimeout(speakFallback,1800);const promise=audio.play();if(promise&&typeof promise.then==='function')promise.then(()=>{if(timer)clearTimeout(timer);listenButton.textContent='🔊 Playing / در حال پخش…';}).catch(speakFallback);else{if(timer)clearTimeout(timer);listenButton.textContent='🔊 Playing / در حال پخش…';}}
      catch(e){speakFallback();}
     }else speakFallback();
    });
