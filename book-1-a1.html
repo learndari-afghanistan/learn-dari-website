@@ -1534,7 +1534,8 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 
 
 /* Section 6 Listening: compact rose classroom card, clear title/header and stable controls. */
-#unitList .guided-unit.listening-stage-active{height:calc(100svh - 112px)!important;min-height:0!important;overflow:hidden!important}
+#unitList .guided-unit.listening-stage-active{height:auto!important;min-height:calc(100svh - 112px)!important;max-height:none!important;overflow:visible!important}
+#unitList .guided-unit.listening-stage-active .stage-panel{min-height:0!important;overflow:visible!important}
 #unitList .guided-unit .listening-stage{width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:7px}
 #unitList .guided-unit .listening-title{width:100%;text-align:center!important;margin:0!important;color:#b84d83!important;font-size:clamp(20px,2.3vw,25px)!important;line-height:1.25}
 #unitList .guided-unit .listening-instruction{max-width:680px;margin:0 auto 2px!important;text-align:center!important;font-size:12px!important;line-height:1.4!important}
@@ -1545,7 +1546,15 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 #unitList .guided-unit .listening-play,#unitList .guided-unit .listening-show-options,#unitList .guided-unit .listening-finish{min-height:38px;padding:7px 13px;font-size:13px;line-height:1.25}
 #unitList .guided-unit .listening-answer-options{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:2px 0}
 #unitList .guided-unit .listening-answer-options[hidden],#unitList .guided-unit .listening-show-options[hidden]{display:none!important}
-#unitList .guided-unit .listening-choice{min-width:0;width:100%;min-height:38px;padding:6px 8px;background:#fff0f6;color:#8f3e69;border:1px solid #edc9d9;font-size:14px;overflow-wrap:anywhere}
+#unitList .guided-unit .listening-choice{min-width:0;width:100%;min-height:38px;padding:6px 8px;background:#fff0f6;color:#87365f;border:1.5px solid #d98eae;border-radius:9px;font-size:14px;font-weight:700;overflow-wrap:anywhere;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+#unitList .guided-unit .listening-choice:hover:not(:disabled){background:#ffe3ef;border-color:#b84d83;box-shadow:0 2px 8px #b84d8326;transform:translateY(-1px)}
+#unitList .guided-unit .listening-choice:active:not(:disabled){background:#f8cddd;border-color:#963b6c;transform:translateY(0)}
+#unitList .guided-unit .listening-choice:focus-visible{outline:3px solid #b84d8366;outline-offset:2px}
+#unitList .guided-unit .listening-choice.is-correct{background:#e2f5e9!important;color:#205d35!important;border:2px solid #69b981!important}
+#unitList .guided-unit .listening-choice.is-wrong{background:#fbe0e8!important;color:#8f2446!important;border:2px solid #ce6d8c!important}
+#unitList .guided-unit .listening-correct-feedback{color:#205d35!important;background:#e8f7ed;border:1px solid #9bd1aa;border-radius:8px;padding:5px 9px}
+#unitList .guided-unit .listening-wrong-feedback{color:#8f2446!important;background:#fce8ee;border:1px solid #e5a0b5;border-radius:8px;padding:5px 9px}
+#unitList .guided-unit .listening-audio-error{color:#8f2446!important;background:#fff0f3;border:1px solid #e5a0b5;border-radius:8px;padding:5px 9px}
 #unitList .guided-unit .listening-navigation{display:flex;justify-content:center;gap:8px;width:100%}
 #unitList .guided-unit .listening-navigation button{min-width:115px;min-height:36px;padding:6px 12px;font-size:12px}
 #unitList .guided-unit .listening-feedback{min-height:20px;margin:0!important;font-size:13px}
@@ -1976,25 +1985,46 @@ function renderUnit(i){
     const path=listenButton.dataset.audio||'';
     if(listenButton.dataset.playing==='1')return;
     listenButton.dataset.playing='1';
-    const initial='🔊 Replay / پخش دوباره';
+    const initial='🔊 Play again / پخش دوباره';
     let finished=false, fallbackStarted=false, audio=null, timer=null;
-    const finish=()=>{finished=true;listenButton.dataset.playing='0';listenButton.textContent=initial;showOptions();};
+    const finish=(errorText)=>{
+     if(finished)return;finished=true;if(timer)clearTimeout(timer);
+     listenButton.dataset.playing='0';listenButton.textContent=initial;showOptions();
+     if(errorText){const feedback=panel.querySelector('.listening-feedback');if(feedback&&!st.listeningAnswers[idx]){feedback.className='answer listening-feedback listening-audio-error';feedback.textContent=errorText;}}
+    };
     const speakFallback=()=>{
      if(fallbackStarted||finished)return;fallbackStarted=true;if(timer)clearTimeout(timer);
      if(audio){audio.pause();audio.removeAttribute('src');}
-     if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){finish();listenButton.textContent='Audio unavailable · صدا در دسترس نیست';return;}
-     try{const synth=window.speechSynthesis;synth.cancel();const utterance=new SpeechSynthesisUtterance(word);utterance.lang='fa-IR';utterance.rate=.82;utterance.onstart=()=>{listenButton.textContent='🔊 Playing / در حال پخش…';};utterance.onend=finish;utterance.onerror=finish;listenButton.textContent='🔊 Playing / در حال پخش…';synth.speak(utterance);}catch(e){finish();}
+     if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){finish('Audio could not play. Please try again. · صدا پخش نشد؛ دوباره تلاش کنید.');return;}
+     try{
+      const synth=window.speechSynthesis;synth.cancel();const utterance=new SpeechSynthesisUtterance(word);utterance.lang='fa-IR';utterance.rate=.82;
+      utterance.onstart=()=>{listenButton.textContent='🔊 Playing / در حال پخش…';};
+      utterance.onend=()=>finish();
+      utterance.onerror=()=>finish('Speech playback failed. Please tap Play again. · پخش صدا ناکام شد.');
+      listenButton.textContent='🔊 Playing / در حال پخش…';synth.speak(utterance);
+      timer=setTimeout(()=>{if(synth.speaking||synth.pending){synth.cancel();finish('Audio timed out. Please tap Play again. · پخش صدا بیش از حد طول کشید.');}else finish('Audio could not start. Please tap Play again. · صدا آغاز نشد؛ دوباره تلاش کنید.');},30000);
+     }catch(e){finish('Audio could not play. Please tap Play again. · صدا پخش نشد.');}
     };
     if(path&&typeof Audio!=='undefined'){
-     try{audio=new Audio(path);audio.preload='auto';audio.addEventListener('ended',finish,{once:true});audio.addEventListener('error',speakFallback,{once:true});timer=setTimeout(speakFallback,1800);const promise=audio.play();if(promise&&typeof promise.then==='function')promise.then(()=>{if(timer)clearTimeout(timer);listenButton.textContent='🔊 Playing / در حال پخش…';}).catch(speakFallback);else{if(timer)clearTimeout(timer);listenButton.textContent='🔊 Playing / در حال پخش…';}}
-     catch(e){speakFallback();}
+     try{
+      audio=new Audio(path);audio.preload='auto';
+      audio.addEventListener('ended',()=>finish(),{once:true});
+      audio.addEventListener('error',speakFallback,{once:true});
+      timer=setTimeout(speakFallback,5000);
+      const promise=audio.play();
+      if(promise&&typeof promise.then==='function')promise.then(()=>{
+       if(timer)clearTimeout(timer);listenButton.textContent='🔊 Playing / در حال پخش…';
+       timer=setTimeout(speakFallback,30000);
+      }).catch(speakFallback);
+      else{if(timer)clearTimeout(timer);listenButton.textContent='🔊 Playing / در حال پخش…';timer=setTimeout(speakFallback,30000);}
+     }catch(e){speakFallback();}
     }else speakFallback();
    });
    panel.querySelectorAll('.listening-choice').forEach(btn=>btn.addEventListener('click',()=>{
     const correct=btn.dataset.choice===btn.dataset.correct,feedback=panel.querySelector('.listening-feedback'),buttons=[...panel.querySelectorAll('.listening-choice')];
     buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.choice===btn.dataset.correct)option.classList.add('is-correct');});
-    if(correct){st.listeningAnswers[idx]=true;buttons.forEach(option=>option.disabled=true);feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';const next=panel.querySelector('.listening-next');if(next)next.disabled=idx===total-1;const finish=panel.querySelector('.listening-finish');if(finish)finish.disabled=st.listeningAnswers.filter(Boolean).length!==total;saveStages();}
-    else{btn.classList.add('is-wrong');feedback.textContent='✕ Not quite. Listen again and try once more. · درست نیست، دوباره گوش کنید.';}
+    if(correct){st.listeningAnswers[idx]=true;buttons.forEach(option=>option.disabled=true);feedback.className='answer listening-feedback listening-correct-feedback';feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';const next=panel.querySelector('.listening-next');if(next)next.disabled=idx===total-1;const finish=panel.querySelector('.listening-finish');if(finish)finish.disabled=st.listeningAnswers.filter(Boolean).length!==total;saveStages();}
+    else{btn.classList.add('is-wrong');feedback.className='answer listening-feedback listening-wrong-feedback';feedback.textContent='✕ Not quite. Listen again and try once more. · درست نیست، دوباره گوش کنید.';}
    }));
    panel.querySelector('.listening-prev')?.addEventListener('click',()=>{st.itemIndex=Math.max(0,idx-1);saveStages();drawStage();});
    panel.querySelector('.listening-next')?.addEventListener('click',()=>{if(!st.listeningAnswers[idx])return;st.itemIndex=Math.min(total-1,idx+1);saveStages();drawStage();});
