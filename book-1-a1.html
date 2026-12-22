@@ -2285,7 +2285,36 @@ const imageFor={
 };
 function saveStages(){try{localStorage.setItem(stageKey,JSON.stringify(stageData))}catch(e){}}
 function stateFor(i){if(!stageData[i]||typeof stageData[i]!=='object')stageData[i]={current:0,done:[],examPassed:false,wordIndex:0,itemIndex:0};const st=stageData[i];if(!Number.isInteger(st.current)||st.current<0||st.current>8)st.current=0;if(!Array.isArray(st.done))st.done=[];st.done=st.done.filter(n=>Number.isInteger(n)&&n>=0&&n<=8);if(typeof st.examPassed!=='boolean')st.examPassed=false;if(!Array.isArray(st.readingPracticeAnswers))st.readingPracticeAnswers=[];if(!Array.isArray(st.practiceAnswers))st.practiceAnswers=[];if(!Array.isArray(st.speakingPracticed))st.speakingPracticed=[];if(!Array.isArray(st.practiceSelections))st.practiceSelections=[];if(!Array.isArray(st.examAnswers))st.examAnswers=[];if(typeof st.examSubmitted!=='boolean')st.examSubmitted=false;if(st.speakingVersion!==2){st.speakingPracticed=[];st.done=st.done.filter(n=>n!==6);st.speakingVersion=2;}if(st.practiceVersion!==2){st.practiceAnswers=[];st.practiceSelections=[];st.done=st.done.filter(n=>n!==7);st.practiceVersion=2;}if(st.lessonExamVersion!==2){st.examAnswers=[];st.examSubmitted=!!st.examPassed;if(!Number.isFinite(st.examScore))st.examScore=st.examPassed?5:0;st.lessonExamVersion=2;}if(!Array.isArray(st.listeningAnswers))st.listeningAnswers=[];if(typeof st.listeningCompleted!=='boolean')st.listeningCompleted=false;if(!st.writingAnswers||typeof st.writingAnswers!=='object')st.writingAnswers={};if(!Number.isInteger(st.wordIndex)||st.wordIndex<0)st.wordIndex=0;if(!Number.isInteger(st.itemIndex)||st.itemIndex<0)st.itemIndex=0;return st}
-function sentenceFor(i,w){const ex=i===0?unitOneExamples[w[0]]:i===1?unitTwoExamples[w[0]]:null;if(ex)return ex;const k=(units[i].v.indexOf(w)+i)%5;const p=[['این واژهٔ «'+w[0]+'» است.','In waazha-ye “'+w[1]+'” ast.','This is the word “'+w[2]+'”.'],['من واژهٔ «'+w[0]+'» را تمرین می‌کنم.','Man waazha-ye “'+w[1]+'” raa tamrin mekonam.','I practise the word “'+w[2]+'”.'],['استاد واژهٔ «'+w[0]+'» را می‌گوید.','Ostaad waazha-ye “'+w[1]+'” raa megooyad.','The teacher says the word “'+w[2]+'”.'],['شاگرد واژهٔ «'+w[0]+'» را می‌نویسد.','Shaagerd waazha-ye “'+w[1]+'” raa menewesad.','The student writes the word “'+w[2]+'”.'],['من معنی واژهٔ «'+w[0]+'» را می‌دانم.','Man ma’ni-ye waazha-ye “'+w[1]+'” raa medaanam.','I know the meaning of the word “'+w[2]+'”.']];return{dari:p[k][0],roman:p[k][1],en:p[k][2]}}
+function sentenceFor(i,w){
+ const ex=i===0?unitOneExamples[w[0]]:i===1?unitTwoExamples[w[0]]:null;
+ if(ex)return ex;
+ const n=units[i].v.indexOf(w);
+ const frames=[
+  ['در این درس، «{d}» را یاد می‌گیریم.','Dar in dars, “{r}” rā yād megirim.','In this lesson, we learn “{e}”.'],
+  ['لطفاً واژهٔ «{d}» را با صدای بلند بخوانید.','Lotfan wāzha-ye “{r}” rā bā sedā-ye boland bekhānid.','Please read the word “{e}” aloud.'],
+  ['استاد امروز دربارهٔ «{d}» صحبت کرد.','Ostād emroz darbāra-ye “{r}” sohbat kard.','The teacher talked about “{e}” today.'],
+  ['من معنی «{d}» را در کتاب پیدا کردم.','Man ma’ni-ye “{r}” rā dar ketāb peydā kardam.','I found the meaning of “{e}” in the book.'],
+  ['آیا می‌توانید واژهٔ «{d}» را بنویسید؟','Āyā metawāned wāzha-ye “{r}” rā benevisid?','Can you write the word “{e}”?'],
+  ['این واژه، «{d}»، در گفت‌وگو بسیار مفید است.','In wāzha, “{r}”, dar goft-o-gu besyār mofid ast.','This word, “{e}”, is very useful in conversation.'],
+  ['شاگردان واژهٔ «{d}» را در جمله استفاده کردند.','Shāgerdān wāzha-ye “{r}” rā dar jomla estefāda kardand.','The students used “{e}” in a sentence.'],
+  ['امروز سه بار واژهٔ «{d}» را تمرین کردم.','Emroz se bār wāzha-ye “{r}” rā tamrin kardam.','I practised the word “{e}” three times today.'],
+  ['در خانه هم می‌توانیم واژهٔ «{d}» را تمرین کنیم.','Dar khāna ham metawānim wāzha-ye “{r}” rā tamrin konim.','We can practise “{e}” at home too.'],
+  ['کدام تصویر با واژهٔ «{d}» ارتباط دارد؟','Kodām taswir bā wāzha-ye “{r}” ertebāt dārad?','Which picture is related to “{e}”?'],
+  ['من این واژه را فراموش نمی‌کنم: «{d}».','Man in wāzha rā farāmush nemekonam: “{r}”.','I will not forget this word: “{e}”.'],
+  ['لطفاً یک جمله با «{d}» بسازید.','Lotfan yak jomla bā “{r}” besāzid.','Please make a sentence with “{e}”.'],
+  ['یادداشت کردم که «{d}» چه معنی دارد.','Yāddāsht kardam ke “{r}” che ma’ni dārad.','I wrote down what “{e}” means.'],
+  ['دوستم از من معنی «{d}» را پرسید.','Dustam az man ma’ni-ye “{r}” rā porsid.','My friend asked me what “{e}” means.'],
+  ['در تمرین امروز، واژهٔ «{d}» را انتخاب کردم.','Dar tamrin-e emroz, wāzha-ye “{r}” rā entekhāb kardam.','I chose “{e}” in today’s exercise.'],
+  ['شنیدن و گفتن واژهٔ «{d}» را باهم تمرین کنید.','Shenidan wa goftan-e wāzha-ye “{r}” rā bāham tamrin konid.','Practise listening to and saying “{e}” together.'],
+  ['روی تخته واژهٔ «{d}» نوشته شده است.','Ru-ye takhta wāzha-ye “{r}” neveshta shoda ast.','The word “{e}” is written on the board.'],
+  ['امتحان کنید که واژهٔ «{d}» را درست تلفظ می‌کنید.','Emtehān konid ke wāzha-ye “{r}” rā dorost talafoz mekonid.','Check that you pronounce “{e}” correctly.'],
+  ['در پایان درس باید معنی «{d}» را بدانید.','Dar pāyān-e dars bāyad ma’ni-ye “{r}” rā bedānid.','By the end of the lesson, you should know “{e}”.'],
+  ['امروز واژهٔ تازهٔ «{d}» را به واژگان خود اضافه کردم.','Emroz wāzha-ye tāza-ye “{r}” rā be wāzhagān-e khod ezāfa kardam.','Today I added the new word “{e}” to my vocabulary.']
+ ];
+ const frame=frames[(n+i*3)%frames.length];
+ const fill=s=>s.replaceAll('{d}',w[0]).replaceAll('{r}',w[1]).replaceAll('{e}',w[2]);
+ return{dari:fill(frame[0]),roman:fill(frame[1]),en:fill(frame[2])};
+}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function readingParts(u){const words=u.read.split(/(?<=[.!؟])\s+/).filter(Boolean);return words.length>1?words:[u.read]}
 function renderUnit(i){
