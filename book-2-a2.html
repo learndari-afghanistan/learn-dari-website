@@ -63,9 +63,126 @@ const titles=["Daily Routines · برنامه‌های روزانه","Family and
 const vocab=[["برنامهٔ روزانه","Barnāma-ye rozāna","Daily routine"],["بیدار شدن","Bidār shodan","To wake up"],["از خواب برخاستن","Az khwāb barkhāstan","To get up"],["آماده کردن","Āmāda kardan","To prepare"],["حمام کردن","Hamām kardan","To take a shower"],["لباس پوشیدن","Lebās pushidan","To get dressed"],["صبحانه","Sobhāna","Breakfast"],["صبحانه خوردن","Sobhāna khordan","To have breakfast"],["ترک کردن","Tark kardan","To leave"],["رسیدن","Residān","To arrive"],["معمولاً","Ma'mulan","Usually"],["گاهی","Gāhi","Sometimes"],["به‌ندرت","Be-nodrat","Rarely"],["فوراً","Fawran","Immediately"],["قبل از","Qabl az","Before"],["بعد از","Ba'd az","After"],["در جریان","Dar jaryān","During"],["برنامهٔ زمانی","Barnāma-ye zamāni","Schedule"],["مصروف","Masruf","Busy"],["وقت آزاد","Waqt-e āzād","Free time"],["استراحت کردن","Estirāhat kardan","To rest"],["برگشتن","Bargashtan","To return"],["ورزش کردن","Warzesh kardan","To exercise"],["تنظیم کردن","Tanzim kardan","To organize"],["عادت","Ādat","Habit"]];
 const sent=[["من برنامهٔ روزانهٔ خود را هر شب تنظیم می‌کنم.","Man barnāma-ye rozāna-ye khod rā har shab tanzim mikonam.","I organize my daily routine every night."],["من هر روز ساعت شش صبح بیدار می‌شوم.","Man har roz sā'at-e shesh sobh bidār mishawam.","I wake up at six every morning."],["برادرم پس از شنیدن زنگ ساعت از خواب برمی‌خیزد.","Barādar am pas az shenidan-e zang-e sā'at az khwāb barkhizad.","My brother gets up after hearing the alarm."],["مادرم پیش از رفتن به کار، نان چاشت را آماده می‌کند.","Mādar am pesh az raftan be kār, nān-e chāsht rā āmāda mikonad.","My mother prepares lunch before going to work."],["من معمولاً صبح‌ها حمام می‌کنم.","Man ma'mulan sobh-hā hamām mikonam.","I usually take a shower in the morning."],["او پس از حمام کردن لباس‌های پاک می‌پوشد.","U pas az hamām kardan lebās-hā-ye pāk mipushad.","He gets dressed in clean clothes after showering."],["صبحانهٔ امروز ما شامل تخم‌مرغ و نان بود.","Sobhāna-ye emroz-e mā shāmel-e tokhm-e morgh wa nān bud.","Our breakfast today included eggs and bread."],["من پیش از رفتن به پوهنتون صبحانه می‌خورم.","Man pesh az raftan be pohantun sobhāna mikhoram.","I have breakfast before going to university."],["پدرم ساعت هفت خانه را ترک می‌کند.","Pedaram sā'at-e haft khāna rā tark mikonad.","My father leaves home at seven."],["من معمولاً ساعت هشت به پوهنتون می‌رسم.","Man ma'mulan sā'at-e hasht be pohantun miresam.","I usually arrive at university at eight."],["خواهرم معمولاً شام را با خانواده می‌خورد.","Khwāharam ma'mulan shām rā bā khānevāda mikhorad.","My sister usually eats dinner with the family."],["من گاهی پس از درس به کتابخانه می‌روم.","Man gāhi pas az dars be ketābkhāna mirawam.","I sometimes go to the library after class."],["او به‌ندرت صبح‌ها ناوقت بیدار می‌شود.","U be-nodrat sobh-hā nāwaqt bidār mishawad.","He rarely wakes up late in the morning."],["وقتی زنگ ساعت به صدا می‌آید، فوراً بیدار می‌شوم.","Waqti zang-e sā'at be sedā miāyad, fawran bidār mishawam.","I wake up immediately when the alarm rings."],["من قبل از خواب کتاب می‌خوانم.","Man qabl az khwāb ketāb mikwānam.","I read a book before sleeping."],["بعد از ختم درس‌ها به خانه برمی‌گردم.","Ba'd az khatm-e dars-hā be khāna barmigardam.","I return home after classes finish."],["او در جریان روز چند بار استراحت می‌کند.","U dar jaryān-e roz chand bār estirāhat mikonad.","He takes breaks several times during the day."],["برنامهٔ زمانی من برای این هفته منظم است.","Barnāma-ye zamāni-ye man barā-ye in hafta munazzam ast.","My schedule is organized this week."],["مادرم امروز بسیار مصروف است.","Mādar am emroz besyār masruf ast.","My mother is very busy today."],["من در وقت آزاد خود زبان انگلیسی می‌آموزم.","Man dar waqt-e āzād-e khod zabān-e Englisi miāmuzam.","I learn English in my free time."],["پس از چند ساعت مطالعه کمی استراحت می‌کنم.","Pas az chand sā'at motāle'a kami estirāhat mikonam.","I rest a little after studying for several hours."],["پدرم هر روز عصر از کار برمی‌گردد.","Pedaram har roz asr az kār barmigardad.","My father returns from work every evening."],["من سه روز در هفته ورزش می‌کنم.","Man se roz dar hafta warzesh mikonam.","I exercise three days a week."],["او تمام کارهای هفتهٔ خود را از پیش تنظیم می‌کند.","U tamām kārhā-ye hafta-ye khod rā az pesh tanzim mikonad.","She organizes all her weekly tasks in advance."],["مطالعه کردن پیش از خواب یک عادت خوب است.","Motāle'a kardan pesh az khwāb yak ādat-e khub ast.","Reading before sleeping is a good habit."]];
 const stages=["Words","Words in Sentences","Reading Text","Reading Practice","Writing","Listening","Speaking","Practice","Lesson Exam"];let current=0,unit=0;const pronunciationByUnit={};
-const unitlist=document.getElementById("unitlist");titles.forEach((t,i)=>{let b=document.createElement("button");b.className="unitbtn"+(!i?" active":"");b.innerHTML="<strong>Unit "+String(i+1).padStart(2,"0")+"</strong>"+t+"<small>"+(!i?"Final version · آماده":"Coming soon · در حال آماده‌سازی")+"</small>";b.onclick=()=>{if(i>1){alert("این یونت هنوز در حال آماده‌سازی است.");return}unit=i;current=0;openLesson()};unitlist.appendChild(b)});
-function openLesson(){document.getElementById("lesson").hidden=false;document.getElementById("lesson").scrollIntoView({behavior:"smooth"});render()}
-function render(){document.getElementById("tabs").innerHTML=stages.map((s,i)=>'<button class="tab '+(i===current?"active":"")+'" data-i="'+i+'">'+(i+1)+". "+s+"</button>").join("");document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{current=+b.dataset.i;render()});document.getElementById("prev").disabled=current===0;document.getElementById("stage").innerHTML=(unit===1?content2:content)[current];document.getElementById("lessonUnitBadge").textContent="A2 · Unit "+String(unit+1).padStart(2,"0");document.getElementById("lessonUnitTitle").textContent=titles[unit];document.getElementById("lessonUnitDescription").textContent=unit===1?"Talk about family members, relationships, personality and family responsibilities.":"Describe daily activities, routines and schedules using time expressions and frequency adverbs.";const toggle=document.getElementById("pronunciationToggle");toggle.checked=!!pronunciationByUnit[unit];applyPronunciation();toggle.onchange=()=>{pronunciationByUnit[unit]=toggle.checked;applyPronunciation()};}
+const unitlist=document.getElementById("unitlist");titles.forEach((t,i)=>{let b=document.createElement("button");b.className="unitbtn"+(!i?" active":"");b.innerHTML="<strong>Unit "+String(i+1).padStart(2,"0")+"</strong>"+t+"<small>"+(i<2?"Final version · آماده":(advancedUnits[i]?"Complete A2 lesson · آماده":"Coming soon · در حال آماده‌سازی"))+"</small>";b.onclick=()=>{if(i>1&&!advancedUnits[i]){alert("این یونت هنوز در حال آماده‌سازی است.");return}unit=i;current=0;openLesson()};unitlist.appendChild(b)});
+
+const advancedUnits={
+2:{
+description:"دربارهٔ خرید مواد غذایی، آماده‌کردن غذا، دستور پخت و عادت‌های غذایی صحبت کنید.",
+words:[
+["مواد غذایی","Food items"],["سبزیجات","Vegetables"],["میوهٔ تازه","Fresh fruit"],["گوشت","Meat"],["برنج","Rice"],["آرد","Flour"],["روغن","Cooking oil"],["ادویه","Spices"],["نمک","Salt"],["پیاز","Onion"],["بادنجان","Eggplant"],["کچالو","Potato"],["دستور پخت","Recipe"],["آماده‌کردن","To prepare"],["جوشاندن","To boil"],["سرخ‌کردن","To fry"],["پختن","To cook"],["مزه","Taste"],["ترش","Sour"],["شیرین","Sweet"],["تازه","Fresh"],["گرم‌کردن","To heat"],["اندازه","Amount"],["ظرف","Dish/container"],["وعدهٔ غذایی","Meal"]
+],
+sentences:[
+["برای تهیهٔ قابلی‌پلو به برنج، گوشت و زردک ضرورت داریم.","We need rice, meat and carrots to prepare Qabili Palaw."],
+["مادرم سبزیجات تازه را از بازار می‌خرد.","My mother buys fresh vegetables from the market."],
+["پیش از پختن غذا، پیاز را ریز می‌کنم.","I chop the onion before cooking."],
+["برای این غذا کمی نمک و ادویه اضافه کنید.","Add a little salt and spices to this dish."],
+["ابتدا آب را در دیگ جوش می‌آوریم.","First, we bring the water to a boil in the pot."],
+["کچالو را پوست می‌کنم و به قطعات کوچک می‌بُرم.","I peel the potatoes and cut them into small pieces."],
+["گوشت باید با حرارت کم خوب بپزد.","The meat should cook well over low heat."],
+["این میوه‌ها تازه‌اند و مزهٔ شیرین دارند.","These fruits are fresh and taste sweet."],
+["غذا بیش از اندازه شور شده است.","The food has become too salty."],
+["لطفاً پیش از خوردن، غذا را گرم کنید.","Please heat the food before eating."],
+["خواهرم دستور پخت آشک را از مادر آموخته است.","My sister learned the recipe for Ashak from our mother."],
+["برای تهیهٔ خمیر، آرد و آب را با هم مخلوط می‌کنیم.","To make the dough, we mix flour and water."],
+["من معمولاً در آماده‌کردن شام به خانواده کمک می‌کنم.","I usually help my family prepare dinner."],
+["این سوپ کمی ترش است، اما بسیار خوش‌مزه است.","This soup is a little sour, but very delicious."],
+["روغن را در دیگ گرم کنید و سپس پیاز را اضافه نمایید.","Heat the oil in the pot and then add the onion."],
+["برای مهمانان چند نوع غذای افغانی آماده کردیم.","We prepared several kinds of Afghan food for the guests."],
+["بهتر است هر روز میوه و سبزیجات تازه بخوریم.","It is better to eat fresh fruit and vegetables every day."],
+["مقدار نمک باید با اندازهٔ غذا مناسب باشد.","The amount of salt should be suitable for the dish."],
+["پس از پختن برنج، آن را در ظرف بزرگ بریزید.","After cooking the rice, put it in a large dish."],
+["صبحانه یکی از وعده‌های مهم غذایی است.","Breakfast is one of the important meals."]
+],
+readingTitle:"آماده‌کردن غذای خانوادگی",
+reading:"روز جمعه تصمیم گرفتیم برای خانواده قابلی‌پلو آماده کنیم. مادرم مواد غذایی مورد ضرورت را از بازار خرید. او برنج، گوشت، زردک، پیاز و ادویه تازه آورد. ابتدا برنج را شستیم و گوشت را با پیاز و کمی نمک پختیم. سپس زردک را جداگانه آماده کردیم و با مقدار کمی روغن سرخ نمودیم. مادرم همهٔ مواد را با دقت در دیگ گذاشت و اجازه داد غذا با حرارت کم بپزد. در این مدت، من سالاد تازه آماده کردم و خواهرم میز را چید. وقتی غذا آماده شد، بوی خوش آن تمام خانه را پر کرد. همه با هم غذا خوردیم و از همکاری یکدیگر خوشحال بودیم. فهمیدم که آشپزی تنها آماده‌کردن غذا نیست؛ همکاری و وقت‌گذرانی با خانواده نیز اهمیت دارد.",
+english:"On Friday, we decided to prepare Qabili Palaw for the family. My mother bought the necessary ingredients from the market: rice, meat, carrots, onions and fresh spices. First, we washed the rice and cooked the meat with onions and a little salt. Then we prepared the carrots separately and fried them in a little oil. My mother carefully placed all the ingredients in the pot and let the food cook over low heat. Meanwhile, I prepared a fresh salad and my sister set the table. When the food was ready, its pleasant smell filled the house. We ate together and enjoyed working as a team. I learned that cooking is not only about preparing food; cooperation and spending time with family are important too.",
+listening:"فروشنده: سلام، چه چیزی می‌خواهید؟ مشتری: سلام، یک کیلو کچالو، نیم کیلو پیاز و دو کیلو بادنجان می‌خواهم. فروشنده: میوه هم ضرورت دارید؟ مشتری: بلی، یک کیلو سیب تازه هم بدهید. فروشنده: چیز دیگری می‌خواهید؟ مشتری: نخیر، همین‌ها کافی است. لطفاً قیمت همه را حساب کنید.",
+writing:["فهرست مواد غذایی مورد ضرورت برای یک غذای افغانی را بنویسید و کاربرد هر ماده را توضیح دهید.","طرز تهیهٔ یک غذای ساده را در ۶ تا ۸ جمله، با واژه‌های ابتدا، سپس، بعد از آن و در پایان شرح دهید.","دربارهٔ عادت‌های غذایی خانوادهٔ خود یک پاراگراف ۸ تا ۱۰ جمله‌ای بنویسید."],
+speaking:["کدام غذای افغانی را بیشتر دوست دارید و چرا؟","برای تهیهٔ غذای مورد علاقه‌تان به چه موادی ضرورت دارید؟","در خانه معمولاً چه کسی غذا آماده می‌کند؟ شما چگونه کمک می‌کنید؟","یک دستور پخت ساده را مرحله‌به‌مرحله توضیح دهید.","به نظر شما غذای سالم چه ویژگی‌هایی دارد؟"]
+}
+};
+function buildAdvancedContent(index){
+const d=advancedUnits[index];if(!d)return null;
+const words=d.words.map((w,i)=>'<div class="word"><div class="dari">'+w[0]+'</div><b>'+w[1]+'</b></div>').join("");
+const sentences=d.sentences.map((s,i)=>'<div class="sentence"><b>'+d.words[i][0]+'</b><div class="dari">'+s[0]+'</div><div>'+s[1]+'</div></div>').join("");
+const quiz=(id,items)=>'<div id="'+id+'">'+items.map((q,i)=>'<div class="question"><b>'+(i+1)+'. '+q[0]+'</b><div class="options">'+q[1].map((a,j)=>'<button type="button" data-q="'+i+'" data-a="'+j+'">'+a+'</button>').join("")+'</div><small></small></div>').join("")+'</div>';
+const readingQuestions=[
+["برای چه مناسبتی غذا آماده کردند؟",["برای مهمانی دوستان","برای خانواده در روز جمعه","برای عروسی"],1],
+["مادر چه موادی از بازار خرید؟",["برنج، گوشت و سبزیجات","نان و شیر","ماهی و لوبیا"],0],
+["نویسنده چه چیزی آماده کرد؟",["شیرینی","سالاد تازه","چای"],1],
+["غذا چگونه پخته شد؟",["با حرارت زیاد","با حرارت کم","بدون آب"],1],
+["پیام اصلی متن چیست؟",["آشپزی و همکاری خانوادگی","خرید گران","غذای رستوران"],0]
+];
+const listeningQuestions=[
+["مشتری چند کیلو کچالو می‌خواهد؟",["نیم کیلو","یک کیلو","دو کیلو"],1],
+["چه مقدار پیاز می‌خواهد؟",["نیم کیلو","یک کیلو","دو کیلو"],0],
+["مشتری چند کیلو بادنجان می‌خواهد؟",["یک کیلو","نیم کیلو","دو کیلو"],2],
+["آیا مشتری سیب هم می‌خرد؟",["بلی","نخیر"],0],
+["در پایان مشتری چه می‌خواهد؟",["قیمت همه را حساب کنند","کیسهٔ برنج","تخفیف"],0]
+];
+const practice=[
+["برای تهیهٔ غذا، مواد لازم را _____ می‌کنیم.",["آماده","آماده‌کردن","آماده‌شده"],0],
+["ابتدا آب را _____ می‌آوریم.",["جوش","جوشانده","به جوش"],2],
+["این سیب‌ها تازه‌اند و مزهٔ _____ دارند.",["شیرین","شیرینی","شیرین‌تر"],0],
+["گوشت را با حرارت کم _____ کنید.",["پختن","بپزید","پخته"],1],
+["پیش از پختن، کچالو را _____ کنید.",["پوست","پوست‌کردن","پوست‌کنده"],0],
+["کدام جمله درست است؟",["پیاز را ریز می‌کنم.","پیاز ریز را می‌کنم.","ریز پیاز می‌کنم را."],0],
+["«دستور پخت» به انگلیسی چیست؟",["Recipe","Receipt","Menu"],0],
+["برای سالاد از سبزیجات _____ استفاده کنید.",["تازه","تازگی","تازه‌گی"],0],
+["غذا شور شده است؛ باید نمک _____ اضافه کنیم.",["کمتر","بیشتر","بسیار"],0],
+["پس از آماده‌شدن غذا، آن را در _____ بریزید.",["ظرف","آرد","روغن"],0]
+];
+const exam=[
+["«مواد غذایی» به انگلیسی چیست؟",["Ingredients/food items","Furniture","Clothes"],0],
+["معنی «جوشاندن» چیست؟",["To boil","To fry","To peel"],0],
+["«ترش» به چه معناست؟",["Sweet","Sour","Salty"],1],
+["کدام واژه به معنای «دستور پخت» است؟",["Recipe","Meal","Amount"],0],
+["«آرد» به انگلیسی چیست؟",["Flour","Oil","Salt"],0],
+["کدام جمله درست است؟",["روغن را گرم کنید.","روغن را گرم می‌کنید را.","گرم روغن را کنید."],0],
+["برای تهیهٔ خمیر چه چیزی لازم است؟",["آرد و آب","نمک و چای","میوه و گوشت"],0],
+["کدام عبارت ترتیب را نشان می‌دهد؟",["ابتدا","اما","زیرا"],0],
+["«وعدهٔ غذایی» به انگلیسی چیست؟",["Meal","Spice","Taste"],0],
+["کدام ماده معمولاً برای سرخ‌کردن استفاده می‌شود؟",["روغن","آرد","شکر"],0],
+["در متن، غذا برای چه کسی آماده شد؟",["خانواده","همسایه‌ها","فروشنده"],0],
+["مادر مواد غذایی را از کجا خرید؟",["بازار","مکتب","شفاخانه"],0],
+["نویسنده چه چیزی آماده کرد؟",["سالاد","برنج","چای"],0],
+["غذا با چه حرارتی پخته شد؟",["کم","زیاد","بدون حرارت"],0],
+["خواهر چه کاری انجام داد؟",["میز را چید","گوشت را خرید","بازار رفت"],0],
+["برای بیان ترتیب کدام واژه مناسب است؟",["سپس","ولی","شاید"],0],
+["کدام جمله دربارهٔ غذای سالم درست است؟",["میوه و سبزی تازه مفید است.","فقط شیرینی کافی است.","نمک زیاد همیشه خوب است."],0],
+["«کچالو» به انگلیسی چیست؟",["Potato","Tomato","Carrot"],0],
+["کدام فعل به معنای To fry است؟",["سرخ‌کردن","جوشاندن","شستن"],0],
+["«این غذا بیش از اندازه شور است» یعنی چه؟",["The food is too salty.","The food is sweet.","The food is cold."],0]
+];
+const speaking=d.speaking.map((q,i)=>'<div class="speaking-card" dir="rtl"><b>'+(i+1)+'. '+q+'</b><p class="note">پاسخ خود را در ۲ تا ۴ جمله بیان کنید و از واژه‌های یونت استفاده نمایید.</p><textarea rows="3" placeholder="پاسخ خود را به دری بنویسید..."></textarea></div>').join("");
+return [
+'<h3>Section 1 — Words · واژه‌ها</h3><div class="words">'+words+'</div>',
+'<h3>Section 2 — Words in Sentences · واژه‌ها در جمله</h3>'+sentences,
+'<h3>'+d.readingTitle+'</h3><p dir="rtl" class="dari">'+d.reading+'</p><h3>English Translation</h3><p>'+d.english+'</p>',
+'<h3>Section 4 — Reading Practice · درک مطلب</h3><p dir="rtl">بر اساس متن، پاسخ درست را انتخاب کنید.</p>'+quiz("readingQuiz",readingQuestions),
+'<h3>Section 5 — Writing · نوشتن</h3>'+d.writing.map((w,i)=>'<section class="writing-task" dir="rtl"><h4>وظیفهٔ '+(i+1)+'</h4><p>'+w+'</p><textarea rows="'+(i===2?7:4)+'" id="advWriting'+i+'" placeholder="پاسخ خود را اینجا بنویسید..."></textarea></section>').join("")+'<button class="btn" id="advSave">ذخیرهٔ نوشته‌ها</button><span id="advStatus"></span>',
+'<h3>Section 6 — Listening · شنیدن</h3><p dir="rtl" class="dari">'+d.listening+'</p><p class="note">متن را دو بار بخوانید یا از یک گوینده بخواهید آن را برایتان بخواند؛ سپس پرسش‌ها را پاسخ دهید.</p>'+quiz("listeningQuiz",listeningQuestions),
+'<h3>Section 7 — Speaking · صحبت‌کردن</h3>'+speaking,
+'<h3>Section 8 — Practice · تمرین</h3>'+quiz("practice",practice),
+'<h3>Section 9 — Lesson Exam · امتحان یونت</h3>'+quiz("exam",exam)
+];
+}
+
+function bindInlineQuiz(id){
+const root=document.getElementById(id);if(!root)return;
+root.querySelectorAll(".question").forEach((q,i)=>q.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+if(q.dataset.done)return;q.dataset.done="1";const ok=Number(b.dataset.a)===0;
+q.querySelectorAll("button").forEach(x=>{x.disabled=true;if(Number(x.dataset.a)===0)x.classList.add("correct")});
+if(!ok)b.classList.add("wrong");q.querySelector("small").textContent=ok?"آفرین! پاسخ درست است.":"پاسخ درست: "+q.querySelectorAll("button")[0].textContent;
+}));
+}
+function bindAdvancedWriting(){
+const btn=document.getElementById("advSave");if(!btn)return;
+document.querySelectorAll("[id^=advWriting]").forEach((el,i)=>{try{el.value=localStorage.getItem("A2U"+(unit+1)+"W"+i)||""}catch(e){}});
+btn.onclick=()=>{try{document.querySelectorAll("[id^=advWriting]").forEach((el,i)=>localStorage.setItem("A2U"+(unit+1)+"W"+i,el.value));document.getElementById("advStatus").textContent=" نوشته‌ها ذخیره شد."}catch(e){document.getElementById("advStatus").textContent="ذخیره نشد؛ متن را کاپی کنید."}};
+}
+\nfunction openLesson(){document.getElementById("lesson").hidden=false;document.getElementById("lesson").scrollIntoView({behavior:"smooth"});render()}
+function render(){document.getElementById("tabs").innerHTML=stages.map((s,i)=>'<button class="tab '+(i===current?"active":"")+'" data-i="'+i+'">'+(i+1)+". "+s+"</button>").join("");document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{current=+b.dataset.i;render()});document.getElementById("prev").disabled=current===0;document.getElementById("stage").innerHTML=unit===1?content2[current]:(unit===0?content[current]:buildAdvancedContent(unit)[current]);document.getElementById("lessonUnitBadge").textContent="A2 · Unit "+String(unit+1).padStart(2,"0");document.getElementById("lessonUnitTitle").textContent=titles[unit];document.getElementById("lessonUnitDescription").textContent=unit===1?"Talk about family members, relationships, personality and family responsibilities.":(advancedUnits[unit]?.description||"Describe daily activities, routines and schedules using time expressions and frequency adverbs.");const toggle=document.getElementById("pronunciationToggle");toggle.checked=!!pronunciationByUnit[unit];applyPronunciation();toggle.onchange=()=>{pronunciationByUnit[unit]=toggle.checked;applyPronunciation()};}
 const content=[
 '<h3>Section 1 — Words · واژه‌ها</h3><div class="words">'+vocab.map(w=>'<div class="word"><div class="dari">'+w[0]+'</div><div class="roman pronunciation-text">'+w[1]+'</div><b>'+w[2]+'</b></div>').join("")+'</div>',
 '<h3>Section 2 — Words in Sentences · واژه‌ها در جمله</h3>'+sent.map((s,i)=>'<div class="sentence"><b>'+vocab[i][0]+'</b><div class="dari">'+s[0]+'</div><small class="pronunciation-text">'+s[1]+'</small><div>'+s[2]+'</div></div>').join(""),
@@ -314,7 +431,7 @@ document.getElementById("listenFeedback"+i).textContent=ok?"آفرین! پاسخ
 });
 }
 function addQuiz(id,qs){let root=document.getElementById(id);root.innerHTML=qs.map((q,i)=>'<div class="question"><b>'+(i+1)+'. '+q[0]+'</b><div class="options">'+q[1].map((o,j)=>'<button data-q="'+i+'" data-a="'+j+'">'+o+'</button>').join("")+'</div><small id="'+id+'f'+i+'"></small></div>').join("");let score=0,done=0;root.querySelectorAll("button").forEach(b=>b.onclick=()=>{let i=+b.dataset.q;if(root.dataset["d"+i])return;root.dataset["d"+i]=1;done++;let ok=+b.dataset.a===qs[i][2];if(ok)score++;document.getElementById(id+"f"+i).textContent=ok?"درست است!":"پاسخ درست: "+qs[i][1][qs[i][2]];root.querySelectorAll('button[data-q="'+i+'"]').forEach(x=>x.disabled=true);if(done===qs.length&&id==="exam"){let p=document.createElement("p");p.className="note";p.textContent="نتیجه: "+score+" از "+qs.length+" نمره. بخش نوشتن جداگانه ارزیابی می‌شود.";root.appendChild(p)}})}
-document.getElementById("prev").onclick=()=>{if(current>0){current--;render()}};document.getElementById("next").onclick=()=>{if(current<8){current++;render()}else alert(unit===1?"آفرین! یونت دوم را به پایان رساندید.":"آفرین! یونت اول را به پایان رساندید. یونت دوم آماده است.")};document.getElementById("all").onclick=()=>{document.getElementById("lesson").hidden=true;document.getElementById("units").scrollIntoView({behavior:"smooth"})};
+document.getElementById("prev").onclick=()=>{if(current>0){current--;render()}};document.getElementById("next").onclick=()=>{if(current<8){current++;render()}else alert("آفرین! این یونت را به پایان رساندید.")};document.getElementById("all").onclick=()=>{document.getElementById("lesson").hidden=true;document.getElementById("units").scrollIntoView({behavior:"smooth"})};
 function setupWritingSection(){
 const tasks=[{id:"writingTask1",counter:"counterTask1"},{id:"writingTask2",counter:"counterTask2"},{id:"writingTask3",counter:"counterTask3"}];
 function counts(value){const trimmed=value.trim();return{words:trimmed?trimmed.split(/\s+/u).length:0,sentences:trimmed?(trimmed.match(/[.!?؟۔]+/gu)||[]).length:0}}
@@ -331,12 +448,12 @@ catch(e){document.getElementById("writingStatus").textContent="Unable to save. P
 }
 const oldRender=render;render=function(){
 oldRender();
-if(current===3){if(unit===1)addQuiz("readingQuiz",u2ReadingQuestions);else addReadingQuiz();}
-if(current===5){if(unit===1)addQuiz("u2ListeningQuiz",u2ListeningQuestions);else addListeningQuiz();}
-if(current===7){if(unit===1)addQuiz("u2Practice",u2Practice);else addQuiz("practice",practice);}
-if(current===8){if(unit===1)addQuiz("u2Exam",u2Exam);else addQuiz("exam",exam);}
-if(current===4){if(unit===1)setupUnit2Writing();else setupWritingSection();}
-if(current===6){if(unit===1)setupUnit2Speaking();else setupSpeakingSection();}
+if(current===3){if(unit===1)addQuiz("readingQuiz",u2ReadingQuestions);else if(unit===0)addReadingQuiz();else bindInlineQuiz("readingQuiz");}
+if(current===5){if(unit===1)addQuiz("u2ListeningQuiz",u2ListeningQuestions);else if(unit===0)addListeningQuiz();else bindInlineQuiz("listeningQuiz");}
+if(current===7){if(unit===1)addQuiz("u2Practice",u2Practice);else if(unit===0)addQuiz("practice",practice);else bindInlineQuiz("practice");}
+if(current===8){if(unit===1)addQuiz("u2Exam",u2Exam);else if(unit===0)addQuiz("exam",exam);else bindInlineQuiz("exam");}
+if(current===4){if(unit===1)setupUnit2Writing();else if(unit===0)setupWritingSection();else bindAdvancedWriting();}
+if(current===6){if(unit===1)setupUnit2Speaking();else if(unit===0)setupSpeakingSection();}
 const toggle=document.getElementById("pronunciationToggle");
 if(toggle){const label=toggle.closest(".pronunciation-toggle");if(label)label.hidden=![0,1,2,3,5,6,7,8].includes(current)}
 applyPronunciation();
