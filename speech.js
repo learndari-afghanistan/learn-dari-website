@@ -1,7 +1,18 @@
 /* Learn Dari — temporary browser speech for Dari vocabulary and short phrases. Native-speaker recordings are planned separately. */
 (() => {
   "use strict";
-  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+  const supported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const updateUnsupportedNote = () => {
+    if (supported) return;
+    document.querySelectorAll(".tts-note").forEach(note => {
+      note.textContent = "Browser speech is not supported here. Native-speaker recordings are planned.";
+    });
+  };
+  if (!supported) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", updateUnsupportedNote, { once: true });
+    else updateUnsupportedNote();
+    return;
+  }
   const selector = ".fa, .dari, .sentence-dari, .single-word-dari";
   function addButtons(root) {
     const elements = [];
