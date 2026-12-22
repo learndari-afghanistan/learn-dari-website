@@ -2093,7 +2093,7 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
  #unitList .guided-unit .sentence-controls>*{width:100%!important}
 }
 
-.skip-link{position:absolute;top:-100px;left:12px;z-index:1000;padding:10px 14px;background:#fff;color:#742044;border:2px solid #742044;border-radius:8px;font-weight:800}.skip-link:focus{top:12px}.tts-note{padding:10px 14px;margin:12px 0;background:#fff8e8;border:1px solid #d9bd7b;border-radius:10px;color:#5b4618;font-size:13px}.tts-listen-button{display:inline-flex;align-items:center;gap:5px;margin:5px 7px;padding:5px 10px;border:1px solid #087f75;border-radius:20px;background:#e9f5f1;color:#075d56;font-size:12px;font-weight:750;cursor:pointer}.tts-listen-button:focus-visible{outline:3px solid #8a5c00;outline-offset:2px}
+.skip-link{position:absolute;top:-100px;left:12px;z-index:1000;padding:10px 14px;background:#fff;color:#742044;border:2px solid #742044;border-radius:8px;font-weight:800}.skip-link:focus{top:12px}.tts-note{padding:10px 14px;margin:12px 0;background:#fff8e8;border:1px solid #d9bd7b;border-radius:10px;color:#5b4618;font-size:13px}.tts-listen-button{display:inline-flex;align-items:center;gap:5px;margin:5px 7px;padding:5px 10px;border:1px solid #087f75;border-radius:20px;background:#e9f5f1;color:#075d56;font-size:12px;font-weight:750;cursor:pointer}.tts-listen-button:focus-visible{outline:3px solid #8a5c00;outline-offset:2px}:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #7f2452!important;outline-offset:3px!important}
 </style>
 <script src="speech.js" defer></script>
 </head>
@@ -2114,7 +2114,7 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 <ol><li>Learn every word and its meaning.</li><li>Study how each word is used in a sentence.</li><li>Read the complete text and practise reading it in parts.</li><li>Complete the writing task.</li><li>Use the listening slots when your recordings are ready.</li><li>Practise speaking, then complete the practice activities.</li><li>Pass the lesson exam to unlock the next unit.</li></ol></article>
 <article class="card"><h2>Pronunciation Notes · یادداشت تلفظ</h2>
 <p>Romanized pronunciation is an approximate guide, not a replacement for listening. <b>kh</b> represents خ, <b>gh</b> represents غ, and <b>sh</b> represents ش. Dari pronunciation can vary by speaker and region.</p>
-<p>Native-speaker recordings are planned. For now, the Listen buttons use temporary browser speech synthesis; voice quality depends on your browser and available voices.</p>
+<p class="tts-note" role="note">Native-speaker recordings are planned. For now, the Listen buttons use temporary browser speech synthesis; voice quality depends on your browser and available voices.</p>
 <p class="small">Tip: read the Dari script aloud slowly, then repeat it at a natural speed.</p></article>
 </section>
 <div id="beginUnitsCard" class="card" style="margin-top:16px;text-align:center"><h2>Your learning path is ready</h2><p>Complete this book guide first. Then open the unit list and begin with Unit 1.</p><button id="beginUnits" type="button" onclick="document.getElementById('overview').hidden=true;document.getElementById('book-guide').hidden=true;document.getElementById('beginUnitsCard').hidden=true;document.getElementById('units').hidden=false;document.getElementById('unitList').hidden=true;try{if(typeof renderUnitMenu==='function')renderUnitMenu()}catch(e){console.error(e)}document.getElementById('units').scrollIntoView({behavior:'smooth',block:'start'})">I have finished the book guide · Open units →</button></div>
