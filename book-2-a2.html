@@ -8,7 +8,7 @@
 .writing-task h4{direction:rtl;text-align:right;color:#a83e6a;margin:0 0 10px;font-size:16px}
 .task-badge{display:inline-block;direction:ltr;unicode-bidi:isolate;color:#fff;background:#a83e6a;border-radius:6px;padding:3px 8px;margin-left:6px;font-size:12px;font-weight:800}
 .task-instruction{direction:rtl;text-align:right;unicode-bidi:plaintext;color:#493541;font-size:15px;line-height:2;margin:8px 0 12px}
-.writing-task textarea{display:block;width:100%;direction:auto;text-align:right;unicode-bidi:plaintext;min-height:110px;resize:vertical;padding:13px;border:1px solid #dfbdcc;border-radius:10px;background:#fff;color:#302532;font:inherit;line-height:1.9}
+.writing-task textarea{display:block;width:100%;text-align:right;unicode-bidi:plaintext;min-height:110px;resize:vertical;padding:13px;border:1px solid #dfbdcc;border-radius:10px;background:#fff;color:#302532;font:inherit;line-height:1.9}
 .writing-task textarea:focus{outline:2px solid #c65b85;border-color:#c65b85}
 .writing-task textarea::placeholder{color:#887782;opacity:1;text-align:right}
 .writing-counter{direction:rtl;text-align:right;margin-top:8px;color:#725361;font-size:12px;font-weight:650}
@@ -143,7 +143,7 @@ function counts(value){const trimmed=value.trim();return{words:trimmed?trimmed.s
 tasks.forEach(task=>{
 const field=document.getElementById(task.id),counter=document.getElementById(task.counter),key="learnDariA2Unit1_"+task.id;
 try{field.value=localStorage.getItem(key)||""}catch(e){field.value=""}
-const update=()=>{const n=counts(field.value);counter.textContent=n.words+" words · "+n.sentences+" sentences"};
+const update=()=>{const n=counts(field.value);counter.textContent=n.words+" واژه · "+n.sentences+" جمله"};
 field.addEventListener("input",update);update();
 });
 document.getElementById("saveWriting").onclick=()=>{
