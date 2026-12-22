@@ -2171,9 +2171,19 @@ const topicRead=[
 ["امروز خوشحال هستم و برای فردا برنامه دارم. شاید با دوستم به پارک برویم و باهم قدم بزنیم.","Today I am happy and I have a plan for tomorrow. Maybe my friend and I will go to the park and walk together."]
 ];
 topicUnits.forEach((t,i)=>{const v=t[2].split(";").map(x=>x.split("|"));const [read,readEn]=topicRead[i];units.push({title:t[0],goal:t[1],v,read,readEn,write:"Write five simple Dari sentences about "+t[0].toLowerCase()+". Use at least five words from this unit.",speak:[["A","سلام، امروز چه کار می‌کنید؟","Salaam, emroz che kaar mekonid?","Hello, what are you doing today?"],["B","من "+v[0][0]+" را یاد می‌گیرم.","Man "+v[0][0]+" raa yaad megeram.","I am learning this new word."],["A","بسیار خوب، تشکر!","Besyaar khub, tashakor!","Very good, thank you!"]],grammar:"Build short Dari sentences with a clear subject and verb. Practise the new vocabulary in the context of "+t[0].toLowerCase()+". Use این (this), آن (that), من (I) and شما (you) to make simple statements and questions.",task:"What does "+v[0][0]+" mean?",opts:[v[0][2],v[1][2],v[2][2]],correct:v[0][2]});});
+units[1].v=[["اسم","Esm","Name"],["نام","Nām","Name (formal)"],["من","Man","I / me"],["شما","Shomā","You (polite)"],["تو","To","You (informal)"],["او","U","He / she"],["ما","Mā","We"],["افغانستان","Afghānestān","Afghanistan"],["کشور","Keshwar","Country"],["شهر","Shahr","City"],["اهل","Ahl","From / native of"],["از","Az","From"],["کجا","Kojā","Where"],["زندگی","Zendagi","Life"],["زندگی کردن","Zendagi kardan","To live"],["هستم","Hastam","I am"],["هستید","Hastid","You are (polite)"],["محصل","Mohasel","Student"],["کارمند","Kārmand","Employee"],["خوش شدم","Khosh shodam","Nice to meet you"]];
+units[1].title="Introducing Yourself · معرفی خود";
+units[1].goal="Introduce yourself, ask someone’s name and origin, and say where you live or study.";
+units[1].read="سلام! نام من مریم است. من از افغانستان هستم و اهل کابل هستم. من محصل هستم. شما اهل کجا هستید؟ خوش شدم که با شما آشنا شدم.";
+units[1].readEn="Hello! My name is Maryam. I am from Afghanistan and I am from Kabul. I am a student. Where are you from? Nice to meet you.";
+units[1].write="Write a short self-introduction in Dari. Include your name, country, city, whether you are a student or employee, and a polite greeting.";
+units[1].grammar="Use من (man) for I, شما (shomā) for polite you, and او (u) for he or she. Use از (az) for from and اهل (ahl) to say where someone is from. من محصل هستم means I am a student; شما اهل کجا هستید؟ means Where are you from?";
+units[1].task="Choose the correct polite question: Where are you from?";
+units[1].opts=["شما اهل کجا هستید؟","من محصل هستم.","نام من مریم است."];
+units[1].correct="شما اهل کجا هستید؟";
 units[2].v[3]=['قاره','Qaara','Continent'];units[6].v[16]=['سپیده‌دم','Sepida-dam','Dawn'];units[8].v[6]=['هزینه','Hazine','Cost'];units[9].v[6]=['اجازه','Ejaaza','Permission'];units[9].v[7]=['پوزش','Pozesh','Apology'];units[17].v[14]=['عقب','Aqab','Behind'];units[17].v[17]=['فاصله','Faasela','Distance'];units[17].v[18]=['مقابل','Moqaabel','Opposite'];units[18].v[18]=['روباه','Robaah','Fox'];
 
-units[1].readRoman="Salaam!|Esm-e man Maryam ast.|Man az Afghanistan hastam.|Man mohasel hastam.|Khosh shodam ke baa shomaa aashnaa shodam.";
+units[1].readRoman="Salaam!|Nām-e man Maryam ast.|Man az Afghānestān hastam wa ahl-e Kābul hastam.|Man mohasel hastam.|Shomā ahl-e kojā hastid?|Khosh shodam ke bā shomā āshenā shodam.";
 units[2].readRoman="Afghanistan keshwar-e man ast.|Kaabul paaytakht-e Afghanistan ast.|Dar Afghanistan mardom be zabaan-haa-ye mokhtalef sohbat mekonand.|Dari yeki az zabaan-haa-ye rasmi-ye Afghanistan ast.";
 units[3].readRoman="Naam-e man Farid ast.|Man bist saal daaram.|Baraadaram hijdah saal daarad.|Maa do khaahar wa yak baraadar daarim.";
 units[4].readRoman="In khaanewaada-ye man ast.|Pedaram moallem wa maadaram daaktar ast.|Man yak baraadar wa do khaahar daaram.|Maa baa ham zendagi mekonim.";
@@ -2216,6 +2226,28 @@ const unitOneExamples={
 "خوب":{dari:"این کتاب خوب است.",roman:"In ketāb khub ast.",en:"This book is good."},
 "کلان":{dari:"این موتر کلان است.",roman:"In motor kalān ast.",en:"This car is big."}
 };
+const unitTwoExamples={
+"اسم":{dari:"اسم من مریم است.",roman:"Esm-e man Maryam ast.",en:"My name is Maryam."},
+"نام":{dari:"نام شما چیست؟",roman:"Nām-e shomā chist?",en:"What is your name?"},
+"من":{dari:"من از افغانستان هستم.",roman:"Man az Afghānestān hastam.",en:"I am from Afghanistan."},
+"شما":{dari:"شما اهل کجا هستید؟",roman:"Shomā ahl-e kojā hastid?",en:"Where are you from? (polite)"},
+"تو":{dari:"تو در کدام شهر زندگی می‌کنی؟",roman:"To dar kodām shahr zendagi mekoni?",en:"Which city do you live in? (informal)"},
+"او":{dari:"او محصل است.",roman:"U mohasel ast.",en:"He/She is a student."},
+"ما":{dari:"ما در کابل زندگی می‌کنیم.",roman:"Mā dar Kābul zendagi mekonim.",en:"We live in Kabul."},
+"افغانستان":{dari:"افغانستان کشور من است.",roman:"Afghānestān keshwar-e man ast.",en:"Afghanistan is my country."},
+"کشور":{dari:"کشور شما کدام است؟",roman:"Keshwar-e shomā kodām ast?",en:"Which country are you from?"},
+"شهر":{dari:"شهر من کابل است.",roman:"Shahr-e man Kābul ast.",en:"My city is Kabul."},
+"اهل":{dari:"من اهل کابل هستم.",roman:"Man ahl-e Kābul hastam.",en:"I am from Kabul."},
+"از":{dari:"من از افغانستان هستم.",roman:"Man az Afghānestān hastam.",en:"I am from Afghanistan."},
+"کجا":{dari:"شما کجا زندگی می‌کنید؟",roman:"Shomā kojā zendagi mekonid?",en:"Where do you live?"},
+"زندگی":{dari:"زندگی در کابل جالب است.",roman:"Zendagi dar Kābul jāleb ast.",en:"Life in Kabul is interesting."},
+"زندگی کردن":{dari:"من دوست دارم در کابل زندگی کنم.",roman:"Man dust dāram dar Kābul zendagi konam.",en:"I like living in Kabul."},
+"هستم":{dari:"من محصل هستم.",roman:"Man mohasel hastam.",en:"I am a student."},
+"هستید":{dari:"آیا شما کارمند هستید؟",roman:"Āyā shomā kārmand hastid?",en:"Are you an employee?"},
+"محصل":{dari:"من در پوهنتون محصل هستم.",roman:"Man dar pohantun mohasel hastam.",en:"I am a university student."},
+"کارمند":{dari:"او در یک شرکت کارمند است.",roman:"U dar yak sherkat kārmand ast.",en:"He/She is an employee at a company."},
+"خوش شدم":{dari:"از آشنایی با شما خوش شدم.",roman:"Az āshenāyi bā shomā khosh shodam.",en:"Nice to meet you."}
+};
 const unitOneReading={
 dariParts:["خانهٔ ما بزرگ است و موترِ پدر کلان است.","مادرِ من مهربان است و غذا آماده است.","برادرِ من جوان است و خواهرِ من کتاب می‌خواند.","دوستِ من شاگردِ خوب است و کتاب و قلمِ آبی دارد.","مکتبِ ما نزدیک است و استاد در مکتب است.","امروز روزِ خوبی است؛ من نان می‌خورم و آب و چای می‌نوشم.","شب آرام است و شهرِ ما زیبا است."],
 enParts:["Our house is big and my father’s car is big.","My mother is kind and the food is ready.","My brother is young and my sister reads a book.","My friend is a good student and has a book and a blue pen.","Our school is near and the teacher is at school.","Today is a good day; I eat bread and drink water and tea.","The night is quiet and our city is beautiful."],
@@ -2246,7 +2278,7 @@ const imageFor={
 };
 function saveStages(){try{localStorage.setItem(stageKey,JSON.stringify(stageData))}catch(e){}}
 function stateFor(i){if(!stageData[i]||typeof stageData[i]!=='object')stageData[i]={current:0,done:[],examPassed:false,wordIndex:0,itemIndex:0};const st=stageData[i];if(!Number.isInteger(st.current)||st.current<0||st.current>8)st.current=0;if(!Array.isArray(st.done))st.done=[];st.done=st.done.filter(n=>Number.isInteger(n)&&n>=0&&n<=8);if(typeof st.examPassed!=='boolean')st.examPassed=false;if(!Array.isArray(st.readingPracticeAnswers))st.readingPracticeAnswers=[];if(!Array.isArray(st.practiceAnswers))st.practiceAnswers=[];if(!Array.isArray(st.speakingPracticed))st.speakingPracticed=[];if(!Array.isArray(st.practiceSelections))st.practiceSelections=[];if(!Array.isArray(st.examAnswers))st.examAnswers=[];if(typeof st.examSubmitted!=='boolean')st.examSubmitted=false;if(st.speakingVersion!==2){st.speakingPracticed=[];st.done=st.done.filter(n=>n!==6);st.speakingVersion=2;}if(st.practiceVersion!==2){st.practiceAnswers=[];st.practiceSelections=[];st.done=st.done.filter(n=>n!==7);st.practiceVersion=2;}if(st.lessonExamVersion!==2){st.examAnswers=[];st.examSubmitted=!!st.examPassed;if(!Number.isFinite(st.examScore))st.examScore=st.examPassed?5:0;st.lessonExamVersion=2;}if(!Array.isArray(st.listeningAnswers))st.listeningAnswers=[];if(typeof st.listeningCompleted!=='boolean')st.listeningCompleted=false;if(!st.writingAnswers||typeof st.writingAnswers!=='object')st.writingAnswers={};if(!Number.isInteger(st.wordIndex)||st.wordIndex<0)st.wordIndex=0;if(!Number.isInteger(st.itemIndex)||st.itemIndex<0)st.itemIndex=0;return st}
-function sentenceFor(i,w){const ex=i===0?unitOneExamples[w[0]]:null;if(ex)return ex;const k=(units[i].v.indexOf(w)+i)%5;const p=[['این واژهٔ «'+w[0]+'» است.','In waazha-ye “'+w[1]+'” ast.','This is the word “'+w[2]+'”.'],['من واژهٔ «'+w[0]+'» را تمرین می‌کنم.','Man waazha-ye “'+w[1]+'” raa tamrin mekonam.','I practise the word “'+w[2]+'”.'],['استاد واژهٔ «'+w[0]+'» را می‌گوید.','Ostaad waazha-ye “'+w[1]+'” raa megooyad.','The teacher says the word “'+w[2]+'”.'],['شاگرد واژهٔ «'+w[0]+'» را می‌نویسد.','Shaagerd waazha-ye “'+w[1]+'” raa menewesad.','The student writes the word “'+w[2]+'”.'],['من معنی واژهٔ «'+w[0]+'» را می‌دانم.','Man ma’ni-ye waazha-ye “'+w[1]+'” raa medaanam.','I know the meaning of the word “'+w[2]+'”.']];return{dari:p[k][0],roman:p[k][1],en:p[k][2]}}
+function sentenceFor(i,w){const ex=i===0?unitOneExamples[w[0]]:i===1?unitTwoExamples[w[0]]:null;if(ex)return ex;const k=(units[i].v.indexOf(w)+i)%5;const p=[['این واژهٔ «'+w[0]+'» است.','In waazha-ye “'+w[1]+'” ast.','This is the word “'+w[2]+'”.'],['من واژهٔ «'+w[0]+'» را تمرین می‌کنم.','Man waazha-ye “'+w[1]+'” raa tamrin mekonam.','I practise the word “'+w[2]+'”.'],['استاد واژهٔ «'+w[0]+'» را می‌گوید.','Ostaad waazha-ye “'+w[1]+'” raa megooyad.','The teacher says the word “'+w[2]+'”.'],['شاگرد واژهٔ «'+w[0]+'» را می‌نویسد.','Shaagerd waazha-ye “'+w[1]+'” raa menewesad.','The student writes the word “'+w[2]+'”.'],['من معنی واژهٔ «'+w[0]+'» را می‌دانم.','Man ma’ni-ye waazha-ye “'+w[1]+'” raa medaanam.','I know the meaning of the word “'+w[2]+'”.']];return{dari:p[k][0],roman:p[k][1],en:p[k][2]}}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function readingParts(u){const words=u.read.split(/(?<=[.!؟])\s+/).filter(Boolean);return words.length>1?words:[u.read]}
 function renderUnit(i){
