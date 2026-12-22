@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://learndari-afghanistan.github.io/learn-dari-website/sitemap.xml
