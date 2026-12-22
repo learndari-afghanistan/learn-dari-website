@@ -14,3 +14,9 @@
 .reading-sentence .dari{direction:rtl;text-align:right;line-height:2}
 .sentence-tools .translit,.sentence-tools #active-english{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:14px;line-height:1.55}
 @media(max-width:680px){.brand{font-size:19px}.creator-mini{font-size:10px}.header-inner{align-items:flex-start}.main-nav{flex-wrap:wrap;justify-content:flex-start}.reading-card{padding:14px}.sentence-tools{padding:11px}.controls .btn{flex:1 1 auto;min-width:0}}
+
+
+/* Keyboard focus and skip navigation */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #7f2452;outline-offset:3px}
+.skip-link{position:absolute;top:-100px;left:12px;z-index:1000;padding:10px 14px;background:#fff;color:#742044;border:2px solid #742044;border-radius:8px;font-weight:800}
+.skip-link:focus{top:12px}
