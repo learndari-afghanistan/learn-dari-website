@@ -62,6 +62,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* Clear, focused lesson flow: one open section at a time */
 #book-guide{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#book-guide .card{padding:14px}#book-guide h2{font-size:18px;margin:0 0 5px}#book-guide p,#book-guide li{font-size:13px;line-height:1.4}#book-guide ol{margin:6px 0;padding-left:19px}@media(max-width:700px){#book-guide{grid-template-columns:1fr 1fr}#book-guide .card{padding:10px}#book-guide p,#book-guide li{font-size:11px}#book-guide ol{padding-left:16px}}
+/* Course contents helper text: separate description and pronunciation toggle rows */
+#units>.units-description{display:block;margin:4px 0 7px;line-height:1.35}
+#units .pron-control{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#units .roman-toggle-label{display:flex;align-items:center;gap:7px;line-height:1.35}
+#units .roman-toggle-label input{flex:0 0 auto;margin:0}
+#units .roman-toggle-help{display:block;margin:0 0 0 22px;font-size:11px;line-height:1.25}
+.unit-menu-grid .unit-menu-progress{font-size:10px;color:#60736b;line-height:1.2;margin-top:3px}
+.unit-menu-grid .unit-menu-action{font-size:10px;font-weight:800;color:#087f75;margin-top:4px}
+.unit-menu-grid button:disabled .unit-menu-action{color:#82918a}
 /* Unit chooser: all 20 units fit in one viewport without page scrolling */
 #units:not([hidden]){min-height:calc(100svh - 110px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-top:8px;padding-bottom:8px}
 #units>.eyebrow{margin-bottom:3px}
@@ -1588,8 +1597,8 @@ button,.btn,.stage-tab.active{background:#b84d83;color:#fff}
 <p class="small">Tip: read the Dari script aloud slowly, then repeat it at a natural speed.</p></article>
 </section>
 <div id="beginUnitsCard" class="card" style="margin-top:16px;text-align:center"><h2>Your learning path is ready</h2><p>Complete this book guide first. Then open the unit list and begin with Unit 1.</p><button id="beginUnits" type="button" onclick="document.getElementById('overview').hidden=true;document.getElementById('book-guide').hidden=true;document.getElementById('beginUnitsCard').hidden=true;document.getElementById('units').hidden=false;document.getElementById('unitList').hidden=true;try{if(typeof renderUnitMenu==='function')renderUnitMenu()}catch(e){console.error(e)}document.getElementById('units').scrollIntoView({behavior:'smooth',block:'start'})">I have finished the book guide · Open units →</button></div>
-<section id="units" hidden><div class="eyebrow">Course contents</div><h2>Twenty units · بیست درس</h2><p>Use the play buttons to hear available device speech. Read the English meaning and pronunciation beside each Dari word.</p>
-<div class="pron-control"><label><input id="showRoman" type="checkbox" checked> Show pronunciation in English letters</label><span class="small muted">Turn this off to hide Romanized pronunciation.</span></div><div id="unitUnlockList" class="unit-menu-grid"></div>
+<section id="units" hidden><div class="eyebrow">Course contents · فهرست درس‌ها</div><h2>20 course units · بیست درس</h2><p class="units-description">Book 1 contains 20 planned course units. Unit 1 has 20 vocabulary words. Read the English meaning and pronunciation beside each Dari word.</p>
+<div class="pron-control"><label class="roman-toggle-label"><input id="showRoman" type="checkbox" checked> <span>Show pronunciation in English letters</span></label><p class="roman-toggle-help">Turn this off to hide Romanized pronunciation.</p></div><div id="unitUnlockList" class="unit-menu-grid" aria-live="polite"></div>
 </section>
 <div id="unitList" hidden></div>
 <section class="panel quiz" id="exam" hidden>
@@ -2028,20 +2037,14 @@ function renderUnit(i){
      }catch(error){console.error('Finish Listening navigation failed:',error);}
     });}else{console.error('Finish Listening button was not found in the rendered DOM.');}
   }
-  panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback'),buttons=[...panel.querySelectorAll('.unit1-reading-answer')],correct=btn.dataset.answer===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.answer===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.readingPracticeAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';if(idx===totconst finishButton=panel.querySelector('#listeningFinishBtn');
-    if(finishButton){finishButton.addEventListener('click',()=>{
-     try{
-      const completed=st.listeningAnswers.filter(answer=>answer===true).length;
-      if(completed!==total){const feedback=panel.querySelector('.listening-feedback');if(feedback){feedback.className='answer listening-feedback listening-audio-error';feedback.textContent='Complete all '+total+' listening questions correctly first ('+completed+'/'+total+'). · نخست به تمام '+total+' پرسش پاسخ درست بدهید.';}return;}
-      if(!st.done.includes(5))st.done.push(5);
-      st.listeningCompleted=true;st.current=6;st.itemIndex=0;saveStages();
-      localStorage.setItem('learndari_book1_section6_completed_unit_'+(i+1),'true');
-      const tab=el.querySelector('.stage-tab[data-stage="5"]');if(tab){tab.classList.add('finished');if(!tab.querySelector('b'))tab.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');}
-      const status=el.querySelector('.stage-status');if(status)status.textContent=st.done.length+'/9 sections completed';
-      const progress=el.querySelector('.unit-progress span');if(progress)progress.style.width=(st.done.length/9*100)+'%';
-      drawStage();
-     }catch(error){console.error('Finish Listening click failed:',error);const feedback=panel.querySelector('.listening-feedback');if(feedback)feedback.textContent='Could not continue. Please reload and try again. · انتقال انجام نشد؛ صفحه را دوباره باز کنید.';}
-    });}else{console.error('Finish Listening button missing after Listening render.');}erySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.practice-feedback'),buttons=[...panel.querySelectorAll('.practice-choice')],correct=btn.dataset.choice===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.choice===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.practiceAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}else{btn.classList.add('is-wrong');feedback.textContent='✕ Not quite. Review the question and try again.';}}));
+  panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback'),buttons=[...panel.querySelectorAll('.unit1-reading-answer')],correct=btn.dataset.answer===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.answer===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.readingPracticeAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';saveStages();
+      const next=panel.querySelector('.item-next');
+      if(next)next.disabled=false;
+     }else{
+      btn.classList.add('is-wrong');
+      feedback.textContent='✕ Not quite. Review the question and try again.';
+     }
+    }));
   panel.querySelectorAll('.grammar-practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.grammar-practice-feedback').textContent=btn.dataset.choice===u.correct?'Correct! “شما” is the polite form of “you”.':'Not quite. The polite form is “شما”.'}));
   }catch(error){
    console.error('Lesson stage render failed', {unit:i+1,stage:s,error});
@@ -2065,7 +2068,13 @@ if(beginUnitsButton){beginUnitsButton.addEventListener('click',event=>{event.pre
 function openUnit(i){unitsSection.hidden=true;unitList.hidden=false;document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);let el=document.getElementById('unit-'+(i+1));if(!el){renderUnit(i);el=document.getElementById('unit-'+(i+1));}if(el){el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'});}}
 function renderUnitMenu(){
  const unlocked=highestUnlockedUnit();
- unitUnlockList.innerHTML=units.map((u,i)=>'<button type="button" class="card" '+(i<=unlocked?'data-open-unit="'+i+'"':'disabled')+' style="text-align:left;background:'+(i<=unlocked?'#fff':'#f1f4f2')+';color:'+(i<=unlocked?'#172b36':'#82918a')+';border:1px solid #e3ebe7;cursor:'+(i<=unlocked?'pointer':'not-allowed')+'"><span class="pill">'+(i<=unlocked?(stateFor(i).examPassed?'✓ Done':(i===unlocked?'Open':'Unlocked')):'🔒 Locked')+'</span><h3>Unit '+(i+1)+'</h3><span class="small">'+u.title+'</span></button>').join('');
+ if(!unitUnlockList){console.error('Course contents container #unitUnlockList is missing.');return;}
+ unitUnlockList.innerHTML=units.map((u,i)=>{
+  const st=stateFor(i),available=i<=unlocked,completed=st.done.length;
+  const status=st.examPassed?'✓ Completed':(available?(i===unlocked?'Available':'Unlocked'):'🔒 Locked');
+  const action=available?'Open unit / Continue →':'Complete the previous unit exam to unlock';
+  return '<button type="button" class="card" '+(available?'data-open-unit="'+i+'"':'disabled')+' aria-label="'+(available?'Open':'Locked')+' Unit '+(i+1)+': '+escapeHtml(u.title)+'" style="text-align:left;background:'+(available?'#fff':'#f1f4f2')+';color:'+(available?'#172b36':'#82918a')+';border:1px solid #e3ebe7;cursor:'+(available?'pointer':'not-allowed')+'"><span class="pill">'+status+'</span><h3>Unit '+(i+1)+' · '+escapeHtml(u.title)+'</h3><span class="small">'+escapeHtml(u.goal||'Study this topic through the nine lesson sections.')+'</span><span class="unit-menu-progress">'+completed+'/9 sections completed</span><span class="unit-menu-action">'+action+'</span></button>';
+ }).join('');
  unitUnlockList.querySelectorAll('[data-open-unit]').forEach(btn=>btn.addEventListener('click',()=>openUnit(Number(btn.dataset.openUnit))));
 }
 units.forEach((u,i)=>{if(i===0||stateFor(i-1).examPassed){renderUnit(i);const el=document.getElementById('unit-'+(i+1));if(el&&i!==0)el.hidden=true;}});
