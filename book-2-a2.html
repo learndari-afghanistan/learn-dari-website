@@ -63,7 +63,7 @@ const titles=["Daily Routines · برنامه‌های روزانه","Family and
 const vocab=[["برنامهٔ روزانه","Barnāma-ye rozāna","Daily routine"],["بیدار شدن","Bidār shodan","To wake up"],["از خواب برخاستن","Az khwāb barkhāstan","To get up"],["آماده کردن","Āmāda kardan","To prepare"],["حمام کردن","Hamām kardan","To take a shower"],["لباس پوشیدن","Lebās pushidan","To get dressed"],["صبحانه","Sobhāna","Breakfast"],["صبحانه خوردن","Sobhāna khordan","To have breakfast"],["ترک کردن","Tark kardan","To leave"],["رسیدن","Residān","To arrive"],["معمولاً","Ma'mulan","Usually"],["گاهی","Gāhi","Sometimes"],["به‌ندرت","Be-nodrat","Rarely"],["فوراً","Fawran","Immediately"],["قبل از","Qabl az","Before"],["بعد از","Ba'd az","After"],["در جریان","Dar jaryān","During"],["برنامهٔ زمانی","Barnāma-ye zamāni","Schedule"],["مصروف","Masruf","Busy"],["وقت آزاد","Waqt-e āzād","Free time"],["استراحت کردن","Estirāhat kardan","To rest"],["برگشتن","Bargashtan","To return"],["ورزش کردن","Warzesh kardan","To exercise"],["تنظیم کردن","Tanzim kardan","To organize"],["عادت","Ādat","Habit"]];
 const sent=[["من برنامهٔ روزانهٔ خود را هر شب تنظیم می‌کنم.","Man barnāma-ye rozāna-ye khod rā har shab tanzim mikonam.","I organize my daily routine every night."],["من هر روز ساعت شش صبح بیدار می‌شوم.","Man har roz sā'at-e shesh sobh bidār mishawam.","I wake up at six every morning."],["برادرم پس از شنیدن زنگ ساعت از خواب برمی‌خیزد.","Barādar am pas az shenidan-e zang-e sā'at az khwāb barkhizad.","My brother gets up after hearing the alarm."],["مادرم پیش از رفتن به کار، نان چاشت را آماده می‌کند.","Mādar am pesh az raftan be kār, nān-e chāsht rā āmāda mikonad.","My mother prepares lunch before going to work."],["من معمولاً صبح‌ها حمام می‌کنم.","Man ma'mulan sobh-hā hamām mikonam.","I usually take a shower in the morning."],["او پس از حمام کردن لباس‌های پاک می‌پوشد.","U pas az hamām kardan lebās-hā-ye pāk mipushad.","He gets dressed in clean clothes after showering."],["صبحانهٔ امروز ما شامل تخم‌مرغ و نان بود.","Sobhāna-ye emroz-e mā shāmel-e tokhm-e morgh wa nān bud.","Our breakfast today included eggs and bread."],["من پیش از رفتن به پوهنتون صبحانه می‌خورم.","Man pesh az raftan be pohantun sobhāna mikhoram.","I have breakfast before going to university."],["پدرم ساعت هفت خانه را ترک می‌کند.","Pedaram sā'at-e haft khāna rā tark mikonad.","My father leaves home at seven."],["من معمولاً ساعت هشت به پوهنتون می‌رسم.","Man ma'mulan sā'at-e hasht be pohantun miresam.","I usually arrive at university at eight."],["خواهرم معمولاً شام را با خانواده می‌خورد.","Khwāharam ma'mulan shām rā bā khānevāda mikhorad.","My sister usually eats dinner with the family."],["من گاهی پس از درس به کتابخانه می‌روم.","Man gāhi pas az dars be ketābkhāna mirawam.","I sometimes go to the library after class."],["او به‌ندرت صبح‌ها ناوقت بیدار می‌شود.","U be-nodrat sobh-hā nāwaqt bidār mishawad.","He rarely wakes up late in the morning."],["وقتی زنگ ساعت به صدا می‌آید، فوراً بیدار می‌شوم.","Waqti zang-e sā'at be sedā miāyad, fawran bidār mishawam.","I wake up immediately when the alarm rings."],["من قبل از خواب کتاب می‌خوانم.","Man qabl az khwāb ketāb mikwānam.","I read a book before sleeping."],["بعد از ختم درس‌ها به خانه برمی‌گردم.","Ba'd az khatm-e dars-hā be khāna barmigardam.","I return home after classes finish."],["او در جریان روز چند بار استراحت می‌کند.","U dar jaryān-e roz chand bār estirāhat mikonad.","He takes breaks several times during the day."],["برنامهٔ زمانی من برای این هفته منظم است.","Barnāma-ye zamāni-ye man barā-ye in hafta munazzam ast.","My schedule is organized this week."],["مادرم امروز بسیار مصروف است.","Mādar am emroz besyār masruf ast.","My mother is very busy today."],["من در وقت آزاد خود زبان انگلیسی می‌آموزم.","Man dar waqt-e āzād-e khod zabān-e Englisi miāmuzam.","I learn English in my free time."],["پس از چند ساعت مطالعه کمی استراحت می‌کنم.","Pas az chand sā'at motāle'a kami estirāhat mikonam.","I rest a little after studying for several hours."],["پدرم هر روز عصر از کار برمی‌گردد.","Pedaram har roz asr az kār barmigardad.","My father returns from work every evening."],["من سه روز در هفته ورزش می‌کنم.","Man se roz dar hafta warzesh mikonam.","I exercise three days a week."],["او تمام کارهای هفتهٔ خود را از پیش تنظیم می‌کند.","U tamām kārhā-ye hafta-ye khod rā az pesh tanzim mikonad.","She organizes all her weekly tasks in advance."],["مطالعه کردن پیش از خواب یک عادت خوب است.","Motāle'a kardan pesh az khwāb yak ādat-e khub ast.","Reading before sleeping is a good habit."]];
 const stages=["Words","Words in Sentences","Reading Text","Reading Practice","Writing","Listening","Speaking","Practice","Lesson Exam"];let current=0,unit=0;const pronunciationByUnit={};
-const unitlist=document.getElementById("unitlist");titles.forEach((t,i)=>{let b=document.createElement("button");b.className="unitbtn"+(!i?" active":"");b.innerHTML="<strong>Unit "+String(i+1).padStart(2,"0")+"</strong>"+t+"<small>"+(i<2?"Final version · آماده":(i===2?"Complete A2 lesson · آماده":(i===3||i===4||i===5||i===6?"Complete A2 lesson · آماده":"Coming soon · در حال آماده‌سازی")))+"</small>";b.onclick=()=>{if(i>1&&!advancedUnits[i]&&i!==3&&i!==4&&i!==5&&i!==6){alert("این یونت هنوز در حال آماده‌سازی است.");return}unit=i;current=0;openLesson()};unitlist.appendChild(b)});
+const unitlist=document.getElementById("unitlist");titles.forEach((t,i)=>{let b=document.createElement("button");b.className="unitbtn"+(!i?" active":"");b.innerHTML="<strong>Unit "+String(i+1).padStart(2,"0")+"</strong>"+t+"<small>"+(i<2?"Final version · آماده":(i===2?"Complete A2 lesson · آماده":(i===3||i===4||i===5||i===6||i===7||i===8?"Complete A2 lesson · آماده":"Coming soon · در حال آماده‌سازی")))+"</small>";b.onclick=()=>{if(i>1&&!advancedUnits[i]&&i!==3&&i!==4&&i!==5&&i!==6&&i!==7&&i!==8){alert("این یونت هنوز در حال آماده‌سازی است.");return}unit=i;current=0;openLesson()};unitlist.appendChild(b)});
 
 const advancedUnits={
 2:{
@@ -523,13 +523,139 @@ q.querySelectorAll("button").forEach(x=>{x.disabled=true;if(Number(x.dataset.a)=
 if(!ok)b.classList.add("wrong");q.querySelector("small").textContent=ok?"آفرین! پاسخ درست است.":"پاسخ درست: "+q.querySelectorAll("button")[Number(q.querySelector("button").dataset.correct)].textContent;
 }));
 }
+
+function buildTravelWeatherContent(which){
+const travel=which===7;
+const d=travel?{
+desc:"در بارهٔ سفر، خرید تکت، میدان هوایی، ترانسپورت عمومی، مسیرها و محل اقامت صحبت کنید.",
+words:[
+["سفر","Safar","Travel"],["مسافرت","Mosāferat","Journey"],["تکت","Tiket","Ticket"],["پاسپورت","Pāsport","Passport"],["ویزه","Visa","Visa"],["میدان هوایی","Meydān-e hawāyi","Airport"],["ایستگاه قطار","Istgāh-e qatār","Railway station"],["ترمینل بس","Terminal-e bus","Bus station"],["مسافر","Mosāfer","Passenger"],["سامان سفر","Sāmān-e safar","Luggage"],["بکس سفری","Baks-e safari","Suitcase"],["حرکت","Harekat","Departure"],["رسیدن","Residān","Arrival"],["مقصد","Maqsad","Destination"],["ریزرف","Rezerv","Reservation"],["پرواز","Parwāz","Flight"],["تأخیر","Ta'khir","Delay"],["لغو کردن","Laghw kardan","To cancel"],["سکوی انتظار","Sakuy-e entezār","Platform"],["راننده","Rānanda","Driver"],["تکسی","Taxi","Taxi"],["ترانسپورت عمومی","Transport-e umumi","Public transport"],["مسیر","Masir","Route"],["نقشه","Naqsha","Map"],["محل اقامت","Mahall-e eqāmat","Accommodation"]
+],
+sent:[
+["سفر به ولایت‌های دیگر فرصت خوبی برای دیدن جاهای تازه است.","Travelling to other provinces is a good opportunity to see new places."],
+["مسافرت زمینی از کابل تا مزارشریف چند ساعت طول می‌کشد.","The road journey from Kabul to Mazar-i-Sharif takes several hours."],
+["برای سفر فردا یک تکت بس خریدم.","I bought a bus ticket for tomorrow's trip."],
+["پیش از سفر، اعتبار پاسپورتم را بررسی کردم.","I checked my passport's validity before travelling."],
+["برای ورود به بعضی کشورها باید ویزه داشته باشیم.","We need a visa to enter some countries."],
+["پرواز ما از میدان هوایی کابل انجام می‌شود.","Our flight departs from Kabul Airport."],
+["قطار ساعت نه از ایستگاه قطار حرکت می‌کند.","The train leaves the railway station at nine."],
+["ترمینل بس در نزدیکی بازار مرکزی قرار دارد.","The bus station is near the central market."],
+["هر مسافر باید پیش از سوارشدن تکت خود را نشان دهد.","Every passenger must show their ticket before boarding."],
+["سامان سفرم را شب پیش از حرکت آماده کردم.","I prepared my luggage the night before departure."],
+["بکس سفری من برای یک هفته لباس دارد.","My suitcase contains clothes for one week."],
+["حرکت بس به دلیل بارندگی کمی به تأخیر افتاد.","The bus departure was slightly delayed because of rain."],
+["پس از رسیدن به هرات، به خانواده‌ام زنگ زدم.","After arriving in Herat, I called my family."],
+["مقصد نهایی ما شهر مزارشریف است.","Our final destination is the city of Mazar-i-Sharif."],
+["برای دو شب در یک مهمان‌خانه اتاق ریزرف کردم.","I reserved a room at a guesthouse for two nights."],
+["پرواز صبحگاهی ما ساعت هفت انجام می‌شود.","Our morning flight takes place at seven."],
+["به دلیل برف‌باری، پرواز دو ساعت تأخیر داشت.","The flight was delayed for two hours because of snowfall."],
+["شرکت هواپیمایی پرواز امشب را لغو کرد.","The airline cancelled tonight's flight."],
+["قطار در سکوی انتظار شمارهٔ دو توقف می‌کند.","The train stops at platform number two."],
+["راننده مسیر کوتاه‌تر را برای رسیدن به هوتل انتخاب کرد.","The driver chose the shorter route to reach the hotel."],
+["برای رفتن به میدان هوایی یک تکسی گرفتیم.","We took a taxi to go to the airport."],
+["ترانسپورت عمومی در شهر هزینهٔ سفر را کاهش می‌دهد.","Public transport reduces the cost of travelling in the city."],
+["از راننده دربارهٔ مسیر بازار پرسیدم.","I asked the driver about the route to the market."],
+["با استفاده از نقشه، راه مهمان‌خانه را پیدا کردیم.","We found the way to the guesthouse using a map."],
+["محل اقامت ما نزدیک مرکز شهر بود.","Our accommodation was near the city centre."]
+],
+reading:"نخستین سفر تنهایی من از کابل به مزارشریف بود. چند روز پیش از حرکت، پاسپورتم را بررسی کردم و تکت پرواز خریدم. شب پیش از سفر، لباس‌ها و وسایل ضروری را در بکس سفری گذاشتم. صبح زود با تکسی به میدان هوایی رفتم. در آن‌جا تکت و پاسپورتم را به کارمند نشان دادم و سامان سفرم را تحویل دادم. پرواز به دلیل وضعیت هوا دو ساعت تأخیر داشت؛ به همین دلیل در سالن انتظار ماندم و با خانواده‌ام تماس گرفتم. پس از اعلام پرواز، به سکوی مربوط رفتم و سوار طیاره شدم. وقتی به مزارشریف رسیدم، بکس خود را گرفتم و با تکسی به محل اقامتی رفتم که از پیش ریزرف کرده بودم. این سفر به من آموخت که بررسی اسناد، برنامه‌ریزی و آماده‌کردن وسایل پیش از حرکت بسیار مهم است.",
+english:"My first trip alone was from Kabul to Mazar-i-Sharif. A few days before departure, I checked my passport and bought a flight ticket. The night before the trip, I packed my clothes and necessary items in my suitcase. Early in the morning, I took a taxi to the airport. There, I showed my ticket and passport to an employee and checked in my luggage. The flight was delayed for two hours because of the weather, so I waited in the departure hall and called my family. After the flight was announced, I went to the correct gate and boarded the plane. When I arrived in Mazar-i-Sharif, I collected my suitcase and took a taxi to the accommodation I had reserved in advance. This trip taught me that checking documents, planning and packing before departure are very important.",
+listening:"مسافر: سلام، پرواز مزارشریف چه وقت حرکت می‌کند؟\nکارمند: سلام. پرواز شما ساعت ده است، اما امروز یک ساعت تأخیر دارد.\nمسافر: آیا باید سامان سفرم را همین‌جا تحویل بدهم؟\nکارمند: بلی، لطفاً پاسپورت و تکت خود را نشان بدهید.\nمسافر: بفرمایید. بکس من چند کیلو وزن دارد؟\nکارمند: وزن آن مناسب است. لطفاً پس از گرفتن کارت پرواز، به دروازهٔ شمارهٔ چهار بروید.\nمسافر: تشکر. اگر پرواز لغو شود، چه کار کنم؟\nکارمند: معلومات تازه از بلندگو اعلام می‌شود؛ لطفاً در سالن انتظار بمانید.",
+writing:["در ۶ تا ۸ جمله دربارهٔ آخرین سفر خود بنویسید. مقصد، وسیلهٔ ترانسپورت و تجربهٔ سفر را شرح دهید.","برای یک سفر سه‌روزه برنامه بسازید. مقصد، تاریخ حرکت، وسایل و محل اقامت را مشخص کنید.","یک پیام کوتاه برای ریزرف اتاق در مهمان‌خانه بنویسید و تاریخ ورود، خروج و تعداد مهمانان را ذکر کنید."],
+speaking:["دربارهٔ مقصدی که دوست دارید به آن سفر کنید صحبت کنید.","آخرین سفر خود را شرح دهید؛ چگونه رفتید و چه دیدید؟","از یک راننده دربارهٔ مسیر رسیدن به یک مکان آدرس بپرسید.","گفت‌وگوی کوتاهی در میدان هوایی دربارهٔ تکت و سامان سفر انجام دهید.","برنامهٔ سفر آیندهٔ خود را با جزئیات توضیح دهید."],
+practice:[
+["Yesterday, we _____ from Kabul to Herat.",["travel","travelled","travelling"],1],
+["Our flight _____ delayed because of fog.",["was","were","be"],0],
+["I am going to _____ a hotel room.",["book","booked","booking"],0],
+["The bus goes _____ Kabul to Bamyan.",["from","at","under"],0],
+["Walk _____ the bridge and turn left.",["across","between","during"],0],
+["The train arrives _____ platform three.",["at","on","to"],0],
+["We _____ visit the museum tomorrow.",["are going to","was","did"],0],
+["Please show your _____ at check-in.",["passport","recipe","receipt"],0],
+["The driver asked about our final _____.",["destination","salary","season"],0],
+["They cancelled the trip _____ the road was closed.",["because","but","although"],0]
+]
+}:{
+desc:"دربارهٔ آب‌وهوا، فصل‌ها، تغییرات هوا، لباس مناسب و برنامه‌های روزانه صحبت کنید.",
+words:[
+["آب‌وهوا","Āb-o-hawā","Weather"],["فصل","Fasl","Season"],["بهار","Bahār","Spring"],["تابستان","Tābestān","Summer"],["خزان","Khazān","Autumn"],["زمستان","Zemestān","Winter"],["درجهٔ حرارت","Daraja-ye harārat","Temperature"],["آفتابی","Āftābi","Sunny"],["ابری","Abrī","Cloudy"],["بارانی","Bārāni","Rainy"],["برفی","Barfi","Snowy"],["بادی","Bādi","Windy"],["طوفان","Tufān","Storm"],["باران","Bārān","Rain"],["برف","Barf","Snow"],["باد","Bād","Wind"],["مه","Mah","Fog"],["رطوبت","Rotubat","Humidity"],["پیش‌بینی هوا","Peshbini-ye hawā","Weather forecast"],["درجه","Daraja","Degree"],["گرم","Garm","Hot"],["سرد","Sard","Cold"],["خنک","Khonak","Cool"],["خشک","Khoshk","Dry"],["تر","Tar","Wet"]
+],
+sent:[
+["آب‌وهوا در هر فصل تغییر می‌کند.","The weather changes in every season."],
+["بهار در بسیاری از ولایت‌ها با گل‌های تازه آغاز می‌شود.","Spring begins with fresh flowers in many provinces."],
+["در بهار درختان سبز می‌شوند و هوا دل‌پذیر است.","In spring, trees become green and the weather is pleasant."],
+["تابستان در بعضی شهرهای افغانستان بسیار گرم است.","Summer is very hot in some cities of Afghanistan."],
+["در خزان برگ درختان زرد می‌شود.","In autumn, the leaves of trees turn yellow."],
+["زمستان در مناطق کوهستانی سرد و برفی است.","Winter is cold and snowy in mountainous areas."],
+["درجهٔ حرارت امروز نسبت به دیروز پایین‌تر است.","Today's temperature is lower than yesterday's."],
+["امروز هوا آفتابی است و می‌توانیم بیرون برویم.","It is sunny today, so we can go outside."],
+["آسمان ابری است؛ شاید بعداً باران ببارد.","The sky is cloudy; it may rain later."],
+["هوای بارانی برای رفت‌وآمد کمی دشوار است.","Rainy weather makes commuting a little difficult."],
+["جاده‌ها در روزهای برفی لغزنده می‌شوند.","Roads become slippery on snowy days."],
+["هوای بادی باعث شد پنجره‌ها را ببندیم.","The windy weather made us close the windows."],
+["طوفان دیشب چند درخت را در شهر آسیب رساند.","Last night's storm damaged several trees in the city."],
+["باران به زمین‌های زراعتی کمک می‌کند.","Rain helps agricultural fields."],
+["کودکان پس از باریدن برف در حویلی بازی کردند.","The children played in the yard after the snow fell."],
+["باد سرد از سمت کوه می‌وزید.","A cold wind was blowing from the mountain."],
+["به دلیل مه، دید رانندگان در جاده کم شده بود.","Because of the fog, drivers' visibility on the road was reduced."],
+["رطوبت هوا در روزهای بارانی بیشتر می‌شود.","Air humidity increases on rainy days."],
+["پیش‌بینی هوا برای فردا بارندگی را نشان می‌دهد.","The weather forecast shows rain for tomorrow."],
+["درجهٔ حرارت اتاق را روی بیست درجه تنظیم کردم.","I set the room temperature to twenty degrees."],
+["در تابستان نوشیدن آب در هوای گرم اهمیت دارد.","Drinking water is important in hot summer weather."],
+["در زمستان لباس گرم می‌پوشم تا سردم نشود.","I wear warm clothes in winter so I do not get cold."],
+["هوای صبح خنک‌تر از هوای بعد از ظهر است.","The morning air is cooler than the afternoon air."],
+["در روزهای خشک باید از گیاهان بیشتر مراقبت کنیم.","We should take extra care of plants on dry days."],
+["پس از باران، لباس‌ها و سرک تر باقی ماندند.","After the rain, the clothes and the road remained wet."]
+],
+reading:"افغانستان چهار فصل مشخص دارد و آب‌وهوا در ولایت‌های مختلف یکسان نیست. در بهار، بسیاری از دشت‌ها و باغ‌ها سبز می‌شوند و هوا معمولاً خنک و دل‌پذیر است. تابستان در شهرهایی مانند هرات و قندهار گرم و گاهی خشک می‌باشد؛ به همین دلیل مردم آب بیشتر می‌نوشند و فعالیت‌های بیرونی را به ساعت‌های خنک‌تر انتقال می‌دهند. در خزان، درجهٔ حرارت پایین می‌آید و برگ درختان تغییر رنگ می‌دهد. زمستان در کابل و مناطق کوهستانی سرد است و در بعضی جاها برف می‌بارد. پیش‌بینی هوا به مردم کمک می‌کند تا برای باران، باد یا برف آماده شوند. برای نمونه، اگر فردا بارانی باشد، بهتر است چتر و لباس مناسب بگیریم. شناخت فصل‌ها و تغییرات آب‌وهوا در تنظیم کارهای روزانه و سفر نیز مفید است.",
+english:"Afghanistan has four distinct seasons, and the weather is not the same in every province. In spring, many fields and gardens become green, and the weather is usually cool and pleasant. Summer in cities such as Herat and Kandahar is hot and sometimes dry, so people drink more water and move outdoor activities to cooler hours. In autumn, the temperature falls and the leaves change colour. Winter is cold in Kabul and mountainous areas, and it snows in some places. The weather forecast helps people prepare for rain, wind or snow. For example, if it is going to rain tomorrow, it is better to take an umbrella and suitable clothes. Understanding seasons and weather changes is also useful for planning daily activities and travel.",
+listening:"لیلا: پیش‌بینی هوا برای فردا را دیدی؟\nاحمد: بلی، گفته‌اند صبح هوا ابری است و بعد از ظهر باران می‌بارد.\nلیلا: پس بهتر است برنامهٔ گردش خود را تغییر بدهیم.\nاحمد: موافقم. هوا امروز آفتابی و خنک است؛ می‌توانیم همین امروز برویم.\nلیلا: درجهٔ حرارت فردا چند درجه خواهد بود؟\nاحمد: حدود دوازده درجه. بهتر است لباس گرم و چتر بگیریم.\nلیلا: در زمستان این‌جا هوا بسیار سرد می‌شود.\nاحمد: درست است، اما بهار را بیشتر دوست دارم؛ چون هوا معتدل و باغ‌ها سبز هستند.",
+writing:["فصل مورد علاقهٔ خود را در ۶ تا ۸ جمله توصیف کنید و دلیل علاقه‌تان را بنویسید.","آب‌وهوای شهر یا محل زندگی خود را در یک هفته شرح دهید؛ از واژه‌های آفتابی، ابری، بارانی یا بادی استفاده کنید.","یک خاطره از روز بارانی یا برفی بنویسید و بگویید آن روز چه کار کردید."],
+speaking:["آب‌وهوای امروز را با چند جمله توصیف کنید.","فصل مورد علاقهٔ شما کدام است و چرا؟","تابستان و زمستان را از نظر هوا و فعالیت‌ها مقایسه کنید.","یک پیش‌بینی کوتاه دربارهٔ آب‌وهوای فردا ارائه کنید.","اگر فردا باران ببارد، چه تغییراتی در برنامهٔ خود می‌آورید؟"],
+practice:[
+["Spring is usually _____ than winter.",["warmer","warmest","cold"],0],
+["It _____ rain tomorrow, according to the forecast.",["will","was","has"],0],
+["The sky is dark, _____ it may rain soon.",["so","because of","although"],0],
+["It is going to _____ cold tonight.",["be","is","being"],0],
+["Today is _____ than yesterday.",["cooler","coolest","cool"],0],
+["Winter is the _____ season in many mountain areas.",["coldest","colder","cold"],0],
+["Take an umbrella _____ it may rain.",["because","but","or"],0],
+["The temperature is ten _____ today.",["degrees","seasons","winds"],0],
+["It was sunny, _____ we went for a walk.",["so","because","if"],0],
+["The weather forecast _____ rain for tomorrow.",["predicts","predicted to","predicting"],0]
+]
+};
+const quiz=(id,qs)=>'<div id="'+id+'">'+qs.map((q,i)=>'<div class="question"><b>'+(i+1)+'. '+q[0]+'</b><div class="options">'+q[1].map((a,j)=>'<button type="button" data-q="'+i+'" data-a="'+j+'" data-correct="'+q[2]+'">'+a+'</button>').join("")+'</div><small></small></div>').join("")+'</div>';
+const exam=Array.from({length:20},(_,i)=>{const q=d.practice[i%10];return [q[0],q[1],q[2]]});
+const readingQs=travel?[
+["راوی به کدام شهر سفر کرد؟",["مزارشریف","هرات","قندهار"],0],["راوی با چه وسیله‌ای به میدان هوایی رفت؟",["تکسی","بس","قطار"],0],["چرا پرواز تأخیر داشت؟",["وضعیت هوا","خرابی بکس","نبود تکت"],0],["راوی پس از رسیدن چه کرد؟",["بکس خود را گرفت","به خانه برگشت","تکت خرید"],0],["راوی چه چیزی آموخت؟",["اهمیت برنامه‌ریزی پیش از سفر","سفر بدون اسناد آسان است","بکس لازم نیست"],0]
+]:[
+["افغانستان چند فصل مشخص دارد؟",["چهار فصل","سه فصل","پنج فصل"],0],["هوای تابستان در هرات و قندهار چگونه است؟",["گرم و گاهی خشک","همیشه برفی","بسیار سرد"],0],["در خزان چه تغییری رخ می‌دهد؟",["برگ‌ها تغییر رنگ می‌دهند","برف همیشگی می‌بارد","درجهٔ حرارت بالا می‌رود"],0],["پیش‌بینی هوا چه کمکی می‌کند؟",["آمادگی برای تغییرات هوا","انتخاب وظیفه","خرید تکت"],0],["در هوای بارانی چه چیزی مناسب است؟",["چتر و لباس مناسب","لباس تابستانی","عینک شنا"],0]
+];
+const writing=d.writing.map((v,i)=>'<section class="writing-task" dir="rtl"><h4><span class="task-badge" dir="ltr">Task '+(i+1)+'</span> تمرین نوشتن</h4><p class="task-instruction">'+v+'</p><textarea id="advWriting'+i+'" rows="5" placeholder="پاسخ خود را اینجا بنویسید..."></textarea></section>').join("");
+const speaking=d.speaking.map((v,i)=>'<article class="speaking-card" dir="rtl"><p class="speaking-question">'+(i+1)+'. '+v+'</p><textarea id="travelSpeaking'+i+'" rows="3" placeholder="پاسخ خود را بنویسید..."></textarea><small>برای تمرین، پاسخ خود را با صدای بلند نیز بیان کنید.</small></article>').join("");
+const sentences=d.sent.map((v,i)=>'<div class="sentence"><b>'+d.words[i][0]+'</b><div class="dari">'+v[0]+'</div><div>'+v[1]+'</div></div>').join("");
+const vocab=d.words.map(w=>'<div class="word"><div class="dari">'+w[0]+'</div><div class="roman pronunciation-text">'+w[1]+'</div><b>'+w[2]+'</b></div>').join("");
+return [
+'<h3>Section 1 — Words · واژه‌ها</h3><div class="words">'+vocab+'</div>',
+'<h3>Section 2 — Words in Sentences · واژه‌ها در جمله</h3>'+sentences,
+'<h3>Section 3 — Reading · متن خواندنی</h3><p dir="rtl">'+d.reading+'</p><h4>English Translation</h4><p>'+d.english+'</p>',
+'<h3>Section 4 — Reading Practice · درک مطلب</h3>'+quiz("readingQuiz",readingQs),
+'<h3>Section 5 — Writing · نوشتن</h3><div class="writing-instructions">'+writing+'</div><div class="writing-actions"><button class="btn save-writing" id="advSave" type="button">Save my writing</button><span id="advStatus"></span></div>',
+'<h3>Section 6 — Listening · شنیدن</h3><p class="note">برای پخش متن از قابلیت گفتار مرورگر استفاده کنید؛ صدای انسانی ضبط‌شده نیست.</p><div id="'+(travel?"travelDialogue":"weatherDialogue")+'" dir="rtl">'+d.listening+'</div><div class="actions"><button class="btn primary" data-play-'+(travel?"travel":"weather")+'>▶ Play audio / پخش</button><button class="btn" data-stop-'+(travel?"travel":"weather")+'>■ Stop / توقف</button></div>',
+'<h3>Section 7 — Speaking · صحبت‌کردن</h3><p dir="rtl">به هر پرسش با ۲ تا ۴ جمله پاسخ دهید. پاسخ‌ها در همین مرورگر ذخیره می‌شوند.</p>'+speaking,
+'<h3>Section 8 — Practice · تمرین</h3>'+quiz("practice",d.practice),
+'<h3>Section 9 — Lesson Exam · امتحان یونت</h3>'+quiz("exam",exam)
+];
+}
+
 function bindAdvancedWriting(){
 const btn=document.getElementById("advSave");if(!btn)return;
 document.querySelectorAll("[id^=advWriting]").forEach((el,i)=>{try{el.value=localStorage.getItem("A2U"+(unit+1)+"W"+i)||""}catch(e){}});
 btn.onclick=()=>{try{document.querySelectorAll("[id^=advWriting]").forEach((el,i)=>localStorage.setItem("A2U"+(unit+1)+"W"+i,el.value));document.getElementById("advStatus").textContent=" نوشته‌ها ذخیره شد."}catch(e){document.getElementById("advStatus").textContent="ذخیره نشد؛ متن را کاپی کنید."}};
 }
 function openLesson(){document.getElementById("lesson").hidden=false;document.getElementById("lesson").scrollIntoView({behavior:"smooth"});render()}
-function render(){document.getElementById("tabs").innerHTML=stages.map((s,i)=>'<button class="tab '+(i===current?"active":"")+'" data-i="'+i+'">'+(i+1)+". "+s+"</button>").join("");document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{current=+b.dataset.i;render()});document.getElementById("prev").disabled=current===0;document.getElementById("stage").innerHTML=unit===1?content2[current]:(unit===0?content[current]:(unit===3?buildShoppingContent()[current]:(unit===4?buildEducationContent()[current]:(unit===5?buildWorkContent()[current]:(unit===6?buildHealthContent()[current]:buildAdvancedContent(unit)[current])))));if((unit===3||unit===4||unit===5||unit===6)&&current===5){const play=document.querySelector(unit===6?"[data-play-health]":(unit===5?"[data-play-work]":(unit===4?"[data-play-education]":"[data-play-shopping]")));const stop=document.querySelector(unit===6?"[data-stop-health]":(unit===5?"[data-stop-work]":(unit===4?"[data-stop-education]":"[data-stop-shopping]")));const msg=document.getElementById(unit===6?"healthDialogue":(unit===5?"workDialogue":(unit===4?"educationDialogue":"shoppingDialogue")));play.onclick=()=>{if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg.textContent);u.lang="fa-IR";u.rate=.88;speechSynthesis.speak(u)}else alert("پخش گفتار در این مرورگر پشتیبانی نمی‌شود.")};stop.onclick=()=>{if("speechSynthesis"in window)speechSynthesis.cancel()}}document.getElementById("lessonUnitBadge").textContent="A2 · Unit "+String(unit+1).padStart(2,"0");document.getElementById("lessonUnitTitle").textContent=titles[unit];document.getElementById("lessonUnitDescription").textContent=unit===1?"Talk about family members, relationships, personality and family responsibilities.":(unit===6?"Talk about health, illness, medical visits, nutrition and healthy habits.":(unit===5?"Talk about jobs, office life, business and job interviews.":(advancedUnits[unit]?.description||"Describe daily activities, routines and schedules using time expressions and frequency adverbs.")));const toggle=document.getElementById("pronunciationToggle");toggle.checked=!!pronunciationByUnit[unit];applyPronunciation();toggle.onchange=()=>{pronunciationByUnit[unit]=toggle.checked;applyPronunciation()};}
+function render(){document.getElementById("tabs").innerHTML=stages.map((s,i)=>'<button class="tab '+(i===current?"active":"")+'" data-i="'+i+'">'+(i+1)+". "+s+"</button>").join("");document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{current=+b.dataset.i;render()});document.getElementById("prev").disabled=current===0;document.getElementById("stage").innerHTML=unit===1?content2[current]:(unit===0?content[current]:(unit===3?buildShoppingContent()[current]:(unit===4?buildEducationContent()[current]:(unit===5?buildWorkContent()[current]:(unit===6?buildHealthContent()[current]:((unit===7||unit===8)?buildTravelWeatherContent(unit)[current]:buildAdvancedContent(unit)[current]))))));if((unit===3||unit===4||unit===5||unit===6||unit===7||unit===8)&&current===5){const play=document.querySelector(unit===7?"[data-play-travel]":(unit===8?"[data-play-weather]":(unit===6?"[data-play-health]":(unit===5?"[data-play-work]":(unit===4?"[data-play-education]":"[data-play-shopping]")))));const stop=document.querySelector(unit===7?"[data-stop-travel]":(unit===8?"[data-stop-weather]":(unit===6?"[data-stop-health]":(unit===5?"[data-stop-work]":(unit===4?"[data-stop-education]":"[data-stop-shopping]")))));const msg=document.getElementById(unit===7?"travelDialogue":(unit===8?"weatherDialogue":(unit===6?"healthDialogue":(unit===5?"workDialogue":(unit===4?"educationDialogue":"shoppingDialogue")))));play.onclick=()=>{if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg.textContent);u.lang="fa-IR";u.rate=.88;speechSynthesis.speak(u)}else alert("پخش گفتار در این مرورگر پشتیبانی نمی‌شود.")};stop.onclick=()=>{if("speechSynthesis"in window)speechSynthesis.cancel()}}document.getElementById("lessonUnitBadge").textContent="A2 · Unit "+String(unit+1).padStart(2,"0");document.getElementById("lessonUnitTitle").textContent=titles[unit];document.getElementById("lessonUnitDescription").textContent=unit===1?"Talk about family members, relationships, personality and family responsibilities.":(unit===7?"Talk about travel, transport, tickets, directions and accommodation.":(unit===8?"Talk about weather, seasons, forecasts and daily plans.":(unit===6?"Talk about health, illness, medical visits, nutrition and healthy habits.":(unit===5?"Talk about jobs, office life, business and job interviews.":(advancedUnits[unit]?.description||"Describe daily activities, routines and schedules using time expressions and frequency adverbs."))));const toggle=document.getElementById("pronunciationToggle");toggle.checked=!!pronunciationByUnit[unit];applyPronunciation();toggle.onchange=()=>{pronunciationByUnit[unit]=toggle.checked;applyPronunciation()};}
 const content=[
 '<h3>Section 1 — Words · واژه‌ها</h3><div class="words">'+vocab.map(w=>'<div class="word"><div class="dari">'+w[0]+'</div><div class="roman pronunciation-text">'+w[1]+'</div><b>'+w[2]+'</b></div>').join("")+'</div>',
 '<h3>Section 2 — Words in Sentences · واژه‌ها در جمله</h3>'+sent.map((s,i)=>'<div class="sentence"><b>'+vocab[i][0]+'</b><div class="dari">'+s[0]+'</div><small class="pronunciation-text">'+s[1]+'</small><div>'+s[2]+'</div></div>').join(""),
@@ -831,7 +957,7 @@ if(current===5){if(unit===1)addQuiz("u2ListeningQuiz",u2ListeningQuestions);else
 if(current===7){if(unit===1)addQuiz("u2Practice",u2Practice);else if(unit===0)addQuiz("practice",practice);else bindInlineQuiz("practice");}
 if(current===8){if(unit===1)addQuiz("u2Exam",u2Exam);else if(unit===0)addQuiz("exam",exam);else bindInlineQuiz("exam");}
 if(current===4){if(unit===1)setupUnit2Writing();else if(unit===0)setupWritingSection();else bindAdvancedWriting();}
-if(current===6){if(unit===1)setupUnit2Speaking();else if(unit===0)setupSpeakingSection();}if(current===6&&unit===6)setupHealthSpeaking();
+if(current===6){if(unit===1)setupUnit2Speaking();else if(unit===0)setupSpeakingSection();}if(current===6&&unit===6)setupHealthSpeaking();if(current===6&&(unit===7||unit===8)){document.querySelectorAll("[id^=travelSpeaking]").forEach((el,i)=>{try{el.value=localStorage.getItem("A2U"+(unit+1)+"S"+i)||""}catch(e){}el.oninput=()=>{try{localStorage.setItem("A2U"+(unit+1)+"S"+i,el.value)}catch(e){}}})}
 const toggle=document.getElementById("pronunciationToggle");
 if(toggle){const label=toggle.closest(".pronunciation-toggle");if(label)label.hidden=![0,1,2,3,5,6,7,8].includes(current)}
 applyPronunciation();
