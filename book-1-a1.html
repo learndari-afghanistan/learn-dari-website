@@ -2377,6 +2377,20 @@ function sentenceFor(i,w){
  ];
  const entry=examples[i]?.[w[0]];
  if(entry)return{dari:entry[0],roman:entry[1],en:entry[2]};
+ const topicExamples=[
+ ["من هر روز به مکتب می‌روم و درس می‌خوانم.","Man har roz ba maktab merawam wa dars mekhānam.","I go to school and study every day."],
+ ["من هر روز به دفتر می‌روم و با همکارانم کار می‌کنم.","Man har roz ba daftar merawam wa bā hamkārānam kār mekonam.","I go to the office and work with my colleagues every day."],
+ ["من هر روز صبح بیدار می‌شوم و کارهای روزانه‌ام را انجام می‌دهم.","Man har roz sobh bidār meshawam wa kārhā-ye rozāna-am rā anjām medaham.","I wake up every morning and do my daily tasks."],
+ ["من برای رفتن به شهر از وسایل ترانسپورت استفاده می‌کنم.","Man barā-ye raftan ba shahr az wasāyel-e transport estefāda mekonam.","I use transport to travel to the city."],
+ ["در هر فصل، هوا و وضعیت آسمان تغییر می‌کند.","Dar har fasl, hawā wa waz'iyat-e āsemān taghyir mekonad.","The weather and sky change in every season."],
+ ["وقتی صحت نداشته باشم، استراحت می‌کنم و به داکتر مراجعه می‌کنم.","Waqti sehat nadāshta bāsham, esterāhat mekonam wa ba dāktar morāje'a mekonam.","When I am unwell, I rest and visit a doctor."],
+ ["در وقت آزاد برای تفریح به پارک می‌روم.","Dar waqt-e āzād barā-ye tafrih ba pārk merawam.","I go to the park for leisure in my free time."],
+ ["برای پیدا کردن یک آدرس، نقشهٔ شهر را می‌بینم.","Barā-ye peydā kardan-e yek āderes, naqsha-ye shahr rā mebinam.","I look at the city map to find an address."],
+ ["در طبیعت، حیوانات و گیاهان گوناگون زندگی می‌کنند.","Dar tabi'at, heywānāt wa giyāhān-e gonāgon zendagi mekonand.","Different animals and plants live in nature."],
+ ["من برای آینده برنامه دارم و به آرزوهایم امید دارم.","Man barā-ye āyanda barnāma dāram wa ba ārezuhāyam omid dāram.","I have plans for the future and hope for my wishes."]
+ ];
+ const topic=topicExamples[i-10];
+ if(topic)return{dari:topic[0],roman:topic[1],en:topic[2]};
  return{dari:"من واژهٔ «"+w[0]+"» را امروز در درس یاد گرفتم.",roman:"Man wāzha-ye «"+w[0]+"» rā emroz dar dars yād gereftam.",en:"I learned the word “"+w[0]+"” in today’s lesson."};
 }
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
