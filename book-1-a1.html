@@ -2377,7 +2377,7 @@ function sentenceFor(i,w){
  ];
  const entry=examples[i]?.[w[0]];
  if(entry)return{dari:entry[0],roman:entry[1],en:entry[2]};
- return{dari:w[0]+" را در یک جمله استفاده کنید.",roman:"Wāzha rā dar yak jomla estefāda konid.",en:"Use the word in a sentence."};
+ return{dari:"من واژهٔ «"+w[0]+"» را امروز در درس یاد گرفتم.",roman:"Man wāzha-ye «"+w[0]+"» rā emroz dar dars yād gereftam.",en:"I learned the word “"+w[0]+"” in today’s lesson."};
 }
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function readingParts(u){const words=u.read.split(/(?<=[.!؟])\s+/).filter(Boolean);return words.length>1?words:[u.read]}
