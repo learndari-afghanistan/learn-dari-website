@@ -21,6 +21,37 @@
 #lesson>p{color:#51404b;font-weight:550;line-height:1.8}
 .pronunciation-toggle[hidden]{display:none!important}
 @media(max-width:620px){.writing-task{padding:12px}.writing-task textarea{min-height:100px}.tabs{gap:6px}.tabs .tab{font-size:12px;padding:7px 9px}}
+
+/* Speaking: voice recording and assessment */
+.speaking-section{direction:rtl;text-align:right}
+.speaking-pron-toggle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f8e8f1;border:1px solid #e7bfd2;border-radius:12px;padding:12px;color:#743454;font-weight:700;margin:12px 0}
+.speaking-intro{direction:rtl;text-align:right;line-height:2;color:#493541}
+.speaking-progress{background:#fff7fb;border:1px solid #e9c9d8;padding:12px;border-radius:12px;margin:14px 0;color:#713652}
+.speaking-progress-track{height:9px;background:#ecd9e2;border-radius:9px;overflow:hidden;margin-top:8px}
+.speaking-progress-track span{display:block;height:100%;width:0;background:#a83e6a;transition:width .25s}
+.speaking-card{background:#fffafd;border:1px solid #e9c9d8;border-radius:14px;padding:15px;margin:14px 0}
+.speaking-question{font-weight:750;color:#743454;line-height:2}
+.speaking-options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.answer-chip{border:1px solid #c77a9c;background:#f9eaf1;color:#713652;border-radius:22px;padding:8px 12px;cursor:pointer;text-align:right}
+.answer-chip.selected{background:#9b3d68;color:white;border-color:#9b3d68}
+.speaking-recorder{border-top:1px solid #efdce5;padding-top:12px;margin-top:12px}
+.record-btn,.grade-btn{border:0;border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer}
+.record-btn{background:#91345f;color:#fff}
+.record-btn.recording{background:#c6284b;animation:speakingPulse 1s infinite}
+.grade-btn{background:#6e3b83;color:#fff;margin-top:8px}
+.record-status{margin:0 10px;color:#75465d;font-size:13px}
+.record-timer{font-variant-numeric:tabular-nums;font-weight:800;color:#9b315f}
+.speaking-recorder audio{display:block;width:100%;margin:12px 0}
+.transcript-label{display:block;margin:12px 0 6px;font-weight:650;color:#684154}
+.speaking-recorder textarea{width:100%;box-sizing:border-box;direction:auto;text-align:right;unicode-bidi:plaintext;border:1px solid #d9b9c9;border-radius:9px;padding:10px;font:inherit;line-height:1.8}
+.evaluation{margin-top:10px;line-height:1.9}
+.evaluation.correct{background:#eaf6ed;color:#205c32;padding:10px;border-radius:9px}
+.evaluation.incorrect{background:#fff0f1;color:#8c2635;padding:10px;border-radius:9px}
+.evaluation .recognized{direction:rtl;text-align:right;margin-top:6px}
+.evaluation .tips{color:inherit;font-size:13px}
+.speaking-challenge{background:#f8eaf2;border-radius:10px;padding:12px;line-height:2}
+.speaking-section .pronunciation-text{display:block;direction:ltr;text-align:left;font-size:.88em;color:#8b5270;margin:3px 0 7px}
+@keyframes speakingPulse{50%{opacity:.65}}
 </style></head><body><header><a class="brand" href="index.html">Learn Dari</a><nav><a href="#overview">Overview</a><a href="#units">Units</a><a href="book-1-a1.html">Book A1</a></nav></header><main>
 <section class="hero" id="overview"><div class="eyebrow">AFGHAN DARI · CEFR A2</div><h1>Dari Book 2</h1><p><b>Everyday communication · ارتباطات روزمره</b></p><p>An elementary Afghan Dari course with 20 units: Unit 1 is complete; the remaining units will be released after development. Build confidence through vocabulary, connected sentences, reading, writing, listening and speaking.</p><span class="pill">20 units</span><span class="pill">25 words per unit</span><span class="pill">9 stages</span><span class="pill">Afghan Dari</span></section>
 <section class="grid"><article class="card"><h2>How to Study · راهنمای مطالعه</h2><p>Complete each stage in order: learn words, study example sentences, read the passage, answer questions, write, listen, speak, practise grammar and take the lesson exam.</p></article><article class="card"><h2>Pronunciation Notes · یادداشت تلفظ</h2><p>Romanization is an approximate guide. kh = خ, gh = غ, sh = ش and ch = چ. Pronunciation may vary slightly across Afghanistan. Listening scripts are provided for recording.</p></article></section>
@@ -63,7 +94,31 @@ const content=[
 </div>
 <div class="writing-actions"><button class="btn save-writing" type="button" id="saveWriting">Save my writing</button><span id="writingStatus" aria-live="polite"></span></div>`,
 '<h3>Section 6 — Listening · شنیدن</h3><p dir="rtl">نام من احمد است. من هر روز ساعت شش و نیم صبح بیدار می‌شوم. ابتدا صورتم را می‌شویم و سپس صبحانه می‌خورم. ساعت هفت و نیم خانه را ترک می‌کنم و با بس به محل کارم می‌روم. کار من ساعت هشت شروع می‌شود و تا چهار بعد از ظهر ادامه دارد. پس از برگشتن به خانه، کمی استراحت می‌کنم. شب‌ها معمولاً یک ساعت کتاب می‌خوانم و بعد می‌خوابم.</p><b>Listening questions:</b><ol><li>احمد چه وقت بیدار می‌شود؟</li><li>او چگونه به محل کار می‌رود؟</li><li>کار او چه وقت شروع می‌شود؟</li><li>کار او چه وقت ختم می‌شود؟</li><li>احمد شب‌ها معمولاً چه کاری انجام می‌دهد؟</li></ol><div class="note">متن شنیداری برای تمرین آماده است. فایل صوتی با صدای سازندهٔ دوره در به‌روزرسانی بعدی اضافه خواهد شد.</div>',
-'<h3>Section 7 — Speaking · صحبت کردن</h3><b>Personal questions:</b><ol><li>شما معمولاً چه وقت بیدار می‌شوید؟</li><li>صبح‌ها پیش از رفتن به کار یا درس چه می‌کنید؟</li><li>روزانه چند ساعت مطالعه می‌کنید؟</li><li>در وقت آزاد خود چه کار می‌کنید؟</li><li>آیا برنامهٔ روزانهٔ شما منظم است؟ چرا؟</li></ol><h3>Dialogue · مکالمه</h3><p dir="rtl"><b>علی:</b> سلام، روزت را چگونه آغاز می‌کنی؟<br><b>احمد:</b> من معمولاً ساعت شش صبح بیدار می‌شوم.<br><b>علی:</b> پس از بیدار شدن چه کار می‌کنی؟<br><b>احمد:</b> ابتدا ورزش می‌کنم، سپس صبحانه می‌خورم و برای رفتن به پوهنتون آماده می‌شوم.<br><b>علی:</b> بعد از ختم درس‌ها چه می‌کنی؟<br><b>احمد:</b> به خانه برمی‌گردم، کمی استراحت می‌کنم و وظایف درسی‌ام را انجام می‌دهم.</p><p><b>Challenge:</b> دربارهٔ برنامهٔ روزانهٔ خود یک تا دو دقیقه صحبت کنید.</p><p dir="rtl">پیش از صحبت، سه نکتهٔ اصلی خود را یادداشت کنید:</p><textarea id="speakingNotes" placeholder="Write short speaking notes here..."></textarea>',
+`<section class="speaking-section" dir="rtl">
+<h3>Section 7 — Speaking · صحبت کردن</h3>
+<label class="speaking-pron-toggle"><input type="checkbox" id="speakingPronunciationToggle" checked> <span dir="ltr">Show pronunciation (English letters)</span> / نمایش تلفظ با حروف انگلیسی</label>
+<p class="speaking-intro" dir="rtl">به هر پرسش به زبان دری پاسخ دهید. یک پاسخ نمونه را انتخاب کنید یا پاسخ خود را بیان کنید. پس از ضبط، متن گفتار و نتیجهٔ ارزیابی نمایش داده می‌شود.</p>
+<div class="speaking-progress" dir="rtl"><strong>پیشرفت صحبت‌کردن:</strong> <span id="speakingScore">۰ از ۵</span><div class="speaking-progress-track"><span id="speakingProgressFill"></span></div></div>
+<div id="speakingQuestions"></div>
+<h3>Dialogue · مکالمه</h3>
+<div class="speaking-card dialogue-card" dir="rtl">
+<p class="speaking-question"><b>علی:</b> سلام، روزت را چگونه آغاز می‌کنی؟</p>
+<p class="sample-answer" dir="rtl"><b>نمونهٔ پاسخ احمد:</b> من معمولاً ساعت شش صبح بیدار می‌شوم. سپس صورتم را می‌شویم و ورزش می‌کنم.</p>
+<div class="speaking-options">
+<button type="button" class="answer-chip" data-dialogue="من ساعت شش صبح بیدار می‌شوم و پس از آن ورزش می‌کنم.">ساعت شش بیدار می‌شوم و ورزش می‌کنم.</button>
+<button type="button" class="answer-chip" data-dialogue="من ساعت هفت صبح بیدار می‌شوم، صورتم را می‌شویم و صبحانه می‌خورم.">ساعت هفت بیدار می‌شوم و صبحانه می‌خورم.</button>
+</div>
+<div class="speaking-recorder" data-recorder="dialogue">
+<button type="button" class="record-btn" data-record="dialogue">🎤 Record / ضبط صدا</button><span class="record-status" id="status-dialogue">آمادهٔ ضبط</span><span class="record-timer" id="timer-dialogue">۰۰:۰۰</span>
+<audio controls hidden id="audio-dialogue"></audio>
+<label class="transcript-label" for="transcript-dialogue">متن تشخیص‌داده‌شده یا متن پاسخ خود را بنویسید:</label>
+<textarea id="transcript-dialogue" dir="auto" rows="3" placeholder="پاسخ خود را اینجا بنویسید..."></textarea>
+<button type="button" class="grade-btn" data-grade="dialogue">ارزیابی پاسخ</button>
+<div class="evaluation" id="evaluation-dialogue" aria-live="polite"></div>
+</div>
+</div>
+<p class="speaking-challenge" dir="rtl"><b>Challenge:</b> دربارهٔ برنامهٔ روزانهٔ خود یک تا دو دقیقه صحبت کنید.</p>
+</section>` ,
 '<h3>Section 8 — Practice · تمرین</h3><h4>Grammar: Frequency Adverbs · قیدهای تکرار</h4><table><tr><th>English</th><th>دری</th></tr><tr><td>Always</td><td>همیشه</td></tr><tr><td>Usually</td><td>معمولاً</td></tr><tr><td>Often</td><td>اغلب</td></tr><tr><td>Sometimes</td><td>گاهی</td></tr><tr><td>Rarely</td><td>به‌ندرت</td></tr><tr><td>Never</td><td>هرگز</td></tr></table><p dir="rtl">من همیشه زود بیدار می‌شوم. او اغلب کتاب می‌خواند. ما گاهی با هم ورزش می‌کنیم. او هرگز ناوقت نمی‌رسد.</p><div id="practice"></div>',
 '<h3>Section 9 — Lesson Exam · امتحان یونت</h3><p>۶ پرسش · واژگان، گرامر و درک مطلب. بخش نوشتن و صحبت‌کردن جداگانه تمرین می‌شوند.</p><div id="exam"></div>'
 ];
@@ -158,9 +213,59 @@ if(current===5)addListeningQuiz();
 if(current===7)addQuiz("practice",practice);
 if(current===8)addQuiz("exam",exam);
 if(current===4)setupWritingSection();
-if(current===6){const notes=document.getElementById("speakingNotes");notes.value=(()=>{try{return localStorage.getItem("learnDariA2Unit1Speaking")||""}catch(e){return ""}})();notes.addEventListener("input",e=>{try{localStorage.setItem("learnDariA2Unit1Speaking",e.target.value)}catch(err){}})}
+if(current===6)setupSpeakingSection()
 const toggle=document.getElementById("pronunciationToggle");
 if(toggle){const label=toggle.closest(".pronunciation-toggle");if(label)label.hidden=![0,1,2,3].includes(current)}
 applyPronunciation();
 };openLesson();
+
+function setupSpeakingSection(){
+const questions=[
+{q:"شما معمولاً چه وقت بیدار می‌شوید؟",options:["من ساعت شش صبح بیدار می‌شوم.","من ساعت هفت صبح از خواب برمی‌خیزم."],groups:[["بیدار","برمی‌خیز","از خواب"],["ساعت شش","ساعت هفت","ساعت هشت","صبح"],["می‌شوم","می‌کنم"]]},
+{q:"صبح‌ها پیش از رفتن به کار یا درس چه می‌کنید؟",options:["ابتدا صورتم را می‌شویم و صبحانه می‌خورم.","صبح‌ها ورزش می‌کنم و سپس آماده می‌شوم."],groups:[["صبحانه","ورزش","صورتم","حمام"],["می‌خورم","می‌کنم","می‌شویم","آماده می‌شوم"]]},
+{q:"روزانه چند ساعت مطالعه می‌کنید؟",options:["من روزانه دو ساعت مطالعه می‌کنم.","هر روز سه ساعت درس می‌خوانم."],groups:[["ساعت","دو","سه","چهار"],["مطالعه می‌کنم","درس می‌خوانم","می‌خوانم"]]},
+{q:"در وقت آزاد خود چه کار می‌کنید؟",options:["در وقت آزاد کتاب می‌خوانم.","گاهی ورزش می‌کنم یا با دوستانم صحبت می‌کنم."],groups:[["کتاب","ورزش","دوستان","موسیقی"],["می‌خوانم","می‌کنم","صحبت می‌کنم"]]},
+{q:"آیا برنامهٔ روزانهٔ شما منظم است؟ چرا؟",options:["بله، برنامهٔ من منظم است؛ زیرا به من کمک می‌کند از وقتم بهتر استفاده کنم.","نه، همیشه منظم نیستم؛ چون کارهای زیادی دارم."],groups:[["منظم","برنامه"],["زیرا","چون"],["کمک","وقت","کار"],["است","نیستم","می‌کند"]]}
+];
+const root=document.getElementById("speakingQuestions");
+root.innerHTML=questions.map((q,i)=>'<article class="speaking-card" dir="rtl"><p class="speaking-question"><b>'+(i+1)+'.</b> '+q.q+'</p><div class="speaking-options">'+q.options.map(a=>'<button type="button" class="answer-chip" data-sample="'+i+'" data-answer="'+a+'">'+a+'</button>').join("")+'</div><div class="speaking-recorder"><button type="button" class="record-btn" data-record="'+i+'">🎤 Record / ضبط صدا</button><span class="record-status" id="status-'+i+'">آمادهٔ ضبط</span><span class="record-timer" id="timer-'+i+'">۰۰:۰۰</span><audio controls hidden id="audio-'+i+'"></audio><label class="transcript-label" for="transcript-'+i+'">متن تشخیص‌داده‌شده یا متن پاسخ خود را بنویسید:</label><textarea id="transcript-'+i+'" dir="auto" rows="3" placeholder="پاسخ خود را اینجا بنویسید..."></textarea><button type="button" class="grade-btn" data-grade="'+i+'">ارزیابی پاسخ</button><div class="evaluation" id="evaluation-'+i+'" aria-live="polite"></div></div></article>').join("");
+const pronToggle=document.getElementById("speakingPronunciationToggle");
+const globalToggle=document.getElementById("pronunciationToggle");
+function pronunciation(){globalToggle.checked=pronToggle.checked;applyPronunciation()}
+pronToggle.onchange=pronunciation;
+root.querySelectorAll(".answer-chip").forEach(b=>b.onclick=()=>{b.classList.toggle("selected");const id=b.dataset.sample??"dialogue";const field=document.getElementById("transcript-"+id);field.value=b.dataset.answer||b.dataset.dialogue||b.textContent;});
+pronunciation();
+let scoreSet=new Set();
+const active={};
+function fmt(sec){return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function updateScore(){document.getElementById("speakingScore").textContent=scoreSet.size+" از ۵";document.getElementById("speakingProgressFill").style.width=(scoreSet.size/5*100)+"%"}
+function grade(id){
+const dialogue=id==="dialogue",index=dialogue?-1:Number(id),text=(document.getElementById("transcript-"+id).value||"").replace(/[\u064B-\u065F\u0670]/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").trim();
+const groups=dialogue?[["ساعت شش","ساعت هفت","ساعت هشت","صبح","بیدار","برمی‌خیز"],["ورزش","صبحانه","صورتم","می‌شویم","می‌خورم","آماده"]]:questions[index].groups;
+const missing=groups.filter(g=>!g.some(k=>text.includes(k))).map(g=>g.join(" / "));
+const ok=missing.length===0&&text.length>8;
+const box=document.getElementById("evaluation-"+id);box.className="evaluation "+(ok?"correct":"incorrect");
+box.innerHTML='<strong>'+(ok?"✅ درست (Correct)":"❌ اشتباه/ناقص (Incorrect/Incomplete)")+'</strong><div class="recognized"><b>متن پاسخ:</b> '+(text||"متنی ثبت نشده است.")+'</div>'+(missing.length?'<div class="tips"><b>مواردی که باید اضافه کنید:</b> '+missing.join("، ")+'</div>':'<div class="tips">آفرین! نکته‌های اصلی پاسخ گفته شده‌اند. برای بهترشدن تلفظ، آرام و واضح صحبت کنید.</div>');
+if(!dialogue){if(ok)scoreSet.add(index);else scoreSet.delete(index);updateScore()}
+}
+document.querySelectorAll("[data-grade]").forEach(b=>b.onclick=()=>grade(b.dataset.grade));
+async function startRecording(id){
+if(active[id]){active[id].recorder.stop();return}
+const status=document.getElementById("status-"+id),timer=document.getElementById("timer-"+id),btn=document.querySelector('[data-record="'+id+'"]'),audio=document.getElementById("audio-"+id),field=document.getElementById("transcript-"+id);
+if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent="ضبط صدا در این مرورگر پشتیبانی نمی‌شود؛ متن پاسخ را بنویسید.";return}
+try{
+const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+const recorder=new MediaRecorder(stream),chunks=[];let seconds=0,recognition=null;
+recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});audio.src=URL.createObjectURL(blob);audio.hidden=false;status.textContent="ضبط پایان یافت؛ متن را بررسی و ارزیابی کنید.";btn.classList.remove("recording");btn.textContent="🎤 Record again / ضبط دوباره";clearInterval(active[id]?.interval);if(active[id])delete active[id];if(recognition){try{recognition.stop()}catch(e){}}setTimeout(()=>grade(id),450)};
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(Speech){recognition=new Speech();recognition.lang="fa-IR";recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let final="";for(let n=0;n<e.results.length;n++)final+=e.results[n][0].transcript+" ";field.value=final.trim()};recognition.onerror=e=>{status.textContent="ضبط فعال است؛ تشخیص گفتار در دسترس نیست. متن را دستی وارد کنید."};try{recognition.start()}catch(e){}}
+else status.textContent="ضبط فعال است؛ تشخیص گفتار پشتیبانی نمی‌شود. متن را دستی وارد کنید.";
+recorder.start();btn.classList.add("recording");btn.textContent="⏹ Stop / توقف";status.textContent="در حال ضبط...";timer.textContent="۰۰:۰۰";
+const interval=setInterval(()=>{seconds++;timer.textContent=fmt(seconds)},1000);active[id]={recorder,recognition,interval};
+}catch(error){status.textContent=error.name==="NotAllowedError"?"اجازهٔ استفاده از میکروفون داده نشد. از تنظیمات مرورگر اجازه دهید.":"دسترسی به میکروفون ممکن نیست؛ متن پاسخ را تایپ کنید."}
+}
+document.querySelectorAll("[data-record]").forEach(b=>b.onclick=()=>startRecording(b.dataset.record));
+updateScore();
+}
 </script></body></html>
