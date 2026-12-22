@@ -1797,7 +1797,7 @@ function renderUnit(i){
    const choices=[a.name,...u.v.filter(w=>w[0]!==a.name).slice((idx*3)%Math.max(1,u.v.length-3),(idx*3)%Math.max(1,u.v.length-3)+3).map(w=>w[0])];
    const options=Array.from(new Set(choices)).slice(0,4);
    const answered=st.listeningAnswers[idx]===true, listened=st.listeningListened[idx]===true;
-   body='<section class="compact-lesson-stage listening-stage"><h3 class="listening-title">Listening · شنیدن</h3><p class="listening-instruction">Listen to the audio, then choose the Dari word you heard. · نخست به صدا گوش کنید، سپس واژهٔ شنیده‌شده را انتخاب کنید.</p><article class="single-word-card listening-card"><div class="single-word-art" aria-hidden="true">🎧</div><div class="listening-counter" dir="auto">آیتمٔ '+(idx+1)+' از '+total+' · Item '+(idx+1)+' of '+total+'</div><p class="listening-question">Which Dari word did you hear? · کدام واژهٔ دری را شنیدید؟</p><button class="secondary listening-play" type="button" data-word="'+escapeHtml(a.text)+'" data-audio="'+a.file+'">🔊 Play audio / پخش صدا</button><button class="secondary listening-show-options" type="button" '+(listened||answered?'hidden':'')+'>Show options / نمایش گزینه‌ها</button><div class="listening-answer-options" '+(listened||answered?'':'hidden')+'>'+options.map(o=>'<button class="secondary listening-choice '+(answered&&o===a.name?'is-correct':'')+'" type="button" data-choice="'+escapeHtml(o)+'" data-correct="'+escapeHtml(a.name)+'" '+(answered?'disabled':'')+'>'+escapeHtml(o)+'</button>').join('')+'</div><p class="answer listening-feedback" aria-live="polite">'+(answered?'✓ Correct! آفرین، پاسخ درست است.':'')+'</p><div class="listening-navigation"><button type="button" class="secondary listening-prev" '+(idx===0?'disabled':'')+'>← Previous</button><button type="button" class="secondary listening-next" '+(!answered||idx===total-1?'disabled':'')+'>Next →</button></div>'+(idx===total-1?'<button type="button" id="listeningFinishBtn" class="listening-finish" '+(st.listeningAnswers.filter(Boolean).length!==total?'disabled':'')+'>Finish Listening / Continue to Speaking →</button>':'')+'</article></section>';
+   body='<section class="compact-lesson-stage listening-stage"><h3 class="listening-title">Listening · شنیدن</h3><p class="listening-instruction">Listen to the audio, then choose the Dari word you heard. · نخست به صدا گوش کنید، سپس واژهٔ شنیده‌شده را انتخاب کنید.</p><article class="single-word-card listening-card"><div class="single-word-art" aria-hidden="true">🎧</div><div class="listening-counter" dir="auto">آیتمٔ '+(idx+1)+' از '+total+' · Item '+(idx+1)+' of '+total+'</div><p class="listening-question">Which Dari word did you hear? · کدام واژهٔ دری را شنیدید؟</p><button class="secondary listening-play" type="button" data-word="'+escapeHtml(a.text)+'" data-audio="'+a.file+'">🔊 Play audio / پخش صدا</button><button class="secondary listening-show-options" type="button" '+(listened||answered?'hidden':'')+'>Show options / نمایش گزینه‌ها</button><div class="listening-answer-options" '+(listened||answered?'':'hidden')+'>'+options.map(o=>'<button class="secondary listening-choice '+(answered&&o===a.name?'is-correct':'')+'" type="button" data-choice="'+escapeHtml(o)+'" data-correct="'+escapeHtml(a.name)+'" '+(answered?'disabled':'')+'>'+escapeHtml(o)+'</button>').join('')+'</div><p class="answer listening-feedback" aria-live="polite">'+(answered?'✓ Correct! آفرین، پاسخ درست است.':'')+'</p><div class="listening-navigation"><button type="button" class="secondary listening-prev" '+(idx===0?'disabled':'')+'>← Previous</button><button type="button" class="secondary listening-next" '+(!answered||idx===total-1?'disabled':'')+'>Next →</button></div>'+(idx===total-1?'<button type="button" id="listeningFinishBtn" class="listening-finish">Finish Listening / Continue to Speaking →</button>':'')+'</article></section>';
   }  if(s===6){
    items=i===0?[
     {prompt:'Introduce your house · خانهٔ خود را معرفی کنید',dari:'خانهٔ من کلان است.',latin:'Khāna-ye man kalān ast.',en:'My house is big.',sample:'خانهٔ من کلان است. در خانه کتاب و قلم است.',sampleLatin:'Khāna-ye man kalān ast. Dar khāna ketāb wa qalam ast.',sampleEn:'My house is big. I have a book and a pen at home.'},
@@ -1982,61 +1982,29 @@ function renderUnit(i){
    panel.querySelector('.listening-show-options')?.addEventListener('click',showOptions);
    listenButton?.addEventListener('click',()=>{
      if(listenButton.dataset.playing==='1')return;
-     const word=listenButton.dataset.word||'',path=listenButton.dataset.audio||'';
-     const playing='🔊 Playing… / در حال پخش…';
-     let finished=false,fallbackStarted=false,audio=null,timer=null,voiceTimer=null;
-     listenButton.dataset.playing='1';listenButton.textContent=playing;
-     const finish=(errorText)=>{
-      if(finished)return;finished=true;
-      if(timer)clearTimeout(timer);if(voiceTimer)clearTimeout(voiceTimer);
+     const word=listenButton.dataset.word||'';
+     let ended=false,watchdog=null;
+     const synth=window.speechSynthesis;
+     const reset=message=>{
+      if(ended)return;ended=true;if(watchdog)clearTimeout(watchdog);
       listenButton.dataset.playing='0';listenButton.textContent='🔊 Play again / پخش دوباره';
+      if(message){const feedback=panel.querySelector('.listening-feedback');if(feedback&&!st.listeningAnswers[idx]){feedback.className='answer listening-feedback listening-audio-error';feedback.textContent=message;}}
       showOptions();
-      if(errorText){const feedback=panel.querySelector('.listening-feedback');if(feedback&&!st.listeningAnswers[idx]){feedback.className='answer listening-feedback listening-audio-error';feedback.textContent=errorText;}}
      };
-     const speakFallback=()=>{
-      if(fallbackStarted||finished)return;fallbackStarted=true;if(timer)clearTimeout(timer);
-      if(audio){try{audio.pause();audio.currentTime=0;}catch(e){}}
-      if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){finish('Audio is unavailable. Tap Play again or check your device audio settings. · صدا در دسترس نیست؛ دوباره تلاش کنید.');return;}
-      const synth=window.speechSynthesis;
-      const speakNow=()=>{
-       if(finished)return;
-       try{
-        synth.cancel();
-        const utterance=new SpeechSynthesisUtterance(word);utterance.lang='fa-IR';utterance.rate=.82;utterance.pitch=1;
-        const voices=synth.getVoices();
-        const voice=voices.find(v=>/^(fa|prs|ps)(-|$)/i.test(v.lang))||voices.find(v=>/^ar(-|$)/i.test(v.lang));
-        if(voice)utterance.voice=voice;
-        utterance.onstart=()=>{listenButton.textContent=playing;};
-        utterance.onend=()=>finish();
-        utterance.onerror=event=>finish('Speech playback failed ('+(event.error||'unknown error')+'). Tap Play again. · پخش صدا ناکام شد؛ دوباره تلاش کنید.');
-        listenButton.textContent=playing;synth.speak(utterance);
-        timer=setTimeout(()=>{try{synth.cancel();}catch(e){}finish('Audio timed out. Tap Play again. · پخش صدا بیش از حد طول کشید؛ دوباره تلاش کنید.');},20000);
-       }catch(error){console.error('Listening speech fallback failed:',error);finish('Could not start speech. Tap Play again. · پخش صدا آغاز نشد؛ دوباره تلاش کنید.');}
-      };
-      if(synth.getVoices().length){speakNow();return;}
-      const onVoices=()=>{if(synth.getVoices().length){synth.removeEventListener?.('voiceschanged',onVoices);if(voiceTimer)clearTimeout(voiceTimer);speakNow();}};
-      synth.addEventListener?.('voiceschanged',onVoices);synth.onvoiceschanged=onVoices;
-      voiceTimer=setTimeout(()=>{synth.removeEventListener?.('voiceschanged',onVoices);speakNow();},1200);
-     };
-     // Create and start the media element synchronously within this trusted click.
-     if(path&&typeof Audio!=='undefined'){
-      try{
-       audio=new Audio();audio.preload='auto';
-       audio.addEventListener('ended',()=>finish(),{once:true});
-       audio.addEventListener('error',()=>speakFallback(),{once:true});
-       audio.src=path;audio.load();
-       const playPromise=audio.play();
-       if(playPromise&&typeof playPromise.then==='function'){
-        playPromise.then(()=>{if(!finished){listenButton.textContent=playing;timer=setTimeout(()=>speakFallback(),25000);}})
-         .catch(error=>{
-          console.warn('Listening MP3 playback was rejected:',error);
-          if(error&&error.name==='NotAllowedError'){const feedback=panel.querySelector('.listening-feedback');if(feedback){feedback.className='answer listening-feedback listening-audio-error';feedback.textContent='Tap Play again to allow audio, or check your device audio settings. · برای فعال‌شدن صدا، دوباره روی پخش صدا بزنید.';}}
-          speakFallback();
-         });
-       }else{timer=setTimeout(()=>speakFallback(),25000);}
-       timer=setTimeout(()=>{if(!finished)speakFallback();},8000);
-      }catch(error){console.warn('Listening MP3 could not be started:',error);speakFallback();}
-     }else speakFallback();
+     try{
+      if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){reset('Speech audio is not supported in this browser. Try Safari or Chrome. · مرورگر شما از پخش گفتار پشتیبانی نمی‌کند.');return;}
+      synth.cancel();
+      const utterance=new SpeechSynthesisUtterance(word);utterance.lang='fa-IR';utterance.rate=.78;utterance.pitch=1;
+      const chooseVoice=()=>{const voices=synth.getVoices();return voices.find(v=>/^(fa|prs|ps)(-|$)/i.test(v.lang))||voices.find(v=>/^ar(-|$)/i.test(v.lang))||voices.find(v=>/^en(-|$)/i.test(v.lang));};
+      const voice=chooseVoice();if(voice)utterance.voice=voice;
+      if(!listenButton.dataset.voiceListener){const refreshVoices=()=>{listenButton.dataset.voicesReady='1';};if(synth.addEventListener)synth.addEventListener('voiceschanged',refreshVoices,{once:true});else synth.onvoiceschanged=refreshVoices;listenButton.dataset.voiceListener='1';}
+      utterance.onstart=()=>{listenButton.dataset.playing='1';listenButton.textContent='🔊 Playing… / در حال پخش…';};
+      utterance.onend=()=>reset();
+      utterance.onerror=event=>{console.warn('Dari speech playback error:',event.error);reset('Audio could not play. Tap Play again or check your device audio settings. · صدا پخش نشد؛ دوباره تلاش کنید.');};
+      listenButton.dataset.playing='1';listenButton.textContent='🔊 Playing… / در حال پخش…';
+      synth.speak(utterance);
+      watchdog=setTimeout(()=>{try{synth.cancel();}catch(e){}reset('Audio timed out. Tap Play again. · پخش صدا بیش از حد طول کشید؛ دوباره تلاش کنید.');},18000);
+     }catch(error){console.error('Listening audio failed:',error);reset('Audio could not start. Tap Play again. · صدا آغاز نشد؛ دوباره تلاش کنید.');}
     });
     panel.querySelectorAll('.listening-choice').forEach(btn=>btn.addEventListener('click',()=>{
     const correct=btn.dataset.choice===btn.dataset.correct,feedback=panel.querySelector('.listening-feedback'),buttons=[...panel.querySelectorAll('.listening-choice')];
@@ -2060,10 +2028,20 @@ function renderUnit(i){
      }catch(error){console.error('Finish Listening navigation failed:',error);}
     });}else{console.error('Finish Listening button was not found in the rendered DOM.');}
   }
-  panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback'),buttons=[...panel.querySelectorAll('.unit1-reading-answer')],correct=btn.dataset.answer===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.answer===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.readingPracticeAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';if(idx===total-1){if(!st.done.includes(3))st.done.push(3);saveStages();el.querySelector('.stage-status').textContent=st.done.length+'/9 sections completed';el.querySelector('.unit-progress span').style.width=(st.done.length/9*100)+'%';const tab=el.querySelector('.stage-tab[data-stage="3"]');if(tab){tab.classList.add('finished');if(!tab.querySelector('b'))tab.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');}const actions=panel.querySelector('.stage-actions');if(actions&&!actions.querySelector('.stage-next')){const next=document.createElement('button');next.type='button';next.className='stage-next';next.textContent='Finish Section 4 / Continue to Writing →';next.addEventListener('click',()=>{st.current=4;st.itemIndex=0;saveStages();drawStage();});actions.appendChild(next);}}else{saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}}else{btn.classList.add('is-wrong');feedback.textContent='✕ Try again. تلاش دوباره کنید.';}}));
-
-  panel.querySelectorAll('.read-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.read-feedback').textContent=btn.dataset.choice===(i===0?'صبح بخیر':u.correct)?'Correct.':'Try again after reviewing the reading text.'}));
-  panel.querySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.practice-feedback'),buttons=[...panel.querySelectorAll('.practice-choice')],correct=btn.dataset.choice===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.choice===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.practiceAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}else{btn.classList.add('is-wrong');feedback.textContent='✕ Not quite. Review the question and try again.';}}));
+  panel.querySelectorAll('.unit1-reading-answer').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.unit1-reading-feedback'),buttons=[...panel.querySelectorAll('.unit1-reading-answer')],correct=btn.dataset.answer===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.answer===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.readingPracticeAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';if(idx===totconst finishButton=panel.querySelector('#listeningFinishBtn');
+    if(finishButton){finishButton.addEventListener('click',()=>{
+     try{
+      const completed=st.listeningAnswers.filter(answer=>answer===true).length;
+      if(completed!==total){const feedback=panel.querySelector('.listening-feedback');if(feedback){feedback.className='answer listening-feedback listening-audio-error';feedback.textContent='Complete all '+total+' listening questions correctly first ('+completed+'/'+total+'). · نخست به تمام '+total+' پرسش پاسخ درست بدهید.';}return;}
+      if(!st.done.includes(5))st.done.push(5);
+      st.listeningCompleted=true;st.current=6;st.itemIndex=0;saveStages();
+      localStorage.setItem('learndari_book1_section6_completed_unit_'+(i+1),'true');
+      const tab=el.querySelector('.stage-tab[data-stage="5"]');if(tab){tab.classList.add('finished');if(!tab.querySelector('b'))tab.insertAdjacentHTML('beforeend','<b>✓ Completed</b>');}
+      const status=el.querySelector('.stage-status');if(status)status.textContent=st.done.length+'/9 sections completed';
+      const progress=el.querySelector('.unit-progress span');if(progress)progress.style.width=(st.done.length/9*100)+'%';
+      drawStage();
+     }catch(error){console.error('Finish Listening click failed:',error);const feedback=panel.querySelector('.listening-feedback');if(feedback)feedback.textContent='Could not continue. Please reload and try again. · انتقال انجام نشد؛ صفحه را دوباره باز کنید.';}
+    });}else{console.error('Finish Listening button missing after Listening render.');}erySelectorAll('.practice-choice').forEach(btn=>btn.addEventListener('click',()=>{const feedback=panel.querySelector('.practice-feedback'),buttons=[...panel.querySelectorAll('.practice-choice')],correct=btn.dataset.choice===btn.dataset.correct;buttons.forEach(option=>{option.classList.remove('is-correct','is-wrong');if(option.dataset.choice===btn.dataset.correct)option.classList.add('is-correct');});if(correct){st.practiceAnswers[idx]=true;buttons.forEach(option=>{option.disabled=true;});feedback.textContent='✓ Correct! آفرین، پاسخ درست است.';saveStages();const next=panel.querySelector('.item-next');if(next)next.disabled=false;}else{btn.classList.add('is-wrong');feedback.textContent='✕ Not quite. Review the question and try again.';}}));
   panel.querySelectorAll('.grammar-practice-choice').forEach(btn=>btn.addEventListener('click',()=>{panel.querySelector('.grammar-practice-feedback').textContent=btn.dataset.choice===u.correct?'Correct! “شما” is the polite form of “you”.':'Not quite. The polite form is “شما”.'}));
   }catch(error){
    console.error('Lesson stage render failed', {unit:i+1,stage:s,error});
