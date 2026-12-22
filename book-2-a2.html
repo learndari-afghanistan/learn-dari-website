@@ -105,7 +105,7 @@ function buildAdvancedContent(index){
 const d=advancedUnits[index];if(!d)return null;
 const words=d.words.map((w,i)=>'<div class="word"><div class="dari">'+w[0]+'</div><b>'+w[1]+'</b></div>').join("");
 const sentences=d.sentences.map((s,i)=>'<div class="sentence"><b>'+d.words[i][0]+'</b><div class="dari">'+s[0]+'</div><div>'+s[1]+'</div></div>').join("");
-const quiz=(id,items)=>'<div id="'+id+'">'+items.map((q,i)=>'<div class="question"><b>'+(i+1)+'. '+q[0]+'</b><div class="options">'+q[1].map((a,j)=>'<button type="button" data-q="'+i+'" data-a="'+j+'">'+a+'</button>').join("")+'</div><small></small></div>').join("")+'</div>';
+const quiz=(id,items)=>'<div id="'+id+'">'+items.map((q,i)=>'<div class="question"><b>'+(i+1)+'. '+q[0]+'</b><div class="options">'+q[1].map((a,j)=>'<button type="button" data-q="'+i+'" data-a="'+j+'" data-correct="'+q[2]+'">'+a+'</button>').join("")+'</div><small></small></div>').join("")+'</div>';
 const readingQuestions=[
 ["برای چه مناسبتی غذا آماده کردند؟",["برای مهمانی دوستان","برای خانواده در روز جمعه","برای عروسی"],1],
 ["مادر چه موادی از بازار خرید؟",["برنج، گوشت و سبزیجات","نان و شیر","ماهی و لوبیا"],0],
@@ -171,9 +171,9 @@ return [
 function bindInlineQuiz(id){
 const root=document.getElementById(id);if(!root)return;
 root.querySelectorAll(".question").forEach((q,i)=>q.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-if(q.dataset.done)return;q.dataset.done="1";const ok=Number(b.dataset.a)===0;
-q.querySelectorAll("button").forEach(x=>{x.disabled=true;if(Number(x.dataset.a)===0)x.classList.add("correct")});
-if(!ok)b.classList.add("wrong");q.querySelector("small").textContent=ok?"آفرین! پاسخ درست است.":"پاسخ درست: "+q.querySelectorAll("button")[0].textContent;
+if(q.dataset.done)return;q.dataset.done="1";const ok=Number(b.dataset.a)===Number(b.dataset.correct);
+q.querySelectorAll("button").forEach(x=>{x.disabled=true;if(Number(x.dataset.a)===Number(x.dataset.correct))x.classList.add("correct")});
+if(!ok)b.classList.add("wrong");q.querySelector("small").textContent=ok?"آفرین! پاسخ درست است.":"پاسخ درست: "+q.querySelectorAll("button")[Number(q.querySelector("button").dataset.correct)].textContent;
 }));
 }
 function bindAdvancedWriting(){
