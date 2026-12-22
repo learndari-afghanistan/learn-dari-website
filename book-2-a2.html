@@ -137,7 +137,7 @@ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
 nodes.forEach(node=>{
 const parent=node.parentElement;
 if(!parent||parent.closest(".pronunciation-text,script,style,textarea"))return;
-if(!/[\\u0600-\\u06FF]/.test(node.nodeValue))return;
+if(!/[\u0600-\u06FF]/.test(node.nodeValue))return;
 if(parent.classList.contains("dari")&&parent.nextElementSibling?.classList.contains("pronunciation-text"))return;
 const span=document.createElement("span");
 span.className="roman pronunciation-text auto-pronunciation";
