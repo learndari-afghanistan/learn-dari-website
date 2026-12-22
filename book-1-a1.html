@@ -2288,32 +2288,96 @@ function stateFor(i){if(!stageData[i]||typeof stageData[i]!=='object')stageData[
 function sentenceFor(i,w){
  const ex=i===0?unitOneExamples[w[0]]:i===1?unitTwoExamples[w[0]]:null;
  if(ex)return ex;
- const n=units[i].v.indexOf(w);
- const frames=[
-  ['در این درس، «{d}» را یاد می‌گیریم.','Dar in dars, “{r}” rā yād megirim.','In this lesson, we learn “{e}”.'],
-  ['لطفاً واژهٔ «{d}» را با صدای بلند بخوانید.','Lotfan wāzha-ye “{r}” rā bā sedā-ye boland bekhānid.','Please read the word “{e}” aloud.'],
-  ['استاد امروز دربارهٔ «{d}» صحبت کرد.','Ostād emroz darbāra-ye “{r}” sohbat kard.','The teacher talked about “{e}” today.'],
-  ['من معنی «{d}» را در کتاب پیدا کردم.','Man ma’ni-ye “{r}” rā dar ketāb peydā kardam.','I found the meaning of “{e}” in the book.'],
-  ['آیا می‌توانید واژهٔ «{d}» را بنویسید؟','Āyā metawāned wāzha-ye “{r}” rā benevisid?','Can you write the word “{e}”?'],
-  ['این واژه، «{d}»، در گفت‌وگو بسیار مفید است.','In wāzha, “{r}”, dar goft-o-gu besyār mofid ast.','This word, “{e}”, is very useful in conversation.'],
-  ['شاگردان واژهٔ «{d}» را در جمله استفاده کردند.','Shāgerdān wāzha-ye “{r}” rā dar jomla estefāda kardand.','The students used “{e}” in a sentence.'],
-  ['امروز سه بار واژهٔ «{d}» را تمرین کردم.','Emroz se bār wāzha-ye “{r}” rā tamrin kardam.','I practised the word “{e}” three times today.'],
-  ['در خانه هم می‌توانیم واژهٔ «{d}» را تمرین کنیم.','Dar khāna ham metawānim wāzha-ye “{r}” rā tamrin konim.','We can practise “{e}” at home too.'],
-  ['کدام تصویر با واژهٔ «{d}» ارتباط دارد؟','Kodām taswir bā wāzha-ye “{r}” ertebāt dārad?','Which picture is related to “{e}”?'],
-  ['من این واژه را فراموش نمی‌کنم: «{d}».','Man in wāzha rā farāmush nemekonam: “{r}”.','I will not forget this word: “{e}”.'],
-  ['لطفاً یک جمله با «{d}» بسازید.','Lotfan yak jomla bā “{r}” besāzid.','Please make a sentence with “{e}”.'],
-  ['یادداشت کردم که «{d}» چه معنی دارد.','Yāddāsht kardam ke “{r}” che ma’ni dārad.','I wrote down what “{e}” means.'],
-  ['دوستم از من معنی «{d}» را پرسید.','Dustam az man ma’ni-ye “{r}” rā porsid.','My friend asked me what “{e}” means.'],
-  ['در تمرین امروز، واژهٔ «{d}» را انتخاب کردم.','Dar tamrin-e emroz, wāzha-ye “{r}” rā entekhāb kardam.','I chose “{e}” in today’s exercise.'],
-  ['شنیدن و گفتن واژهٔ «{d}» را باهم تمرین کنید.','Shenidan wa goftan-e wāzha-ye “{r}” rā bāham tamrin konid.','Practise listening to and saying “{e}” together.'],
-  ['روی تخته واژهٔ «{d}» نوشته شده است.','Ru-ye takhta wāzha-ye “{r}” neveshta shoda ast.','The word “{e}” is written on the board.'],
-  ['امتحان کنید که واژهٔ «{d}» را درست تلفظ می‌کنید.','Emtehān konid ke wāzha-ye “{r}” rā dorost talafoz mekonid.','Check that you pronounce “{e}” correctly.'],
-  ['در پایان درس باید معنی «{d}» را بدانید.','Dar pāyān-e dars bāyad ma’ni-ye “{r}” rā bedānid.','By the end of the lesson, you should know “{e}”.'],
-  ['امروز واژهٔ تازهٔ «{d}» را به واژگان خود اضافه کردم.','Emroz wāzha-ye tāza-ye “{r}” rā be wāzhagān-e khod ezāfa kardam.','Today I added the new word “{e}” to my vocabulary.']
+ const examples=[
+ {},
+ {},
+ {
+ "کشور":["افغانستان کشور زیبایی است.","Afghānestān keshwar-e zebāyi ast.","Afghanistan is a beautiful country."],
+ "شهر":["من در شهر کابل زندگی می‌کنم.","Man dar shahr-e Kābul zendagi mekonam.","I live in the city of Kabul."],
+ "قریه":["پدرکلانم در یک قریه زندگی می‌کند.","Pedarkalānam dar yak qarya zendagi mekonad.","My grandfather lives in a village."],
+ "افغانستان":["افغانستان وطن من است.","Afghānestān watan-e man ast.","Afghanistan is my homeland."],
+ "کابل":["خواهرم در کابل زندگی می‌کند.","Khwāharam dar Kābul zendagi mekonad.","My sister lives in Kabul."],
+ "دری":["من در خانه به زبان دری صحبت می‌کنم.","Man dar khāna ba zabān-e Dari sohbat mekonam.","I speak Dari at home."],
+ "زبان":["یادگیری یک زبان تازه وقت و تمرین می‌خواهد.","Yādgiri-ye yak zabān-e tāza waqt wa tamrin mekhāhad.","Learning a new language takes time and practice."]
+ },
+ {
+ "یک":["من یک برادر دارم.","Man yak barādar dāram.","I have one brother."],
+ "دو":["ما دو خواهر داریم.","Mā do khwāhar dārim.","We have two sisters."],
+ "سه":["در صنف ما سه استاد هستند.","Dar senf-e mā se ostād hastand.","There are three teachers in our class."],
+ "چهار":["این کتاب چهار فصل دارد.","In ketāb chahār fasl dārad.","This book has four chapters."],
+ "پنج":["من پنج کتاب در بکس خود دارم.","Man panj ketāb dar baks-e khod dāram.","I have five books in my bag."],
+ "شش":["در هفته شش روز کار می‌کنم.","Dar hafta shash roz kār mekonam.","I work six days a week."],
+ "هفت":["من ساعت هفت صبح بیدار می‌شوم.","Man sā'at-e haft-e sobh bedār meshawam.","I wake up at seven in the morning."],
+ "هشت":["صنف ما ساعت هشت آغاز می‌شود.","Senf-e mā sā'at-e hasht āghāz meshawad.","Our class starts at eight o'clock."],
+ "نه":["برادرم ساعت نه به خانه می‌رسد.","Barādaram sā'at-e noh ba khāna meresad.","My brother arrives home at nine."],
+ "ده":["ده شاگرد در صنف هستند.","Dah shāgerd dar senf hastand.","There are ten students in the class."],
+ "سن":["سن برادرم بیست سال است.","Sen-e barādaram bist sāl ast.","My brother is twenty years old."],
+ "چند":["شما چند برادر دارید؟","Shomā chand barādar dārid?","How many brothers do you have?"]
+ },
+ {
+ "خانواده":["خانوادهٔ ما پنج نفر است.","Khānevāda-ye mā panj nafar ast.","There are five people in our family."],
+ "مادر":["مادرم هر صبح برای ما نان آماده می‌کند.","Māدرam har sobh barā-ye mā nān āmāda mekonad.","My mother prepares bread for us every morning."],
+ "پدر":["پدرم یک راننده است.","Pedaram yak rānanda ast.","My father is a driver."],
+ "برادر":["برادرم در پوهنتون درس می‌خواند.","Barādaram dar pohantun dars mekhānad.","My brother studies at university."],
+ "خواهر":["خواهرم به مکتب می‌رود.","Khwāharam ba maktab merawad.","My sister goes to school."],
+ "طفل":["این طفل با خواهرش بازی می‌کند.","In tefl bā khwāharash bāzi mekonad.","This child plays with his sister."],
+ "دوست":["دوستم امروز به دیدن من آمد.","Dustam emroz ba didan-e man āmad.","My friend came to visit me today."],
+ "همسایه":["همسایهٔ ما بسیار مهربان است.","Hamsāya-ye mā besyār mehrabān ast.","Our neighbour is very kind."]
+ },
+ {
+ "خانه":["خانهٔ ما نزدیک مکتب است.","Khāna-ye mā nazdik-e maktab ast.","Our house is near the school."],
+ "اتاق":["اتاق من روشن و پاک است.","Otāq-e man rowshan wa pāk ast.","My room is bright and clean."],
+ "دروازه":["لطفاً دروازه را ببندید.","Lotfan darwāza rā bebandid.","Please close the door."],
+ "کلکین":["صبح‌ها کلکین اتاق را باز می‌کنم.","Sobh-hā kalkin-e otāq rā bāz mekonam.","I open the room window in the mornings."],
+ "میز":["کتاب‌هایم روی میز هستند.","Ketāb-hāyam ro-ye mez hastand.","My books are on the table."],
+ "چوکی":["مهمان روی چوکی نشست.","Mehmān ro-ye choki neshast.","The guest sat on the chair."],
+ "کتاب":["کتاب من بالای میز است.","Ketāb-e man bālā-ye mez ast.","My book is on the table."],
+ "آشپزخانه":["مادرم در آشپزخانه غذا می‌پزد.","Māدرam dar āshpazkhāna ghazā mepazad.","My mother cooks food in the kitchen."]
+ },
+ {
+ "امروز":["امروز به پوهنتون می‌روم.","Emroz ba pohantun merawam.","I am going to university today."],
+ "دیروز":["دیروز با دوستم فوتبال بازی کردم.","Diroz bā dustam futbol bāzi kardam.","I played football with my friend yesterday."],
+ "فردا":["فردا امتحان زبان دارم.","Fardā emtehān-e zabān dāram.","I have a language exam tomorrow."],
+ "روز":["روزها درس می‌خوانم و شب‌ها استراحت می‌کنم.","Ruz-hā dars mekhānam wa shab-hā esterāhat mekonam.","I study during the day and rest at night."],
+ "هفته":["هفتهٔ آینده به دیدن خانواده‌ام می‌روم.","Hafta-ye āyanda ba didan-e khānevāda-am merawam.","Next week I will visit my family."],
+ "ساعت":["ساعت چند به مکتب می‌روید؟","Sā'at chand ba maktab merawid?","What time do you go to school?"],
+ "دوشنبه":["روز دوشنبه صنف دری دارم.","Roz-e doshanba senf-e Dari dāram.","I have Dari class on Monday."],
+ "جمعه":["روز جمعه با خانواده‌ام استراحت می‌کنم.","Roz-e jom'a bā khānevāda-am esterāhat mekonam.","I relax with my family on Friday."]
+ },
+ {
+ "آب":["بعد از ورزش یک گیلاس آب می‌نوشم.","Ba'd az warzesh yak gelās āb menosham.","I drink a glass of water after exercise."],
+ "نان":["برای صبحانه نان و پنیر می‌خورم.","Barā-ye sobhāna nān wa panir mekhuram.","I eat bread and cheese for breakfast."],
+ "چای":["پدرم هر صبح چای سبز می‌نوشد.","Pedaram har sobh chāy-e sabz menoshad.","My father drinks green tea every morning."],
+ "غذا":["مادرم غذای خوش‌مزه می‌پزد.","Māدرam ghazā-ye khoshmaza mepazad.","My mother cooks delicious food."],
+ "برنج":["امشب برای شام برنج می‌پزیم.","Emshab barā-ye shām berenj mepazim.","We are cooking rice for dinner tonight."],
+ "سیب":["من هر روز یک سیب می‌خورم.","Man har roz yak sib mekhuram.","I eat an apple every day."],
+ "کچالو":["برای نان چاشت کچالو پخته کردیم.","Barā-ye nān-e chāsht kachālu pokhta kardim.","We cooked potatoes for lunch."],
+ "شیر":["طفلم پیش از خواب یک گیلاس شیر می‌نوشد.","Teflam pesh az khwāb yak gelās shir menoshad.","My child drinks a glass of milk before bed."]
+ },
+ {
+ "بازار":["مادرم برای خرید سبزی به بازار رفت.","Māدرam barā-ye kharid-e sabzi ba bāzār raft.","My mother went to the market to buy vegetables."],
+ "دکان":["این دکان هر روز ساعت هشت باز می‌شود.","In dokān har roz sā'at-e hasht bāz meshawad.","This shop opens at eight every day."],
+ "قیمت":["قیمت این کتاب چند است؟","Qemat-e in ketāb chand ast?","How much is this book?"],
+ "پول":["برای خرید نان پول کافی دارم.","Barā-ye kharid-e nān pul-e kāfi dāram.","I have enough money to buy bread."],
+ "ارزان":["این قلم ارزان است و کیفیت خوب دارد.","In qalam arzān ast wa keyfiyat-e khub dārad.","This pen is cheap and has good quality."],
+ "گران":["این تلفون بسیار گران است.","In telefon besyār gerān ast.","This phone is very expensive."],
+ "چند":["این سیب‌ها چند افغانی است؟","In sib-hā chand Afghāni ast?","How much are these apples?"],
+ "می‌خواهم":["من یک کتاب تازه می‌خواهم.","Man yak ketāb-e tāza mekhāham.","I want a new book."]
+ },
+ {
+ "کمک":["لطفاً در حل این تمرین به من کمک کنید.","Lotfan dar hal-e in tamrin ba man komak konid.","Please help me solve this exercise."],
+ "فهمیدن":["برای فهمیدن این درس باید تمرین کنم.","Barā-ye fahmidan-e in dars bāyad tamrin konam.","I need to practise to understand this lesson."],
+ "نمی‌فهمم":["ببخشید، من این جمله را نمی‌فهمم.","Bebakhshid, man in jomla rā nemifahmam.","Sorry, I do not understand this sentence."],
+ "آهسته":["لطفاً آهسته صحبت کنید.","Lotfan āhesta sohbat konid.","Please speak slowly."],
+ "صحبت کردن":["من دوست دارم به زبان دری صحبت کنم.","Man dust dāram ba zabān-e Dari sohbat konam.","I like to speak Dari."],
+ "دوباره":["لطفاً سوال را دوباره بگویید.","Lotfan sawāl rā dobāra begoyid.","Please say the question again."],
+ "لطفاً":["لطفاً کتاب را به من بدهید.","Lotfan ketāb rā ba man bedahid.","Please give me the book."],
+ "تشکر":["از کمک شما بسیار تشکر.","Az komak-e shomā besyār tashakor.","Thank you very much for your help."]
+ }
  ];
- const frame=frames[(n+i*3)%frames.length];
- const fill=s=>s.replaceAll('{d}',w[0]).replaceAll('{r}',w[1]).replaceAll('{e}',w[2]);
- return{dari:fill(frame[0]),roman:fill(frame[1]),en:fill(frame[2])};
+ const entry=examples[i]?.[w[0]];
+ if(entry)return{dari:entry[0],roman:entry[1],en:entry[2]};
+ return{dari:w[0]+" را در یک جمله استفاده کنید.",roman:"Wāzha rā dar yak jomla estefāda konid.",en:"Use the word in a sentence."};
 }
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function readingParts(u){const words=u.read.split(/(?<=[.!؟])\s+/).filter(Boolean);return words.length>1?words:[u.read]}
