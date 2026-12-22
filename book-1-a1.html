@@ -2655,17 +2655,17 @@ const beginUnitsButton=document.getElementById('beginUnits');
 if(beginUnitsButton){beginUnitsButton.addEventListener('click',event=>{event.preventDefault();try{startUnits()}catch(error){console.error('Could not open units:',error);beginUnitsButton.textContent='Please refresh and try again';}});}
 function openUnit(i){unitsSection.hidden=true;unitList.hidden=false;document.querySelectorAll('.guided-unit').forEach(x=>x.hidden=true);let el=document.getElementById('unit-'+(i+1));if(!el){renderUnit(i);el=document.getElementById('unit-'+(i+1));}if(el){el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'});}}
 function renderUnitMenu(){
- const unlocked=highestUnlockedUnit();
+ const unlocked=units.length-1; // Temporary review mode: all units are open.
  if(!unitUnlockList){console.error('Course contents container #unitUnlockList is missing.');return;}
  unitUnlockList.innerHTML=units.map((u,i)=>{
-  const st=stateFor(i),available=i<=unlocked,completed=st.done.length;
+  const st=stateFor(i),available=true,completed=st.done.length;
   const status=st.examPassed?'✓ Completed':(available?(i===unlocked?'Available':'Unlocked'):'🔒 Locked');
   const action=available?'Open unit / Continue →':'Complete the previous unit exam to unlock';
   return '<button type="button" class="card" '+(available?'data-open-unit="'+i+'"':'disabled')+' aria-label="'+(available?'Open':'Locked')+' Unit '+(i+1)+': '+escapeHtml(u.title)+'" style="text-align:left;background:'+(available?'#fff':'#f1f4f2')+';color:'+(available?'#172b36':'#82918a')+';border:1px solid #e3ebe7;cursor:'+(available?'pointer':'not-allowed')+'"><span class="pill">'+status+'</span><h3>Unit '+(i+1)+' · '+escapeHtml(u.title)+'</h3><span class="small">'+escapeHtml(u.goal||'Study this topic through the nine lesson sections.')+'</span><span class="unit-menu-progress">'+completed+'/9 sections completed</span><span class="unit-menu-action">'+action+'</span></button>';
  }).join('');
  unitUnlockList.querySelectorAll('[data-open-unit]').forEach(btn=>btn.addEventListener('click',()=>openUnit(Number(btn.dataset.openUnit))));
 }
-units.forEach((u,i)=>{if(i===0||stateFor(i-1).examPassed){renderUnit(i);const el=document.getElementById('unit-'+(i+1));if(el&&i!==0)el.hidden=true;}});
+units.forEach((u,i)=>{renderUnit(i);const el=document.getElementById('unit-'+(i+1));if(el)el.hidden=true;});
 renderUnitMenu();
 if(units.every((_,i)=>stateFor(i).examPassed)){document.getElementById('exam').hidden=false;}
 const beginUnits=document.getElementById('beginUnits');
