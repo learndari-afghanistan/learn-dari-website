@@ -216,7 +216,7 @@ const sentences=[
 ["برای گلودرد، داکتر معاینهٔ لازم را انجام داد.","The doctor carried out the necessary examination for the sore throat."],
 ["داکتر پس از معاینه، علت درد را توضیح داد.","After the examination, the doctor explained the cause of the pain."],
 ["برای معاینهٔ عمومی به کلینیک نزدیک خانه رفتم.","I went to the clinic near my home for a general check-up."],
-["داکتر پیش از تجویز دوا، دربارهٔ علایم من پرسید.","The doctor asked about my symptoms before prescribing medicine."],
+["معاینهٔ عمومی به داکتر کمک می‌کند تا وضعیت صحی بیمار را بهتر بررسی کند.","A general examination helps the doctor assess the patient’s health more carefully."],
 ["دوا را باید مطابق هدایت داکتر استفاده کنید.","You should take the medicine according to the doctor's instructions."],
 ["نسخه را به دواخانه بردم تا دواها را تهیه کنم.","I took the prescription to the pharmacy to get the medicines."],
 ["هنگام بیماری، استراحت کافی به بهبود بدن کمک می‌کند.","When you are ill, enough rest helps the body recover."],
@@ -293,7 +293,7 @@ return [
 '<h3>Section 4 — Reading Practice · درک مطلب</h3><p dir="rtl">بر اساس متن، پاسخ درست را انتخاب کنید.</p>'+quiz("readingQuiz",rq),
 '<h3>Section 5 — Writing · نوشتن</h3>'+["در ۶ تا ۸ جمله، یک روز معمولی خود را از نگاه خواب، غذا و فعالیت بدنی شرح دهید.","در ۶ تا ۸ جمله، یک مکالمهٔ کوتاه بنویسید که در آن بیمار علایم خود را برای داکتر توضیح می‌دهد.","در یک پاراگراف ۸ تا ۱۰ جمله‌ای، سه عادت سالم را معرفی کنید و توضیح دهید چگونه می‌خواهید آن‌ها را در زندگی روزانه رعایت کنید."].map((w,i)=>'<section class="writing-task" dir="rtl"><h4>وظیفهٔ '+(i+1)+'</h4><p>'+w+'</p><textarea rows="5" id="advWriting'+i+'" placeholder="پاسخ خود را اینجا بنویسید..."></textarea></section>').join("")+'<button class="btn" id="advSave">ذخیرهٔ نوشته‌ها</button> <span id="advStatus"></span>',
 '<h3>Section 6 — Listening · شنیدن</h3><p class="note" dir="rtl">مکالمهٔ بیمار و داکتر را گوش کنید و سپس پرسش‌ها را پاسخ دهید.</p><div class="question" id="healthDialogue" dir="rtl">'+listening.replace(/\n/g,"<br>")+'</div><button class="btn primary" type="button" data-play-health>▶ پخش مکالمه</button> <button class="btn" type="button" data-stop-health>■ توقف</button>'+quiz("listeningQuiz",lq),
-'<h3>Section 7 — Speaking · صحبت‌کردن</h3><p dir="rtl">پاسخ‌ها را با صدای بلند تمرین کنید و نکات اصلی را در کادرها بنویسید.</p>'+speaking.map((q,i)=>'<section class="speaking-card" dir="rtl"><p class="speaking-question">'+(i+1)+'. '+q+'</p><textarea rows="4" id="healthSpeaking'+i+'" placeholder="نکات پاسخ خود را بنویسید..."></textarea></section>').join(""),
+'<section class="speaking-section" dir="rtl"><h3>Section 7 — Speaking · صحبت‌کردن</h3><p class="speaking-intro">به هر پرسش با صدای بلند پاسخ دهید. می‌توانید صدای خود را ضبط کنید یا متن پاسخ را بنویسید. ضبط صدا به اجازهٔ میکروفون نیاز دارد.</p><div class="speaking-progress"><strong>پاسخ‌های تکمیل‌شده:</strong> <span id="healthSpeakingScore">۰ از ۵</span><div class="speaking-progress-track"><span id="healthSpeakingProgress"></span></div></div>'+speaking.map((q,i)=>'<section class="speaking-card"><p class="speaking-question">'+(i+1)+'. '+q+'</p><button type="button" class="record-btn" data-health-record="'+i+'">🎤 ضبط پاسخ</button> <span class="record-status" id="healthStatus'+i+'">آمادهٔ ضبط</span><audio controls hidden id="healthAudio'+i+'"></audio><textarea rows="4" id="healthSpeaking'+i+'" placeholder="متن پاسخ یا نکات اصلی را اینجا بنویسید..."></textarea><button type="button" class="grade-btn" data-health-grade="'+i+'">بررسی پاسخ</button><div class="evaluation" id="healthEval'+i+'" aria-live="polite"></div></section>').join("")+'</section>',
 '<h3>Section 8 — Practice · تمرین</h3><p dir="rtl">کاربرد should برای پیشنهاد، must برای ضرورت و واژه‌های تکرار عادت را تمرین کنید.</p>'+quiz("practice",practice),
 '<h3>Section 9 — Lesson Exam · امتحان یونت</h3><p dir="rtl">۲۰ پرسش دربارهٔ واژگان صحت، زندگی سالم، دستور زبان و موقعیت‌های روزمره.</p>'+quiz("exam",exam)
 ];
@@ -793,6 +793,37 @@ try{tasks.forEach(task=>localStorage.setItem("learnDariA2Unit1_"+task.id,documen
 catch(e){document.getElementById("writingStatus").textContent="Unable to save. Please copy your answers."}
 };
 }
+function setupHealthSpeaking(){
+const prompts=5,completed=new Set(),active={};
+const score=document.getElementById("healthSpeakingScore"),bar=document.getElementById("healthSpeakingProgress");
+function update(){score.textContent=completed.size+" از ۵";bar.style.width=(completed.size/5*100)+"%"}
+for(let i=0;i<prompts;i++){
+const field=document.getElementById("healthSpeaking"+i),key="A2U7S"+i;
+try{field.value=localStorage.getItem(key)||""}catch(e){}
+field.addEventListener("input",()=>{try{localStorage.setItem(key,field.value)}catch(e){}});
+}
+document.querySelectorAll("[data-health-grade]").forEach(btn=>btn.onclick=()=>{
+const i=Number(btn.dataset.healthGrade),field=document.getElementById("healthSpeaking"+i),box=document.getElementById("healthEval"+i),value=field.value.trim();
+if(value.length<25){completed.delete(i);box.className="evaluation incorrect";box.textContent="پاسخ هنوز کوتاه است. لطفاً دست‌کم دو تا سه جملهٔ مرتبط بنویسید یا متن گفتار تشخیص‌داده‌شده را وارد کنید."}
+else{completed.add(i);box.className="evaluation correct";box.textContent="پاسخ ثبت شد. بررسی کنید که پاسخ‌تان مستقیماً به پرسش جواب بدهد و جمله‌های کامل داشته باشد. این بررسی، نمره‌دهی خودکار تلفظ یا دستور زبان نیست."}
+update();
+});
+document.querySelectorAll("[data-health-record]").forEach(btn=>btn.onclick=async()=>{
+const i=Number(btn.dataset.healthRecord),status=document.getElementById("healthStatus"+i),audio=document.getElementById("healthAudio"+i),field=document.getElementById("healthSpeaking"+i);
+if(active[i]){active[i].recorder.stop();return}
+if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent="ضبط صدا در این مرورگر پشتیبانی نمی‌شود؛ پاسخ را بنویسید.";return}
+try{
+const stream=await navigator.mediaDevices.getUserMedia({audio:true}),recorder=new MediaRecorder(stream),chunks=[];
+let recognition=null;
+recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(Speech){recognition=new Speech();recognition.lang="fa-IR";recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let value="";for(let n=0;n<e.results.length;n++)value+=e.results[n][0].transcript+" ";field.value=value.trim();try{localStorage.setItem("A2U7S"+i,field.value)}catch(err){}};try{recognition.start()}catch(e){}}
+recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());audio.src=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType||"audio/webm"}));audio.hidden=false;status.textContent="ضبط پایان یافت؛ می‌توانید صدا را بازشنوی کنید.";btn.textContent="🎤 ضبط دوباره";if(recognition){try{recognition.stop()}catch(e){}}delete active[i]};
+recorder.start();active[i]={recorder};btn.textContent="⏹ توقف ضبط";status.textContent="در حال ضبط... پس از پایان، دکمهٔ توقف را بزنید.";
+}catch(err){status.textContent=err.name==="NotAllowedError"?"اجازهٔ میکروفون داده نشد. از تنظیمات مرورگر اجازه دهید.":"دسترسی به میکروفون ممکن نیست؛ پاسخ را بنویسید."}
+});
+update();
+}
 const oldRender=render;render=function(){
 oldRender();
 if(current===3){if(unit===1)addQuiz("readingQuiz",u2ReadingQuestions);else if(unit===0)addReadingQuiz();else bindInlineQuiz("readingQuiz");}
@@ -800,7 +831,7 @@ if(current===5){if(unit===1)addQuiz("u2ListeningQuiz",u2ListeningQuestions);else
 if(current===7){if(unit===1)addQuiz("u2Practice",u2Practice);else if(unit===0)addQuiz("practice",practice);else bindInlineQuiz("practice");}
 if(current===8){if(unit===1)addQuiz("u2Exam",u2Exam);else if(unit===0)addQuiz("exam",exam);else bindInlineQuiz("exam");}
 if(current===4){if(unit===1)setupUnit2Writing();else if(unit===0)setupWritingSection();else bindAdvancedWriting();}
-if(current===6){if(unit===1)setupUnit2Speaking();else if(unit===0)setupSpeakingSection();}
+if(current===6){if(unit===1)setupUnit2Speaking();else if(unit===0)setupSpeakingSection();}if(current===6&&unit===6)setupHealthSpeaking();
 const toggle=document.getElementById("pronunciationToggle");
 if(toggle){const label=toggle.closest(".pronunciation-toggle");if(label)label.hidden=![0,1,2,3,5,6,7,8].includes(current)}
 applyPronunciation();
